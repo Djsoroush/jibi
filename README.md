@@ -170,6 +170,7 @@ Your list lives only on your phone, so back it up now and then:
 ```
 jibi/
 ├── index.html            the whole app
+├── preview.html          test page for the next version (sample data, saves nothing)
 ├── manifest.webmanifest  Home Screen name, colors and icons
 ├── icon-180.png          iPhone Home Screen icon
 ├── icon-192.png          app icon
@@ -181,7 +182,7 @@ jibi/
 ## Development
 
 - Edit `index.html` and open it in a browser to test. There's no build step.
-- To test with sample data, temporarily set `const PREVIEW=true;` near the top of the script (nothing is saved in preview mode). Set it back to `false` before committing.
+- **Test page:** `preview.html` (https://djsoroush.github.io/jibi/preview.html) is the next version with sample data, for trying changes on a real phone before they go live. Nothing is saved there, and it never touches the real app's data. It's the same code as `index.html` with `const PREVIEW=true;`.
 - Push to `main`; GitHub Pages publishes it automatically.
 - Screenshots are taken in preview mode (sample data) at 390×844, 2× scale, with headless Chrome. Retake them whenever the design changes.
 - Keep stored data backward-compatible: never rename the `localStorage` keys or the payment fields above without converting old data.
