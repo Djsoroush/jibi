@@ -96,10 +96,18 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .lg{list-style:none;margin:0;padding:0;display:grid;gap:8px;width:100%}
 .lg li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;font-weight:700}
 .lg .pc{display:block;font-size:12px;color:var(--mute);font-weight:600}
-.lg .amt{font-weight:800}
+.lg .amt{font-weight:800;text-align:end}
+.pbw{grid-column:1/-1;width:100%}
+.pbar{height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--grn);border-radius:6px}
+.pbl{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute);margin-top:6px}
+.pbl b{color:var(--ink)}
 .chh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .chh h2{margin-bottom:12px}
-.chh .mt{font-size:13px;color:var(--mute);font-weight:700}
+.chh{align-items:center}
+.cnav{display:flex;align-items:center;gap:4px;margin-bottom:12px}
+.cnav button{width:36px;min-height:36px;padding:0;font-size:18px;border-radius:10px}
+.cnav .mt{font-size:14px;font-weight:800;min-width:92px;text-align:center}
 </style>
 <style>
 .list{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
@@ -144,8 +152,8 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
       <div class="stat"><span data-t="apL">On auto pay</span><b id="s-ap"></b></div>
     </div>
     <p class="estn" id="estn" data-t="estNote" hidden></p>
-    <div class="chh"><h2 data-t="chartL">This month by type</h2><span class="mt" id="ch-m"></span></div>
-    <div class="chartc"><div class="donut"><svg viewBox="0 0 42 42" id="donut"></svg><div class="ctr"><span data-t="total">Total</span><b id="ch-t"></b></div></div><ul class="lg" id="lg"></ul></div>
+    <div class="chh"><h2 data-t="chartL">This month by type</h2><div class="cnav"><button id="cp" aria-label="Previous month">‹</button><span class="mt" id="ch-m"></span><button id="cn" aria-label="Next month">›</button></div></div>
+    <div class="chartc"><div class="donut"><svg viewBox="0 0 42 42" id="donut"></svg><div class="ctr"><span data-t="leftS">Left to pay</span><b id="ch-t"></b><span id="ch-of"></span></div></div><ul class="lg" id="lg"></ul><div class="pbw"><div class="pbar"><i id="pbar"></i></div><div class="pbl" id="pbl"></div></div></div>
     <h2 data-t="upL">Coming up</h2>
     <ul class="list" id="up"></ul>
     <p class="remset"><span data-t="redL">Show in red when due within</span><select id="rem" aria-label="Red threshold"></select></p>
@@ -307,7 +315,7 @@ allDone:'All paid. Nice!',perM:'About per month',items:n=>`${n} item${n==1?'':'s
 emptyT:'No payments yet',emptyS:'Add your credit cards, bills and installments to see your deadlines.',addFirst:'Add your first payment',
 bk:'Back up my list',rs:'Restore from backup',bkS:'Your list is saved only on this phone. Make a backup now and then.',replaceQ:'Replace your current list with this backup?',badFile:'That file isn’t a Jibi backup.',
 apT:'Auto pay',apS:'Paid automatically on the due date',apNote:'Paid automatically on the due date',
-wkL:'Due in 7 days',leftL:'Left to pay this month',apL:'On auto pay',chartL:'This month by type',total:'Total',
+wkL:'Due in 7 days',leftL:'Left to pay this month',apL:'On auto pay',chartL:'By type',total:'Total',leftS:'Left to pay',paidS:'Paid',leftW:'left',ofT:v=>`of ${v}`,
 foot:'Saved only on this device. Never enter card numbers or passwords.',pv:'Preview with sample data — nothing is saved.'},
 fa:{title:'جیبی',nextL:'پرداخت بعدی',redL:'نمایش قرمز وقتی سررسید نزدیک است',upL:'پرداخت‌های پیش رو',totL:'جمع این ماه',navH:'خانه',navC:'تقویم',navP:'پرداخت‌ها',add:'افزودن پرداخت',edit:'ویرایش',paid:'پرداخت شد',markPaid:'پرداخت کردم',days:n=>`${N(n)} روز`,
 card:'کارت اعتباری',bill:'قبض',inst:'قسط',once:'یک‌باره',cards:'کارت‌ها',bills:'قبض‌ها',insts:'اقساط',onces:'یک‌باره',
@@ -320,7 +328,7 @@ allDone:'همه پرداخت شده. عالی!',perM:'تقریباً در ماه
 emptyT:'هنوز پرداختی ندارید',emptyS:'کارت‌ها، قبض‌ها و اقساط خود را اضافه کنید تا سررسیدها را ببینید.',addFirst:'افزودن اولین پرداخت',
 bk:'پشتیبان‌گیری از فهرست',rs:'بازیابی از پشتیبان',bkS:'فهرست شما فقط روی همین گوشی ذخیره می‌شود. گاهی پشتیبان بگیرید.',replaceQ:'فهرست فعلی با این پشتیبان جایگزین شود؟',badFile:'این فایل پشتیبان جیبی نیست.',
 apT:'پرداخت خودکار',apS:'در روز سررسید خودکار پرداخت می‌شود',apNote:'در روز سررسید خودکار پرداخت می‌شود',
-wkL:'سررسید تا ۷ روز',leftL:'مانده این ماه',apL:'پرداخت خودکار',chartL:'این ماه به تفکیک نوع',total:'جمع',
+wkL:'سررسید تا ۷ روز',leftL:'مانده این ماه',apL:'پرداخت خودکار',chartL:'به تفکیک نوع',total:'جمع',leftS:'مانده',paidS:'پرداخت‌شده',leftW:'مانده',ofT:v=>`از ${v}`,
 foot:'فقط روی همین دستگاه ذخیره می‌شود. هرگز شماره کارت یا رمز عبور وارد نکنید.',pv:'پیش‌نمایش با داده‌های نمونه — چیزی ذخیره نمی‌شود.'}
 };
 const $=i=>document.getElementById(i);
@@ -328,7 +336,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),cur=today.getFullYear()*12+today.getMonth();
 let P={lang:'en',rem:3,seg:'card'};
 try{Object.assign(P,JSON.parse(localStorage.getItem('mp-prefs'))||{})}catch(e){}
-let items=[],undoItem=null,undoT,view=0,tab='home',editId=null,fType='bill',noteKey='';
+let items=[],undoItem=null,undoT,view=0,cv=0,tab='home',editId=null,fType='bill',noteKey='';
 const t_=()=>T[P.lang];
 const loc=()=>P.lang=='fa'?'fa-IR-u-ca-gregory':'en-CA';
 const N=n=>Number(n).toLocaleString(P.lang=='fa'?'fa-IR':'en-CA');
@@ -393,7 +401,8 @@ function row(x){
 
 function donut(parts,total){
   let off=0,s=`<circle cx="21" cy="21" r="15.915" fill="none" stroke="var(--line)" stroke-width="6"/>`;
-  if(total>0)parts.forEach(p=>{if(!p.v)return;const pc=p.v/total*100;s+=`<circle cx="21" cy="21" r="15.915" fill="none" stroke="var(--c-${p.k})" stroke-width="6" stroke-dasharray="${pc.toFixed(3)} ${(100-pc).toFixed(3)}" stroke-dashoffset="${(-off).toFixed(3)}"/>`;off+=pc});
+  const arc=(v,k,op)=>{if(!v)return;const pc=v/total*100;s+=`<circle cx="21" cy="21" r="15.915" fill="none" stroke="var(--c-${k})" stroke-opacity="${op}" stroke-width="6" stroke-dasharray="${pc.toFixed(3)} ${(100-pc).toFixed(3)}" stroke-dashoffset="${(-off).toFixed(3)}"/>`;off+=pc};
+  if(total>0)parts.forEach(p=>{arc(p.l,p.k,1);arc(p.v-p.l,p.k,.28)});
   return s;
 }
 
@@ -417,10 +426,12 @@ function renderHome(up){
   $('estn').hidden=!ml.concat(up).some(x=>amtOf(x.it,x.i).k!='set');
   $('s-wk').textContent=money(wk);$('s-left').textContent=money(left);$('s-ap').textContent=N(items.filter(i=>i.ap).length);
   // chart
-  const parts=TYPES.map(k=>({k,v:ml.filter(x=>x.it.t==k).reduce((s,x)=>s+av(x),0)})),tot=parts.reduce((s,p)=>s+p.v,0);
-  $('donut').innerHTML=donut(parts,tot);$('ch-t').textContent=money(tot);$('ch-m').textContent=fd(today,{month:'long'});
+  const cm=inMonth(cur+cv),cd=monthOf(cur+cv)[0];
+  const parts=TYPES.map(k=>{const xs=cm.filter(x=>x.it.t==k);return{k,v:xs.reduce((s,x)=>s+av(x),0),l:xs.filter(x=>!isP(x.it,x.i)).reduce((s,x)=>s+av(x),0)}}),tot=parts.reduce((s,p)=>s+p.v,0),tl=parts.reduce((s,p)=>s+p.l,0);
+  $('donut').innerHTML=donut(parts,tot);$('ch-t').textContent=money(tl);$('ch-of').textContent=t.ofT(money(tot));
+  $('pbar').style.width=(tot?Math.round((tot-tl)/tot*100):0)+'%';$('pbl').innerHTML=`<span>${esc(t.paidS)} <b>${esc(money(tot-tl))}</b></span><span>${esc(t.leftS)} <b>${esc(money(tl))}</b></span>`;$('ch-m').textContent=fd(cd,cd.getFullYear()==today.getFullYear()?{month:'long'}:{month:'short',year:'numeric'});$('cp').disabled=cv<=-12;$('cn').disabled=cv>=11;
   const lab={card:t.cards,bill:t.bills,inst:t.insts,once:t.onces};
-  $('lg').innerHTML=parts.map(p=>`<li>${tic(p.k,1)}<span>${esc(lab[p.k])}<span class="pc">${esc(N(tot?Math.round(p.v/tot*100):0))}%</span></span><span class="amt">${esc(money(p.v))}</span></li>`).join('');
+  $('lg').innerHTML=parts.map(p=>`<li>${tic(p.k,1)}<span>${esc(lab[p.k])}<span class="pc">${esc(t.ofT(money(p.v)))}</span></span><span class="amt">${esc(money(p.l))}<span class="pc">${esc(t.leftW)}</span></span></li>`).join('');
   // coming up: one entry per payment (its current period), without the one shown above
   const list=up.filter(u=>u!==f).slice(0,12);
   $('up').innerHTML=list.length?list.map(row).join(''):`<li class="empty">${esc(t.noneUp)}</li>`;
@@ -508,6 +519,8 @@ function need(el){el.setCustomValidity(t_().need);el.reportValidity();el.focus()
 
 $('b-en').onclick=()=>{P.lang='en';render()};
 $('b-fa').onclick=()=>{P.lang='fa';render()};
+$('cp').onclick=()=>{cv--;render()};
+$('cn').onclick=()=>{cv++;render()};
 $('prev').onclick=()=>{view--;render()};
 $('nextm').onclick=()=>{view++;render()};
 $('fab').onclick=()=>openForm(null);
