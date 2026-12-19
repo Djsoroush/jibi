@@ -1,7 +1,166 @@
-# Jibi · جیبی
+<p align="center">
+  <img src="icon-512.png" width="120" alt="Jibi icon: a pocket with a red card peeking out">
+</p>
 
-A simple, private payment reminder for credit cards, bills and installments.
+<h1 align="center">Jibi · جیبی</h1>
 
-- Your list is saved **only on your device** (no account, no server).
-- Never enter card numbers or passwords.
-- Use **Back up** in the Payments tab now and then.
+<p align="center">
+  A simple, private payment reminder for credit cards, bills and installments.<br>
+  English and فارسی · made for iPhone · no account, no server.
+</p>
+
+<p align="center">
+  <b>Open the app:</b> <a href="https://djsoroush.github.io/jibi/">djsoroush.github.io/jibi</a>
+</p>
+
+---
+
+## Contents
+
+1. [What Jibi does](#what-jibi-does)
+2. [Privacy and safety](#privacy-and-safety)
+3. [Install on iPhone](#install-on-iphone)
+4. [How to use it](#how-to-use-it)
+5. [Backup and restore](#backup-and-restore)
+6. [How updates work](#how-updates-work)
+7. [Technical details](#technical-details)
+8. [Project structure](#project-structure)
+9. [Development](#development)
+10. [Changelog](#changelog)
+
+---
+
+## What Jibi does
+
+Jibi (جیبی, "pocket" in Persian) keeps every payment deadline in one place, so nothing is missed.
+
+**Four payment types, each with its own color**
+
+| Type | Color | Notes |
+|---|---|---|
+| Credit card | Blue | Repeats every month on the same day. The amount is entered per statement, because it changes every month. |
+| Bill | Orange | Repeats every N weeks or months. Can be ongoing or have a fixed number of payments. |
+| Installment | Purple | Repeats every N weeks or months with a set number of payments; shows a progress bar and the last payment date. |
+| One-time | Green | A single payment on one date. |
+
+**Main features**
+
+- **Home screen**
+  - Countdown to the next payment you pay by hand, with a **Mark as paid** button.
+  - Quick totals: *Due in 7 days*, *Left to pay this month*, *On auto pay*.
+  - **By type** donut chart: switch months with ‹ ›; shows what's left to pay in the center, paid parts faded, and a Paid / Left progress bar.
+  - **Coming up**: one entry per payment (its current period only, no repeats).
+- **Calendar**: monthly view with colored dots by type on each due day, the month's total, and the month's list.
+- **Payments**: separate sections for Cards, Bills, Installments and One-time, with an approximate monthly total per section.
+- **Repeat schedules**: every 1, 2, 3… weeks or months.
+- **Auto pay** switch for each payment: marked paid automatically on the due date, never shown in red, still counted in totals.
+- **Credit card statements**: tap the amount to enter each month's statement balance. Until then, Jibi shows an estimate (≈) based on the last amount entered, so totals are never empty.
+- **Red alerts**: choose how many days before a deadline a payment turns red (1, 2, 3, 5 or 7 days).
+- **Sticky top bar** on Calendar and Payments that always shows the closest deadline.
+- **English / فارسی** switch with full right-to-left layout.
+- **Phone-first**: bottom tab bar, big touch targets, no pinch or double-tap zoom.
+- **Light and dark mode**, following the phone's setting.
+
+## Privacy and safety
+
+- **Your data never leaves your phone.** Payments are saved in the browser storage of the device you use (the Home Screen app). Nothing is sent to GitHub, a server or anyone else.
+- **This repository holds only the empty app code.** Anyone who opens the link sees a blank app, never your list.
+- **No accounts, no tracking, no analytics, no cookies.**
+- **HTTPS** is enforced by GitHub Pages, so the app can't be changed on its way to your phone.
+- The only outside request is to **Google Fonts** (for the Manrope and Vazirmatn fonts). It never includes your data.
+- **Never enter card numbers, account numbers or passwords.** Jibi doesn't need them; a name like "CIBC Visa" is enough.
+- Commits use GitHub's private `noreply` email address.
+
+## Install on iPhone
+
+1. Open **https://djsoroush.github.io/jibi/** in **Safari**.
+2. Tap **Share** → **Add to Home Screen** → **Add**.
+3. Open **Jibi** from the yellow pocket icon.
+
+Always open Jibi from the Home Screen icon: that copy is where your list is saved. Deleting the icon deletes its data, so keep a backup.
+
+## How to use it
+
+**Add a payment:** tap the yellow **+** button, pick a type, then fill in:
+
+- **Name**, e.g. "CIBC Visa", "Rent", "Best Buy laptop".
+- **Amount** (not needed for credit cards).
+- **Next due date**: for credit cards, use the *Payment due date* on the statement, not the statement date.
+- **Repeats every** N weeks or months (bills and installments).
+- **Payments left** (installments) or **Number of payments** (bills; leave empty if ongoing).
+- **Auto pay** if the payment is taken automatically.
+
+**Credit cards each month:** when the statement arrives, tap the card's amount (≈ estimate or *Add amount*) and enter the statement balance. Paying the full statement balance avoids interest.
+
+**Mark as paid:** tap **Mark as paid** on any payment you pay by hand. Tap again to undo.
+
+**Edit or delete:** in **Payments**, use **Edit** or **Delete** (a 6-second **Undo** appears after deleting).
+
+## Backup and restore
+
+Your list lives only on your phone, so back it up now and then:
+
+- **Payments** tab → **Back up my list** saves a file called `jibi-backup-YYYY-MM-DD.json` (save it to Files or iCloud Drive).
+- **Restore from backup** loads that file, e.g. on a new phone.
+
+## How updates work
+
+- The app loads its newest version from GitHub each time you open it, so updates arrive automatically (GitHub Pages can take up to about 10 minutes).
+- Your saved list is stored separately from the app code, so updates never erase it. Every change keeps old data compatible.
+- Jibi needs an internet connection to open (no offline mode yet).
+
+## Technical details
+
+| | |
+|---|---|
+| Type | Static web app (Home Screen web app / PWA manifest) |
+| Code | One `index.html`: HTML, CSS and plain JavaScript, no frameworks and no build step |
+| Hosting | GitHub Pages, from the `main` branch, root folder |
+| Storage | `localStorage` on the device: `mp-items-local` (payments) and `mp-prefs` (language, red-alert days, selected tab) |
+| Fonts | Manrope (English) and Vazirmatn (Persian) from Google Fonts |
+| Languages | English (left-to-right) and Persian (right-to-left); dates use the Gregorian calendar in both |
+
+**Saved payment format** (one object per payment):
+
+| Field | Meaning |
+|---|---|
+| `id` | Unique id |
+| `t` | Type: `card`, `bill`, `inst`, `once` |
+| `n` | Name |
+| `a` | Fixed amount (0 for credit cards) |
+| `s` | First due date of the current schedule (`YYYY-MM-DD`) |
+| `e`, `u` | Repeat every `e` units; `u` is `w` (weeks) or `m` (months) |
+| `c` | Number of payments (installments, optional for bills) |
+| `p` | List of paid period numbers |
+| `am` | Credit cards: statement amount per period number |
+| `ap` | `true` if auto pay |
+
+## Project structure
+
+```
+jibi/
+├── index.html            the whole app
+├── manifest.webmanifest  Home Screen name, colors and icons
+├── icon-180.png          iPhone Home Screen icon
+├── icon-192.png          app icon
+├── icon-512.png          large app icon
+└── README.md             this file
+```
+
+## Development
+
+- Edit `index.html` and open it in a browser to test. There's no build step.
+- To test with sample data, temporarily set `const PREVIEW=true;` near the top of the script (nothing is saved in preview mode). Set it back to `false` before committing.
+- Push to `main`; GitHub Pages publishes it automatically.
+- Keep stored data backward-compatible: never rename the `localStorage` keys or the payment fields above without converting old data.
+
+## Changelog
+
+**2026-12-19**
+- Chart: month switcher (‹ ›) and paid vs. left to pay (center amount, faded paid parts, progress bar).
+- Auto pay switch for each payment.
+- Credit cards: amount entered per statement, with ≈ estimates from the last amount.
+- A color for each payment type everywhere.
+- New Home screen: next-payment card, quick totals, "By type" chart, one "Coming up" entry per payment.
+- Logo and name in the header; red Home icon; zoom disabled on phones.
+- First version: cards, bills, installments and one-time payments; repeat every N weeks or months; calendar; sticky closest-deadline bar; English/Persian; backup and restore; pocket app icon.
