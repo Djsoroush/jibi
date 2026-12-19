@@ -15,6 +15,36 @@
 
 ---
 
+## Screenshots
+
+<p align="center">
+  <img src="screenshots/home.png" width="230" alt="Home screen: next payment countdown, quick totals and chart">
+  <img src="screenshots/chart.png" width="230" alt="By type chart with left to pay, and the Coming up list">
+  <img src="screenshots/calendar.png" width="230" alt="Calendar with colored dots on due days">
+</p>
+<p align="center">
+  <img src="screenshots/payments.png" width="230" alt="Payments tab, Installments section with progress bars">
+  <img src="screenshots/add-payment.png" width="230" alt="Add payment form with repeat schedule and Auto pay switch">
+  <img src="screenshots/home-farsi.png" width="230" alt="Home screen in Persian, right to left">
+</p>
+<p align="center">
+  <img src="screenshots/home-dark.png" width="230" alt="Home screen in dark mode">
+</p>
+
+| Screen | What it shows |
+|---|---|
+| Home | Next payment countdown, quick totals, "By type" chart |
+| Chart & Coming up | Left to pay per type, paid vs. left bar, one entry per payment |
+| Calendar | Due days with a colored dot per payment type, month total and list |
+| Payments | Installments section with progress, schedule and next due date |
+| Add payment | Type picker, repeat every N weeks/months, number of payments, Auto pay |
+| فارسی | Full Persian interface, right to left |
+| Dark mode | Follows the phone's appearance setting |
+
+*Screenshots use sample data, not real payments.*
+
+---
+
 ## Contents
 
 1. [What Jibi does](#what-jibi-does)
@@ -38,7 +68,7 @@ Jibi (جیبی, "pocket" in Persian) keeps every payment deadline in one place, 
 
 | Type | Color | Notes |
 |---|---|---|
-| Credit card | Blue | Repeats every month on the same day. The amount is entered per statement, because it changes every month. |
+| Credit card | Blue | Repeats every month on the same day. The amount is entered for each statement and counts only for that due date. |
 | Bill | Orange | Repeats every N weeks or months. Can be ongoing or have a fixed number of payments. |
 | Installment | Purple | Repeats every N weeks or months with a set number of payments; shows a progress bar and the last payment date. |
 | One-time | Green | A single payment on one date. |
@@ -54,7 +84,7 @@ Jibi (جیبی, "pocket" in Persian) keeps every payment deadline in one place, 
 - **Payments**: separate sections for Cards, Bills, Installments and One-time, with an approximate monthly total per section.
 - **Repeat schedules**: every 1, 2, 3… weeks or months.
 - **Auto pay** switch for each payment: marked paid automatically on the due date, never shown in red, still counted in totals.
-- **Credit card statements**: tap the amount to enter each month's statement balance. Until then, Jibi shows an estimate (≈) based on the last amount entered, so totals are never empty.
+- **Credit card statements**: tap **Add amount** to enter each month's statement balance. Each amount belongs only to its own due date and is never carried over to the next month; a card without an amount counts as $0 until you add it, so monthly totals stay correct.
 - **Red alerts**: choose how many days before a deadline a payment turns red (1, 2, 3, 5 or 7 days).
 - **Sticky top bar** on Calendar and Payments that always shows the closest deadline.
 - **English / فارسی** switch with full right-to-left layout.
@@ -90,7 +120,7 @@ Always open Jibi from the Home Screen icon: that copy is where your list is save
 - **Payments left** (installments) or **Number of payments** (bills; leave empty if ongoing).
 - **Auto pay** if the payment is taken automatically.
 
-**Credit cards each month:** when the statement arrives, tap the card's amount (≈ estimate or *Add amount*) and enter the statement balance. Paying the full statement balance avoids interest.
+**Credit cards each month:** when the statement arrives, tap **Add amount** on that card's due date and enter the statement balance. The amount counts only for that month. Paying the full statement balance avoids interest.
 
 **Mark as paid:** tap **Mark as paid** on any payment you pay by hand. Tap again to undo.
 
@@ -144,6 +174,7 @@ jibi/
 ├── icon-180.png          iPhone Home Screen icon
 ├── icon-192.png          app icon
 ├── icon-512.png          large app icon
+├── screenshots/          app screenshots for this README (sample data)
 └── README.md             this file
 ```
 
@@ -152,11 +183,13 @@ jibi/
 - Edit `index.html` and open it in a browser to test. There's no build step.
 - To test with sample data, temporarily set `const PREVIEW=true;` near the top of the script (nothing is saved in preview mode). Set it back to `false` before committing.
 - Push to `main`; GitHub Pages publishes it automatically.
+- Screenshots are taken in preview mode (sample data) at 390×844, 2× scale, with headless Chrome. Retake them whenever the design changes.
 - Keep stored data backward-compatible: never rename the `localStorage` keys or the payment fields above without converting old data.
 
 ## Changelog
 
 **2026-12-19**
+- Credit card amounts now count only for their own due date (no carry-over estimates); README screenshots added.
 - Chart: month switcher (‹ ›) and paid vs. left to pay (center amount, faded paid parts, progress bar).
 - Auto pay switch for each payment.
 - Credit cards: amount entered per statement, with ≈ estimates from the last amount.

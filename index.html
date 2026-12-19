@@ -309,7 +309,7 @@ card:'Credit card',bill:'Bill',inst:'Installment',once:'One-time',cards:'Cards',
 freq:(e,u)=>u=='w'?(e==1?'Every week':`Every ${e} weeks`):(e==1?'Every month':`Every ${e} months`),
 left:n=>`${n} payment${n==1?'':'s'} left`,of:(p,c)=>`${p} of ${c} paid`,endsOn:d=>`Last payment ${d}`,next:d=>`Next: ${d}`,
 name:'Name',amount:'Amount ($)',dueD:'Next due date',dateD:'Due date',every:'Repeats every',w:n=>n==1?'week':'weeks',m:n=>n==1?'month':'months',cL:'Payments left',cLb:'Number of payments (empty = ongoing)',
-hCard:'Credit cards repeat every month on the same day. Add each statement amount when it arrives.',addAmt:'Add amount',estNote:'≈ means an estimate: cards without this month’s statement use the last amount you entered.',stmtT:'Statement amount',stmtS:(n,d)=>`${n} · due ${d}`,noAmt:'No amount yet',save:'Save',cancel:'Cancel',del:'Delete',undo:'Undo',deleted:'Deleted',none:'Nothing here yet',noneM:'No payments this month',noneUp:'Nothing else coming up',
+hCard:'Credit cards repeat every month on the same day. Add each statement amount when it arrives.',addAmt:'Add amount',estNote:'Cards without a statement amount count as $0 until you add it.',stmtT:'Statement amount',stmtS:(n,d)=>`${n} · due ${d}`,noAmt:'No amount yet',save:'Save',cancel:'Cancel',del:'Delete',undo:'Undo',deleted:'Deleted',none:'Nothing here yet',noneM:'No payments this month',noneUp:'Nothing else coming up',
 cdT:'Today',cdL:'Late',cdU:n=>n==1?'day':'days',late:n=>`${n} day${n>1?'s':''} late`,inD:n=>n==0?'due today':n==1?'due tomorrow':`due in ${n} days`,
 allDone:'All paid. Nice!',perM:'About per month',items:n=>`${n} item${n==1?'':'s'}`,need:'Please fill in this field',
 emptyT:'No payments yet',emptyS:'Add your credit cards, bills and installments to see your deadlines.',addFirst:'Add your first payment',
@@ -322,7 +322,7 @@ card:'کارت اعتباری',bill:'قبض',inst:'قسط',once:'یک‌باره
 freq:(e,u)=>u=='w'?(e==1?'هر هفته':`هر ${N(e)} هفته`):(e==1?'هر ماه':`هر ${N(e)} ماه`),
 left:n=>`${N(n)} قسط مانده`,of:(p,c)=>`${N(p)} از ${N(c)} پرداخت شده`,endsOn:d=>`آخرین پرداخت ${d}`,next:d=>`بعدی: ${d}`,
 name:'نام',amount:'مبلغ ($)',dueD:'تاریخ سررسید بعدی',dateD:'تاریخ سررسید',every:'تکرار هر',w:()=>'هفته',m:()=>'ماه',cL:'تعداد قسط‌های مانده',cLb:'تعداد پرداخت‌ها (خالی = همیشگی)',
-hCard:'کارت‌های اعتباری هر ماه در همان روز تکرار می‌شوند. مبلغ هر صورت‌حساب را وقتی رسید وارد کنید.',addAmt:'وارد کردن مبلغ',estNote:'≈ یعنی تخمین: برای کارت‌هایی که صورت‌حساب این ماه را ندارند، آخرین مبلغ واردشده حساب می‌شود.',stmtT:'مبلغ صورت‌حساب',stmtS:(n,d)=>`${n} · سررسید ${d}`,noAmt:'هنوز مبلغی ندارد',save:'ذخیره',cancel:'انصراف',del:'حذف',undo:'بازگردانی',deleted:'حذف شد',none:'هنوز چیزی اضافه نشده',noneM:'این ماه پرداختی ندارید',noneUp:'پرداخت دیگری در پیش نیست',
+hCard:'کارت‌های اعتباری هر ماه در همان روز تکرار می‌شوند. مبلغ هر صورت‌حساب را وقتی رسید وارد کنید.',addAmt:'وارد کردن مبلغ',estNote:'کارت‌هایی که مبلغ صورت‌حساب ندارند تا وارد کردن مبلغ، صفر حساب می‌شوند.',stmtT:'مبلغ صورت‌حساب',stmtS:(n,d)=>`${n} · سررسید ${d}`,noAmt:'هنوز مبلغی ندارد',save:'ذخیره',cancel:'انصراف',del:'حذف',undo:'بازگردانی',deleted:'حذف شد',none:'هنوز چیزی اضافه نشده',noneM:'این ماه پرداختی ندارید',noneUp:'پرداخت دیگری در پیش نیست',
 cdT:'امروز',cdL:'دیر شده',cdU:()=>'روز',late:n=>`${N(n)} روز عقب‌افتاده`,inD:n=>n==0?'سررسید امروز':n==1?'سررسید فردا':`${N(n)} روز تا سررسید`,
 allDone:'همه پرداخت شده. عالی!',perM:'تقریباً در ماه',items:n=>`${N(n)} مورد`,need:'لطفاً این قسمت را پر کنید',
 emptyT:'هنوز پرداختی ندارید',emptyS:'کارت‌ها، قبض‌ها و اقساط خود را اضافه کنید تا سررسیدها را ببینید.',addFirst:'افزودن اولین پرداخت',
@@ -353,8 +353,6 @@ const isP=(it,i)=>(Array.isArray(it.p)&&it.p.includes(i))||(it.ap&&occAt(it,i)<=
 function amtOf(it,i){
   if(it.am&&it.am[i]!=null)return{v:+it.am[i],k:'set'};
   if(it.t!='card')return{v:+it.a||0,k:'set'};
-  if(it.am){let b=-1;for(const j in it.am)if(+j<i&&+j>b)b=+j;if(b>=0)return{v:+it.am[b],k:'est'}}
-  if(+it.a>0)return{v:+it.a,k:'est'};
   return{v:0,k:'none'};
 }
 const av=x=>amtOf(x.it,x.i).v;
@@ -423,7 +421,7 @@ function renderHome(up){
   // stats
   const wk=up.filter(u=>daysTo(u.d)<=7).reduce((s,u)=>s+av(u),0);
   const ml=inMonth(cur),left=ml.filter(x=>!isP(x.it,x.i)).reduce((s,x)=>s+av(x),0);
-  $('estn').hidden=!ml.concat(up).some(x=>amtOf(x.it,x.i).k!='set');
+  $('estn').hidden=!ml.concat(up).some(x=>amtOf(x.it,x.i).k=='none');
   $('s-wk').textContent=money(wk);$('s-left').textContent=money(left);$('s-ap').textContent=N(items.filter(i=>i.ap).length);
   // chart
   const cm=inMonth(cur+cv),cd=monthOf(cur+cv)[0];
@@ -531,7 +529,7 @@ document.body.addEventListener('click',e=>{
   if(b.dataset.v){tab=b.dataset.v;try{history.replaceState(null,'','#'+(tab=='home'?'home':tab=='cal'?'calendar':'payments'))}catch(x){}render();try{scrollTo(0,0)}catch(x){}}
   else if(b.dataset.pay){const it=items.find(x=>x.id==b.dataset.pay),i=+b.dataset.i;if(!it)return;const p=Array.isArray(it.p)?it.p.slice():[];const j=p.indexOf(i);j<0?p.push(i):p.splice(j,1);put({...it,p})}
   else if(b.dataset.am){const it=items.find(x=>x.id==b.dataset.am),i=+b.dataset.i;if(!it)return;amTarget={id:it.id,i};const a=amtOf(it,i);
-    $('as').textContent=t_().stmtS(nm(it),fd(occAt(it,i),{month:'long',day:'numeric'}));$('a-v').value=a.k=='set'?a.v:'';$('a-v').placeholder=a.k=='est'?String(a.v):'';$('asheet').hidden=false;setTimeout(()=>$('a-v').focus(),50)}
+    $('as').textContent=t_().stmtS(nm(it),fd(occAt(it,i),{month:'long',day:'numeric'}));$('a-v').value=a.k=='set'?a.v:'';$('a-v').placeholder='';$('asheet').hidden=false;setTimeout(()=>$('a-v').focus(),50)}
   else if(b.dataset.add)openForm(null);
   else if(b.dataset.seg){P.seg=b.dataset.seg;render()}
   else if(b.dataset.ft)formType(b.dataset.ft);
