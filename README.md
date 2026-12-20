@@ -176,6 +176,9 @@ jibi/
 ├── icon-192.png          app icon
 ├── icon-512.png          large app icon
 ├── screenshots/          app screenshots for this README (sample data)
+├── vendor/               receipt reader, served by Jibi itself (nothing is sent to other sites)
+│   ├── ocr/              Tesseract.js 5.1.1 + English and French fast text models
+│   └── pdf/              PDF.js 3.11.174, reads text from PDF receipts
 └── README.md             this file
 ```
 
@@ -183,6 +186,7 @@ jibi/
 
 - Edit `index.html` and open it in a browser to test. There's no build step.
 - **Test page:** `preview.html` (https://djsoroush.github.io/jibi/preview.html) is the next version with sample data, for trying changes on a real phone before they go live. Nothing is saved there, and it never touches the real app's data. It's the same code as `index.html` with `const PREVIEW=true;`.
+- **Receipt reader (Split):** photos are straightened, cropped to the paper and cleaned of shadows on the phone, then read with Tesseract. Screenshots (light or dark mode) and PDFs are detected and handled their own way; scanned PDFs are read like photos. If the numbers don't add up to the receipt total, a second reading method is tried automatically.
 - Push to `main`; GitHub Pages publishes it automatically.
 - Screenshots are taken in preview mode (sample data) at 390×844, 2× scale, with headless Chrome. Retake them whenever the design changes.
 - Keep stored data backward-compatible: never rename the `localStorage` keys or the payment fields above without converting old data.
