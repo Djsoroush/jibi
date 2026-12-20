@@ -286,7 +286,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .qa b{color:var(--ora)}
 .sic{display:flex;flex-wrap:wrap;gap:6px}
 .pc{min-height:36px;padding:0 12px;border-radius:999px;font-size:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--mute)}
-.pc.on{background:var(--pc);border-color:var(--pc);color:#fff}.pc.sm{font-size:12px;min-height:32px}
+.pc.on{background:var(--pc);border-color:var(--pc);color:#fff}.pc.on[style*='--ink']{color:var(--bg)}.pc.sm{font-size:12px;min-height:32px}
 .ilist{list-style:none;margin:0;padding:0;border-radius:16px;background:var(--card);overflow:hidden}
 .ilist li+li{border-top:1px solid var(--line)}
 .irow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;width:100%;border:0;border-radius:0;background:none;padding:10px 14px;min-height:56px;text-align:start;font-weight:400}
@@ -331,6 +331,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .rtabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
 .rtab{flex:none;min-height:38px;border-radius:999px;font-size:14px;padding:0 14px;white-space:nowrap}.rtab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .rtab i{font-style:normal;margin-inline-start:4px}.rtab i.ok{color:var(--grn)}.rtab i.wn{color:var(--ora)}
+.scan .pick{background:var(--bg);border-style:solid;border-color:var(--line);color:var(--ink)}.scan .pick svg.i{color:var(--c-card)}
 .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}.acts .upl2{grid-column:1/-1}
 .upl2{flex-direction:row;justify-content:center;align-items:center;gap:8px;position:relative;cursor:pointer;min-height:48px;border-radius:12px;border:1.5px dashed var(--c-card);color:var(--c-card);font-weight:800;font-size:15px}
 .pyr{display:grid;gap:6px;margin-bottom:12px}.pyr b{font-size:15px}.pyr small{color:var(--mute)}
@@ -368,6 +369,7 @@ input,select{min-height:48px;border:1px solid var(--line);border-radius:12px;pad
 .tseg button{min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;padding:4px 2px}
 .tseg button[aria-pressed=true]{border-color:var(--tc);box-shadow:inset 0 0 0 2px var(--tc)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;display:block;text-align:start}
 .rep{display:grid;grid-template-columns:auto 80px minmax(0,1fr);gap:8px;align-items:center;color:var(--ink);font-weight:600}
 .sw{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border-radius:14px;padding:12px 14px;color:var(--ink);font-size:16px;font-weight:700;cursor:pointer}
 .sw small{display:block;font-size:13px;color:var(--mute);font-weight:600}
@@ -637,7 +639,7 @@ $('cp').onclick=()=>{cv--;render()};
 $('cn').onclick=()=>{cv++;render()};
 $('prev').onclick=()=>{view--;render()};
 $('nextm').onclick=()=>{view++;render()};
-$('fab').onclick=()=>{if(tab=='split'){const f=document.querySelector('#v-split input[data-files]');if(f)f.click()}else openForm(null)};
+$('fab').onclick=()=>{if(tab=='split'){const f=document.querySelector('#v-split input[capture]')||document.querySelector('#v-split input[data-files]');if(f)f.click()}else openForm(null)};
 $('addb').onclick=()=>openForm(null);
 $('rem').onchange=()=>{P.rem=+$('rem').value;render()};
 document.body.addEventListener('click',e=>{
@@ -697,7 +699,7 @@ settleT:'Settle up',pays:(a,b)=>`${a} → ${b}`,nothing:'Nobody owes anything',s
 shareAll:'Share with everyone',details:'Show receipts & edit',hide:'Hide details',copied:'Copied — paste it in your chat',
 msgYour:n=>`${n}, your share:`,msgSub:'Subtotal',msgTotal:'Your total',msgPaid:'You paid',msgSend:(a,p)=>`👉 Please send ${a} to ${p}. Thanks!`,msgGet:(a,p)=>`👉 You get ${a} from ${p}.`,
 rcN:n=>`${n} receipt${n==1?'':'s'}`,toCollect:'to collect',allSettled:'All settled',total:'Total',newRc:'New receipt',newQ:'Where does this receipt go?',startNew:'Start a new split',addTo:n=>`Add to “${n}”`,moveTo:'Move or join…',joinT:'Join with another receipt in this split',moveT:'Move to another split',moveNew:'Move to a new split',sep:'Separate',sepT:'Make this file its own receipt',foundRc:(n,l)=>`Found ${n} receipts: ${l}. Check each one.`,learnN:'Jibi remembers your changes for next time.',pasteB:'Or paste the receipt’s text (most accurate)',pasteT:'Paste receipt text',pasteH:'On iPhone: open the receipt photo in Photos, tap the Live Text button (lines in a square), then Copy All, and paste here. Or tap the box and choose Scan Text.',pasteGo:'Read text',
-scanB:'Scan receipts',scanS:'Take a photo, or pick photos, screenshots or PDFs. Several at once is fine.',pasteS:'Paste text',handS:'Type it in',privS:'Receipts are read on your phone. Nothing is uploaded.',yourSplits:'Your splits',
+scanB:'Take photos',scanS:'Snap one receipt or several, one photo after another. A long receipt can take 2–3 photos.',pickB:'Choose photos, screenshots or PDFs',takeMore:'Take another photo',addMore:'Add from Photos or Files',moreH:'Keep adding photos: Jibi reads them while you take the next one, and sorts them into receipts by their totals.',contN:n=>`Continue with ${n} file${n==1?'':'s'}`,photoN:n=>`Photo ${n}`,pasteS:'Paste text',handS:'Type it in',privS:'Receipts are read on your phone. Nothing is uploaded.',yourSplits:'Your splits',
 readingT:'Reading your receipts…',readDone:'Done reading',readingS:'This happens on your phone, so it stays private.',st_wait:'Waiting…',st_prep:'Getting the photo ready…',st_read:p=>`Reading… ${p}%`,st_fail:'Couldn’t read this one. You can type the items in.',st_warn:'Please check the prices on the next screen.',itN:n=>`${n} item${n==1?'':'s'}`,
 goesTo:'Put it in',newSplitC:'A new split',cont:'Continue',contW:'Reading…',typeIn:'Type the items in',untitled:'New split',cancel:'Cancel',
 s1:'Receipt',s2:'People',s3:'Who had what',s4:'Settle up',rcOkT:'Adds up to the receipt total',rcNoTot:'Type the receipt total to double-check',rcBadH:'Tap a price to fix it, or add an item that’s missing.',chkP:'Check this price',noItems:'No items yet',noX:'None',
@@ -714,12 +716,12 @@ settleT:'تسویه',pays:(a,b)=>`${a} ← ${b}`,nothing:'کسی بدهکار ن
 shareAll:'ارسال برای همه',details:'رسیدها و ویرایش',hide:'بستن جزئیات',copied:'کپی شد — در چت بچسبانید',
 msgYour:n=>`${n}، سهم شما:`,msgSub:'جمع',msgTotal:'جمع سهم شما',msgPaid:'پرداختی شما',msgSend:(a,p)=>`👉 لطفاً ${a} برای ${p} بفرستید. ممنون!`,msgGet:(a,p)=>`👉 ${a} از ${p} می‌گیرید.`,
 rcN:n=>`${N(n)} رسید`,toCollect:'برای دریافت',allSettled:'همه تسویه شد',total:'جمع',newRc:'رسید جدید',newQ:'این رسید کجا برود؟',startNew:'شروع دنگ جدید',addTo:n=>`افزودن به «${n}»`,moveTo:'انتقال یا ادغام…',joinT:'ادغام با رسید دیگر همین دنگ',moveT:'انتقال به دنگ دیگر',moveNew:'انتقال به دنگ جدید',sep:'جدا کردن',sepT:'این فایل یک رسید جداگانه شود',foundRc:(n,l)=>`${N(n)} رسید پیدا شد: ${l}. هر کدام را بررسی کنید.`,learnN:'جیبی تغییرات شما را برای دفعه بعد به خاطر می‌سپارد.',pasteB:'یا متن رسید را بچسبانید (دقیق‌ترین روش)',pasteT:'چسباندن متن رسید',pasteH:'در آیفون: عکس رسید را در Photos باز کنید، دکمه Live Text (خطوط داخل مربع) را بزنید، Copy All را بزنید و اینجا بچسبانید. یا روی کادر بزنید و Scan Text را انتخاب کنید.',pasteGo:'خواندن متن',
-scanB:'اسکن رسید',scanS:'عکس بگیرید یا عکس، اسکرین‌شات یا PDF انتخاب کنید. چند تا با هم هم می‌شود.',pasteS:'چسباندن متن',handS:'وارد کردن دستی',privS:'رسیدها روی گوشی خودتان خوانده می‌شوند. چیزی آپلود نمی‌شود.',yourSplits:'دنگ‌های شما',
+scanB:'عکس گرفتن',scanS:'از یک یا چند رسید، پشت سر هم عکس بگیرید. برای رسید بلند ۲ یا ۳ عکس کافی است.',pickB:'انتخاب عکس، اسکرین‌شات یا PDF',takeMore:'عکس بعدی',addMore:'افزودن از Photos یا Files',moreH:'به عکس گرفتن ادامه دهید: جیبی همزمان عکس‌ها را می‌خواند و بر اساس جمع هر رسید، آن‌ها را جدا می‌کند.',contN:n=>`ادامه با ${N(n)} فایل`,photoN:n=>`عکس ${N(n)}`,pasteS:'چسباندن متن',handS:'وارد کردن دستی',privS:'رسیدها روی گوشی خودتان خوانده می‌شوند. چیزی آپلود نمی‌شود.',yourSplits:'دنگ‌های شما',
 readingT:'در حال خواندن رسیدها…',readDone:'خواندن تمام شد',readingS:'این کار روی گوشی خودتان انجام می‌شود و خصوصی می‌ماند.',st_wait:'در انتظار…',st_prep:'آماده‌سازی عکس…',st_read:p=>`در حال خواندن… ${p}٪`,st_fail:'این یکی خوانده نشد. می‌توانید اقلام را دستی وارد کنید.',st_warn:'لطفاً قیمت‌ها را در صفحه بعد بررسی کنید.',itN:n=>`${N(n)} قلم`,
 goesTo:'کجا اضافه شود؟',newSplitC:'دنگ جدید',cont:'ادامه',contW:'در حال خواندن…',typeIn:'وارد کردن دستی اقلام',untitled:'دنگ جدید',cancel:'انصراف',
-s1:'رسید',s2:'افراد',s3:'چه کسی چه خورد',s4:'تسویه',rcOkT:'با جمع رسید برابر است',rcNoTot:'جمع رسید را وارد کنید تا بررسی شود',rcBadH:'روی قیمت بزنید تا درستش کنید، یا قلم جاافتاده را اضافه کنید.',chkP:'این قیمت را بررسی کنید',noItems:'هنوز قلمی نیست',noX:'هیچ',
+s1:'رسید',s2:'افراد',s3:'سهم هر نفر',s4:'تسویه',rcOkT:'با جمع رسید برابر است',rcNoTot:'جمع رسید را وارد کنید تا بررسی شود',rcBadH:'روی قیمت بزنید تا درستش کنید، یا قلم جاافتاده را اضافه کنید.',chkP:'این قیمت را بررسی کنید',noItems:'هنوز قلمی نیست',noX:'هیچ',
 addAnother:'اسکن رسید دیگر',moreRc:'انتقال، ادغام یا حذف',next:'بعدی',whoT:'چه کسانی شریک‌اند؟',recentP:'افزودن دوباره',whoPaid:'چه کسی پرداخت کرد؟',onRcs:'چه کسانی در هر خرید بودند؟',onRcsH:'فقط همین افراد در آن رسید شریک‌اند.',addOne:'حداقل یک دوست اضافه کنید',
-asT:'چه کسی چه خورد؟',asH:'یک نفر را انتخاب کنید، بعد روی اقلامش بزنید. دوباره بزنید تا برداشته شود. برای سهم نابرابر ⋯ را بزنید.',eqAll:'همه را مساوی تقسیم کن',eqRest:'بقیه را مساوی تقسیم کن',left:n=>`${N(n)} قلم مانده`,allAs:'همه اقلام تقسیم شد',shares:'سهم‌ها',xAuto:'مالیات، هزینه‌ها و انعام خودکار تقسیم می‌شوند. برای تغییر روی هر کدام بزنید.',nextRc:n=>`بعدی: ${n}`,seeRes:'ببینید چه کسی چقدر بدهکار است',goAs:'برای تمام کردن تقسیم اقلام بزنید.'}};
+asT:'سهم هر نفر از اقلام',asH:'یک نفر را انتخاب کنید، بعد روی اقلامش بزنید. دوباره بزنید تا برداشته شود. برای سهم نابرابر ⋯ را بزنید.',eqAll:'همه را مساوی تقسیم کن',eqRest:'بقیه را مساوی تقسیم کن',left:n=>`${N(n)} قلم مانده`,allAs:'همه اقلام تقسیم شد',shares:'سهم‌ها',xAuto:'مالیات، هزینه‌ها و انعام خودکار تقسیم می‌شوند. برای تغییر روی هر کدام بزنید.',nextRc:n=>`بعدی: ${n}`,seeRes:'ببینید چه کسی چقدر بدهکار است',goAs:'برای تمام کردن تقسیم اقلام بزنید.'}};
 const s_=()=>ST[P.lang];
 const SK='jibi-splits2';
 let splits=[],spId=null,rcId=null,spMsg='',spSheet=null,spOpenP={};
@@ -757,14 +759,14 @@ function skewOf(G,W,H,x0,y0,x1,y1){ // angle (degrees) that makes the text lines
   const sc=a=>{const r=a*Math.PI/180,s=Math.sin(r),c=Math.cos(r),off=(x1-x0)+10,bins=new Float64Array((y1-y0)+2*off);for(let i=0;i<n;i+=step){const b=Math.round(py[i]*c-px[i]*s)+off;if(b>=0&&b<bins.length)bins[b]++}let v=0;for(const b of bins)v+=b*b;return v};
   let best=0,bv=sc(0);for(let a=-12;a<=12;a+=1){const v=sc(a);if(v>bv*1.0001){bv=v;best=a}}
   let fine=best;for(let a=best-1;a<=best+1;a+=.25){const v=sc(a);if(v>bv){bv=v;fine=a}}return Math.abs(fine)<.4?0:fine}
-async function prepImage(src,bin){ // straighten, crop to the paper and clean shadows, so the reader sees crisp text
+async function prepImage(src,bin,asPhoto){ // straighten, crop to the paper and clean shadows, so the reader sees crisp text
   let im=src,u=null;if(!(src instanceof HTMLCanvasElement)){const o=await loadImg(src);im=o.im;u=o.u}
   try{const W0=im.naturalWidth||im.width,H0=im.naturalHeight||im.height;
     const sw=Math.min(700,W0),sk=W0/sw,sh=Math.max(1,Math.round(H0/sk)),s=cnv(sw,sh),sx=s.getContext('2d',{willReadFrequently:true});sx.drawImage(im,0,0,sw,sh);
     const sd=sx.getImageData(0,0,sw,sh).data,n=sw*sh,g=new Uint8Array(n),hist=new Array(256).fill(0);let col=0;
     for(let i=0;i<n;i++){const r=sd[i*4],gg=sd[i*4+1],b=sd[i*4+2],v=(.3*r+.59*gg+.11*b)|0;g[i]=v;hist[v]++;if(Math.max(r,gg,b)-Math.min(r,gg,b)>45)col++}
     let mode=0;for(let k=1;k<256;k++)if(hist[k]>hist[mode])mode=k;let near=0;for(let k=Math.max(0,mode-3);k<=Math.min(255,mode+3);k++)near+=hist[k];
-    const digital=near/n>.45,dark=digital&&mode<110;
+    const digital=!asPhoto&&near/n>.45,dark=(asPhoto||digital)&&mode<110;
     let cx=0,cy=0,cw=W0,ch=H0,ang=0;
     if(!digital){ // find the paper: bright and not colorful (tables are usually brown, grey or dark)
       const t=otsu(hist,n);const P=new Uint8Array(n);for(let i=0;i<n;i++){const r=sd[i*4],gg=sd[i*4+1],b=sd[i*4+2];P[i]=g[i]>t&&Math.max(r,gg,b)-Math.min(r,gg,b)<60?1:0}
@@ -855,7 +857,9 @@ const MONEYG=/(-)?\$?\s?(\d{1,5})\s?[.,]\s?(\d{2})(?![\d%])(\s*-)?/g;
 const SKIP=/temporary hold|balance due|change due|^change\b|cash|visa|mastercard|master card|amex|debit|interac|ending in|card ?#|card number|card type|auth|approved|approval|points|you saved|payment|tender|merchant|terminal|transaction|trans\.? type|account|ref(erence)? ?#|thank you|merci|store #|tel[: ]|phone|www\.|http|invoice #|receipt #|order#|table \d|server|guests?|cashier|caissi|nombre d.articles|solde|optimum|datetime|retain this|customer copy|^\s*#/i;
 const isCode=w=>/^[A-Z]{2,6}\)?$/.test(w)&&!/[AEIOU]/.test(w);
 const junkTok=w=>/^[\d.,]+$/.test(w)||/^\p{L}$/u.test(w)||/^[^A-Za-zÀ-ÿ0-9]+$/.test(w)||/^\d{1,2}$/.test(w)||/^[A-Za-z]$/.test(w)||/^[a-z]{1,2}[^a-z\s]*$/.test(w);
-function cleanLine(raw){return raw.replace(/[|_“”"‘’`~«»°§¢]+/g,' ').replace(/^[^A-Za-z0-9$-]+/,'').replace(/\s+/g,' ').trim()}
+function cleanLine(raw){let l=raw.replace(/[|_“”"‘’`~«»°§¢]+/g,' ').replace(/^[^A-Za-z0-9$-]+/,'').replace(/\s+/g,' ').trim();
+  if(/\b(sub-?total|total|tps|tvq|gst|qst|hst|pst|tax\w*)\b/i.test(l)&&!/\d:\d\d:\d\d/.test(l))l=l.replace(/(\d)\s?[:;]\s?(\d{2})(\s*[A-Z]{0,3})$/,'$1.$2$3'); // 32:58 misread for 32.58
+  return l}
 function lastMoney(l){let m,last=null;MONEYG.lastIndex=0;while(m=MONEYG.exec(l))last={i:m.index,len:m[0].length,neg:!!(m[1]||m[4]),v:Math.round(+(m[2]+'.'+m[3])*100)};
   if(!last)return null;const tail=l.slice(last.i+last.len);if(tail.replace(/[^A-Za-z0-9]/g,'').length>3)return null;
   const fl=(tail.match(/\b([A-Z*]{1,3})\b/)||[])[1]||'';return{...last,flag:fl}}
@@ -973,8 +977,8 @@ const rscore=x=>(fits(x)?1000:0)+(x.total!=null?50:0)+x.items.filter(i=>i.p>0).l
 function parseBest(L){let x=parseLines(L);if(x.items.length<2){const y=pairCols(L,x);if(rscore(y)>rscore(x))x=y}return x}
 async function readImage(src,pg){ // tries the quickest way first, then other ways only if the numbers don't add up
   pg('prep',0);const c=await prepImage(src);let best=null;
-  const tries=c.kind=='digital'?[[c,6],[c,4]]:[[c,6],[c,4],['bin',6]];
-  for(let k=0;k<tries.length;k++){let[cv,psm]=tries[k];if(cv=='bin'){pg('prep',0);cv=await prepImage(src,1)}
+  const tries=c.kind=='digital'?[[c,6],[c,4],['photo',6]]:[[c,6],[c,4],['bin',6]];
+  for(let k=0;k<tries.length;k++){let[cv,psm]=tries[k];if(cv=='bin'||cv=='photo'){pg('prep',0);cv=await prepImage(src,cv=='bin',cv=='photo')}
     const L=await ocr(cv,psm,p=>pg('read',(k+p)/(k+1)));const x=parseBest(L);
     if(!best||rscore(x)>rscore(best.x))best={lines:L,x};if(fits(best.x))break}
   return best}
@@ -992,34 +996,37 @@ async function readReceipt(f,pg){pg=pg||(()=>{});const pdf=/pdf/i.test(f.type)||
 // --- reading receipts: several at once, with live progress ---
 let spRead=null,spStep='rc',spBrush='*';
 const RN=2; // two files in flight: one being prepared while the other is read
-async function addFiles(list,toId){
-  warmReader();const t=s_();
-  spRead={to:toId||(splits.length?'':'new'),fixed:!!toId,done:false,files:[...list].map(f=>{const pdf=/pdf/i.test(f.type)||/\.pdf$/i.test(f.name||'');return{f,n:f.name||'receipt',pdf,url:pdf?'':URL.createObjectURL(f),st:'wait',pct:0}})};
-  if(!spRead.to)spRead.to='new';
-  renderSplit();try{scrollTo(0,0)}catch(e){}
-  const R=spRead;let next=0;
-  const one=async F=>{F.st='prep';drawRead();
-    try{const to=new Promise((_,no)=>setTimeout(()=>no('timeout'),F.pdf?60000:90000));
-      F.res=await Promise.race([readReceipt(F.f,(s,q)=>{if(s=='read'){F.st='read';F.pct=Math.round(q*100)}else if(s=='prep')F.st='prep';drawRead()}),to]);
-      F.st=fits(F.res.x)?'ok':F.res.x.items.length?'warn':'fail'}
-    catch(e){F.st='fail';if(e=='timeout'){try{(await ocrP).terminate()}catch(z){}ocrP=null}}
-    drawRead()};
-  await Promise.all(Array.from({length:Math.min(RN,R.files.length)},async()=>{while(next<R.files.length)await one(R.files[next++])}));
-  if(spRead!==R)return;R.done=true;
-  if(R.fixed||!splits.length)finishRead();else drawRead()}
-function drawRead(){if(!spRead)return;const el=$('sp-read');if(!el){renderSplit();return}el.outerHTML=readHtml()}
-function readHtml(){const t=s_(),R=spRead,ok=R.files.filter(F=>F.st=='ok'||F.st=='warn').length;
+function addFiles(list,toId){
+  warmReader();const first=!spRead;
+  if(first)spRead={to:toId||'new',fixed:!!toId,done:false,busy:0,files:[]};
+  const R=spRead;R.done=false;
+  [...list].forEach(f=>{const pdf=/pdf/i.test(f.type)||/\.pdf$/i.test(f.name||'');R.files.push({f,n:f.name&&!/^image\.(jpe?g|heic|png)$/i.test(f.name)?f.name:s_().photoN(R.files.length+1),pdf,url:pdf?'':URL.createObjectURL(f),st:'wait',pct:0})});
+  if(first){renderSplit();try{scrollTo(0,0)}catch(e){}}else drawRead();
+  pump(R)}
+async function readOne(F){F.st='prep';drawRead();
+  try{const to=new Promise((_,no)=>setTimeout(()=>no('timeout'),F.pdf?60000:90000));
+    F.res=await Promise.race([readReceipt(F.f,(s,q)=>{if(s=='read'){F.st='read';F.pct=Math.round(q*100)}else if(s=='prep')F.st='prep';drawRead()}),to]);
+    F.st=fits(F.res.x)?'ok':F.res.x.items.length?'warn':'fail'}
+  catch(e){F.st='fail';if(e=='timeout'){try{(await ocrP).terminate()}catch(z){}ocrP=null}}}
+function pump(R){ // reads photos while you keep taking more; two at a time
+  while(R.busy<RN){const F=R.files.find(x=>x.st=='wait');if(!F)break;R.busy++;
+    readOne(F).then(()=>{R.busy--;if(spRead!==R)return;if(!R.files.some(x=>/wait|prep|read/.test(x.st)))R.done=true;else pump(R);drawRead()})}}
+function drawRead(){if(!spRead)return;const a=$('sp-rdyn'),b=$('sp-rgo');if(!a||!b){renderSplit();return}a.innerHTML=readDyn();b.outerHTML=readGo()} // the photo buttons stay in place, so a camera that's open keeps working
+function readHtml(){const t=s_();return`<div id="sp-read"><div id="sp-rdyn">${readDyn()}</div>
+  <div class="two" style="margin-top:12px"><label class="upl2">${CAM}<span>${esc(t.takeMore)}</span><input type="file" accept="image/*" capture="environment" data-files="more"></label><label class="upl2">${FI}<span>${esc(t.addMore)}</span><input type="file" multiple accept="image/*,application/pdf" data-files="more"></label></div>
+  <p class="hint" style="margin:8px 2px 0">${esc(t.moreH)}</p>
+  <div class="stick">${readGo()}<button class="lk" data-rcancel="1" style="justify-self:center">${esc(t.cancel||'Cancel')}</button></div></div>`}
+function readGo(){const t=s_(),R=spRead,ok=R.files.filter(F=>F.st=='ok'||F.st=='warn').length;return`<button class="addb wide" id="sp-rgo" data-rgo="1"${R.done?'':' disabled'}>${esc(R.done?(ok?t.contN(R.files.length):t.typeIn):t.contW)}</button>`}
+function readDyn(){const t=s_(),R=spRead;
   const line=F=>F.st=='wait'?t.st_wait:F.st=='prep'?t.st_prep:F.st=='read'?t.st_read(N(F.pct)):F.st=='fail'?t.st_fail:
     `${F.res.meta.store?F.res.meta.store+' · ':''}${t.itN(F.res.x.items.length)}${F.res.x.total!=null?' · '+c2(F.res.x.total):''}`;
-  return`<div id="sp-read"><h2 style="margin:14px 0 4px">${esc(R.done?t.readDone:t.readingT)}</h2><p class="lab sub">${esc(t.readingS)}</p>
+  return`<h2 style="margin:14px 0 4px">${esc(R.done?t.readDone:t.readingT)}</h2><p class="lab sub">${esc(t.readingS)}</p>
   <ul class="rdl">${R.files.map(F=>`<li class="rd ${F.st}">${F.url?`<img src="${esc(F.url)}" alt="">`:`<span class="rdp">${FI}<b>PDF</b></span>`}
     <span class="rdt"><b>${esc(F.n)}</b><small>${F.st=='ok'?'✓ ':F.st=='warn'?'⚠ ':''}${esc(line(F))}</small>${F.st=='warn'?`<small class="wn">${esc(t.st_warn)}</small>`:''}
     ${F.st=='prep'||F.st=='read'||F.st=='wait'?`<span class="bar"><i style="width:${F.st=='read'?Math.max(8,F.pct):F.st=='prep'?4:0}%"></i></span>`:''}</span></li>`).join('')}</ul>
   ${!R.fixed&&splits.length?`<h4 class="lab2" style="margin:18px 0 8px">${esc(t.goesTo)}</h4><div class="sic">
-    <button class="pc${R.to=='new'?' on':''}" style="--pc:#101418" data-rto="new">+ ${esc(t.newSplitC)}</button>
-    ${splits.slice(0,4).map(s=>`<button class="pc${R.to==s.id?' on':''}" style="--pc:#101418" data-rto="${esc(s.id)}">${esc(sname(s))}</button>`).join('')}</div>`:''}
-  <div class="stick"><button class="addb wide" data-rgo="1"${R.done?'':' disabled'}>${esc(R.done?(ok?t.cont:t.typeIn):t.contW)}</button>
-  <button class="lk" data-rcancel="1" style="justify-self:center">${esc(t.cancel||'Cancel')}</button></div></div>`}
+    <button class="pc${R.to=='new'?' on':''}" style="--pc:var(--ink)" data-rto="new">+ ${esc(t.newSplitC)}</button>
+    ${splits.slice(0,4).map(s=>`<button class="pc${R.to==s.id?' on':''}" style="--pc:var(--ink)" data-rto="${esc(s.id)}">${esc(sname(s))}</button>`).join('')}</div>`:''}`}
 const AR=()=>P.lang=='fa'?'←':'→';
 const sname=s=>s.name||s.receipts.map(r=>r.store).filter(Boolean).join(' + ')||s_().untitled;
 async function finishRead(){const R=spRead;if(!R)return;spRead=null;
@@ -1062,7 +1069,8 @@ function renderSplit(){
   L.hidden=!!g;E.hidden=!g;if(g)L.innerHTML='';else E.innerHTML='';
   if(!g){
     L.innerHTML=`<h2 style="margin:10px 0 4px">${esc(t.splitT)}</h2><p class="lab sub">${esc(t.splitS)}</p>
-      <div class="scan"><label class="scanb">${CAM}<span><b>${esc(t.scanB)}</b><small>${esc(t.scanS)}</small></span><input type="file" multiple accept="image/*,application/pdf" data-files="new" id="sp-file"></label>
+      <div class="scan"><label class="scanb">${CAM}<span><b>${esc(t.scanB)}</b><small>${esc(t.scanS)}</small></span><input type="file" accept="image/*" capture="environment" data-files="new" id="sp-cam"></label>
+      <label class="upl2 pick">${FI}<span>${esc(t.pickB)}</span><input type="file" multiple accept="image/*,application/pdf" data-files="new" id="sp-file"></label>
       <div class="two"><button data-paste="new">${esc(t.pasteS)}</button><button data-hand="1">${esc(t.handS)}</button></div>
       <p class="hint" style="margin:2px 0 0">🔒 ${esc(t.privS)}</p></div>
       ${splits.length?`<h2>${esc(t.yourSplits)}</h2>`:''}
@@ -1097,7 +1105,7 @@ function stepPeople(g,t){const rec=recentPeople(g);
   return`<h2>${esc(t.whoT)}</h2>
   <div class="ppl">${g.people.map(p=>`<span class="pp">${pav(g,p.id)}<span>${esc(pname(g,p.id))}</span>${p.id=='me'?'':`<button class="x" data-rmp="${esc(p.id)}" aria-label="Remove">×</button>`}</span>`).join('')}</div>
   <form class="addp" data-addp="1" style="margin-top:10px"><input id="sp-np" placeholder="${esc(t.addP)}" autocomplete="off" enterkeyhint="done"><button class="addb" aria-label="Add">+</button></form>
-  ${rec.length?`<p class="lab2" style="margin:12px 0 6px">${esc(t.recentP)}</p><div class="sic">${rec.map(n=>`<button class="pc" style="--pc:#101418" data-addn="${esc(n)}">+ ${esc(n)}</button>`).join('')}</div>`:''}
+  ${rec.length?`<p class="lab2" style="margin:12px 0 6px">${esc(t.recentP)}</p><div class="sic">${rec.map(n=>`<button class="pc" style="--pc:var(--ink)" data-addn="${esc(n)}">+ ${esc(n)}</button>`).join('')}</div>`:''}
   ${P.name?'':`<label style="margin-top:14px"><span>${esc(t.myName)}</span><input data-myname="1" value="" placeholder="${esc(t.me)}"></label>`}
   <h2>${esc(t.whoPaid)}</h2>
   ${g.receipts.map(rr=>`<div class="pyr">${g.receipts.length>1?`<b>${esc(rr.store||t.newRc)} <small>${esc(c2(compute(rr).sum))}</small></b>`:''}<div class="sic">${g.people.map(p=>`<button class="pc${rr.payer==p.id?' on':''}" style="--pc:${pcol(g,p.id)}" data-pay="${esc(rr.id)}|${esc(p.id)}">${esc(pname(g,p.id))}</button>`).join('')}</div></div>`).join('')}
@@ -1108,7 +1116,7 @@ function stepAssign(g,r,t){if(spBrush!='*'&&!r.ppl.includes(spBrush))spBrush='*'
   const un=r.items.filter(it=>!asgn(r,it)).length,lf=gLeft(g),nx=g.receipts.find(x=>x!==r&&x.items.some(it=>!asgn(x,it)));
   return`${rtabs(g,t,x=>!x.items.some(it=>!asgn(x,it)))}
   <h2 style="margin-top:16px">${esc(t.asT)}</h2><p class="hint" style="margin:-6px 0 10px">${esc(t.asH)}</p>
-  <div class="brush"><button class="pc${spBrush=='*'?' on':''}" style="--pc:#101418" data-brush="*">${esc(t.everyone)}</button>${r.ppl.map(id=>`<button class="pc${spBrush==id?' on':''}" style="--pc:${pcol(g,id)}" data-brush="${esc(id)}">${esc(pname(g,id))}</button>`).join('')}</div>
+  <div class="brush"><button class="pc${spBrush=='*'?' on':''}" style="--pc:var(--ink)" data-brush="*">${esc(t.everyone)}</button>${r.ppl.map(id=>`<button class="pc${spBrush==id?' on':''}" style="--pc:${pcol(g,id)}" data-brush="${esc(id)}">${esc(pname(g,id))}</button>`).join('')}</div>
   <div class="asb ${un?'':'ok'}"><span>${un?esc(t.left(un)):'✓ '+esc(t.allAs)}</span>${un?`<button class="lk" data-eqrest="1">${esc(un==r.items.length?t.eqAll:t.eqRest)}</button>`:''}</div>
   <ul class="ilist">${r.items.map(it=>{const w=wOf(r,it),ks=Object.keys(w),W=ks.reduce((s,k)=>s+w[k],0),uneven=ks.some(k=>w[k]!=1);
     return`<li class="arow"><button class="irow${ks.length?'':' un'}" data-tap="${esc(it.id)}"><span class="in"><b>${esc(it.n||'—')}</b><small>${ks.length?(uneven?ks.map(k=>`${esc(pname(g,k))} ${esc(N(w[k]))}/${esc(N(W))}`).join(' · '):ks.length==r.ppl.length&&ks.length>1?esc(t.everyone):''):esc(t.tapAssign)}</small></span>
@@ -1151,7 +1159,7 @@ function renderSheet(){
     <div class="two"><label><span>${esc(t.name)}</span><input data-xf="n" value="${esc(x.n)}"></label><label><span>${esc(t.amount)}</span><input type="number" inputmode="decimal" step="0.01" data-xf="c" value="${(x.c/100).toFixed(2)}"></label></div>
     <h4>${esc(t.how)}</h4>
     <div class="mopts">${['tax','equal','prop','items'].map(m=>`<button type="button" class="mo${x.m==m?' on':''}" data-xm="${m}"><b>${esc(t['m_'+m])}</b><small>${esc(t['md_'+m])}</small></button>`).join('')}</div>
-    ${x.m=='items'?`<div class="sic">${r.items.map(it=>`<button type="button" class="pc sm${(x.its||[]).includes(it.id)?' on':''}" style="--pc:#101418" data-xit="${esc(it.id)}">${esc((it.n||'—').slice(0,28))}</button>`).join('')}</div>`:''}
+    ${x.m=='items'?`<div class="sic">${r.items.map(it=>`<button type="button" class="pc sm${(x.its||[]).includes(it.id)?' on':''}" style="--pc:var(--ink)" data-xit="${esc(it.id)}">${esc((it.n||'—').slice(0,28))}</button>`).join('')}</div>`:''}
     <div class="fb"><button type="button" class="dl" data-rmx="${esc(x.id)}">${esc(t.delX)}</button><button type="button" class="addb" data-shx="1">${esc(t.close)}</button></div>`}
   sh.hidden=false;
 }
@@ -1244,7 +1252,7 @@ $('spsheet').addEventListener('change',e=>{const el=e.target,d=el.dataset,r=rc_(
   if(d.if)gUpd(()=>{if(d.if=='tax'){it.tax=el.checked;it.taxSet=1;teach(it.n,'tax',el.checked)}else if(d.if=='p')it.p=Math.round((+el.value||0)*100);else{it.n=el.value;if(!it.taxSet)it.tax=autoTax(el.value)}});
   else if(d.xf)gUpd(()=>{if(d.xf=='c')x.c=Math.round((+el.value||0)*100);else x.n=el.value});
 });
-window.__jr={readReceipt,parseLines,meta,prepImage}; // used by the test page checks
+window.__jr={readReceipt,parseLines,meta,prepImage,get spRead(){return spRead}}; // used by the test page checks
 if(PREVIEW){splits=[sampleSplit()];if(!P.name)P.name='Soroush'}
 else{try{splits=JSON.parse(localStorage.getItem(SK))||[]}catch(e){splits=[]}}
 
