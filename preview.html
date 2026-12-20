@@ -862,8 +862,8 @@ function sampleSplit(){
 const MONEY=/(-)?\s?\$?\s?(\d{1,5})\s?[.,]\s?(\d{2})\s*(-)?\s*([A-Za-z*]{1,3})?\s*$/;
 const MONEYG=/(-)?\$?\s?(\d{1,5})\s?[.,]\s?(\d{2})(?![\d%])(\s*-)?/g;
 const SKIP=/temporary hold|balance due|change due|^change\b|cash|visa|mastercard|master card|amex|debit|interac|ending in|card ?#|card number|card type|auth|approved|approval|points|you saved|payment|tender|merchant|terminal|transaction|trans\.? type|account|ref(erence)? ?#|thank you|merci|store #|tel[: ]|phone|www\.|http|invoice #|receipt #|order#|table \d|server|guests?|cashier|caissi|membre?\b|member|nombre d.articles|solde|optimum|datetime|retain this|customer copy|^\s*#/i;
-const isCode=w=>/^[A-Z]{2,6}\)?$/.test(w)&&!/[AEIOU]/.test(w);
-const junkTok=w=>/^[\d.,]+$/.test(w)||/^\p{L}$/u.test(w)||/^[^A-Za-zÀ-ÿ0-9]+$/.test(w)||/^\d{1,2}$/.test(w)||/^[A-Za-z]$/.test(w)||/^[a-z]{1,2}[^a-z\s]*$/.test(w);
+const isCode=w=>/^[A-Z]{2,6}\)?$/.test(w)&&!/[AEIOU]/.test(w)&&!/^(BBQ|XL|XXL|LG|SM|MD|PK|PCS|DZ|CRM|PB|BLT|TV|DVD|USB|HDMI|LED|BBQ|SPF|NY|MTL)$/.test(w);
+const junkTok=w=>!/^(x\d{1,3}|\d{1,4}(g|kg|ml|l|lb|oz|pk|ct)|\d+x\d+\w*)$/i.test(w)&&(/^[\d.,]+$/.test(w)||/^\p{L}$/u.test(w)||/^[^A-Za-zÀ-ÿ0-9]+$/.test(w)||/^\d{1,2}$/.test(w)||/^[A-Za-z]$/.test(w)||/^[a-z]{1,2}[^a-z\s]*$/.test(w));
 function cleanLine(raw){let l=raw.replace(/[|_“”"‘’`~«»°§¢]+/g,' ').replace(/^[^A-Za-z0-9$-]+/,'').replace(/\s+/g,' ').trim();
   if(/\b(sub-?total|total|tps|tvq|gst|qst|hst|pst|tax\w*)\b/i.test(l)&&!/\d:\d\d:\d\d/.test(l))l=l.replace(/(\d)\s?[:;]\s?(\d{2})(\s*[A-Z]{0,3})$/,'$1.$2$3'); // 32:58 misread for 32.58
   return l}
@@ -873,11 +873,14 @@ function lastMoney(l){let m,last=null;MONEYG.lastIndex=0;while(m=MONEYG.exec(l))
 function subsetSum(items,target){const n=items.length;if(n>22||target<=0)return null;let best=null;
   (function go(i,sum,pick){if(best)return;if(sum==target){best=pick.slice();return}if(i>=n||sum>target)return;pick.push(i);go(i+1,sum+items[i].p,pick);pick.pop();go(i+1,sum,pick)})(0,0,[]);return best}
 function parseLines(lines){
-  const pays=[];const items=[],extras=[];let total=null,subtotal=null,savings=0,afterTotal=false,pendingName='',pendingCode='',lastItem=null,taxBase=null;const codes=new Set();
+  if(lines.filter(l=>/\$\s?\d/.test(l)).length>=3)lines=lines.map(l=>l.replace(/(^|\s)[8S§5&]\s?(\d{1,3}[.,]\d{2})(?!\d)/g,'$1$$$2')); // a receipt that prints $ before prices: "843.81" was "$43.81"
+  const pays=[];const items=[],extras=[];let prevLab='',total=null,subtotal=null,savings=0,afterTotal=false,pendingName='',pendingCode='',lastItem=null,taxBase=null;const codes=new Set();
   const orphan=()=>{if(pendingName&&items.length&&/^\d{4,}\s+[A-Za-zÀ-ÿ]/.test(pendingName.raw||'')&&!/memb|client|carte|card/i.test(pendingName.raw)){items.push({id:uid(),n:pendingName.n,p:0,w:{},tax:/^[A-Z]/.test(pendingCode)?null:autoTax(pendingName.n),code:pendingCode,miss:1})}pendingName='';pendingCode=''};
   for(const raw of lines){
     const prev=lastItem;lastItem=null;
-    const l=cleanLine(raw);if(!l){continue}
+    let l=cleanLine(raw);if(!l){continue}
+    if(prevLab&&!/[a-zà-ÿ]{2,}/i.test(l)&&lastMoney(l)&&/\b(sub|sous|total|tps|tvq|gst|qst|hst|pst|tax|taxe|deposit|consigne|fees?|frais|tip|pourboire|amount|montant)/i.test(prevLab)){l=prevLab+' '+l;if(pendingName&&pendingName.raw==prevLab)pendingName=''} // label on one line, its amount on the next
+    prevLab=lastMoney(l)?'':l;
     const mm=lastMoney(l);
     if(mm&&/(cad\s?\$|credit|crédit|debit|débit|visa|mastercard|amex|interac|montant|amount)/i.test(l))pays.push(mm.v);
     if(!mm){ // name with its price on the next line, a code line, or a header
@@ -890,6 +893,7 @@ function parseLines(lines){
     const m={index:mm.i};const v0=mm.v;
     const kw=l.slice(0,m.index).toLowerCase().replace(/[^a-zà-ÿ ]/g,' ').replace(/\s+/g,' ').trim();
     const isSub=/\b(sub|sous) ?-? ?total\b/.test(kw),isTot=!isSub&&(/\btotal\b/.test(kw)&&kw.replace(/\b(grand|order|invoice|total|amount|due|to|pay|ttc|with|tip|tips|final|the|cad|x|xx|incl|tax)\b/g,'').replace(/\s/g,'').length<=3||/^(amount( due)?|montant|à payer|balance)$/.test(kw));
+    if(afterTotal&&subtotal==null&&!isTot&&!/incl/i.test(kw)&&/\b(tps|tvq|gst|qst|hst|pst|tax\w*|taxe)\b/i.test(kw)){subtotal=total;total=null;afterTotal=false} // "SUB_TOTAL" misread as "TOTAL"
     if(afterTotal){if(isTot&&!mm.neg){if(/tip|gratuit|pourboire/.test(kw)&&v0>total)total=v0;continue}if(/\b(tips?|gratuity|pourboire)\b/i.test(l)&&v0){extras.push({n:l.slice(0,m.index).trim().slice(0,30)||'Tip',c:v0,m:'equal',auto:1});total=(total||0)+v0}continue}
     const v=v0*(mm.neg?-1:1),flag=mm.flag.toUpperCase();
     let txt=l.slice(0,m.index).replace(/(\$?\s?\d{1,5}\s?[.,]\s?\d{2}\s*[A-Za-z]?\s*)+$/,'').trim();
@@ -913,6 +917,7 @@ function parseLines(lines){
       if(bm){const base=Math.round(+(bm[1]+'.'+bm[2])*100),rate=+bm[3].replace(',','.');taxBase=base;const exp=Math.round(base*rate/100);if(Math.abs(c-exp)>1)c=exp}
       const nm=/tps|gst/.test(comp)?'TPS (GST)':/tvq|tvo|qst/.test(comp)?'TVQ (QST)':/hst/.test(comp)?'HST':/pst/.test(comp)?'PST':txt.replace(/\s*\d{1,5}[.,]\d{2}\s*@.*$/,'').slice(0,30)||'Tax';
       if(c)extras.push({n:nm,c,m:'tax',auto:1});continue}
+    if(kind=='fee'&&subtotal!=null&&DEPN.test(low)&&extras.some(x=>x.c==v&&DEPN.test(x.n)))continue; // the deposit is listed twice (with the items and again in the totals)
     if(kind=='fee'&&prev&&v&&/deposit|consigne|eco|ehf|environment|contenant|bottle|can\b/i.test(low)){extras.push({n:(txt.slice(0,30)||'Deposit')+' · '+prev.n.slice(0,24),c:v,m:'items',its:[prev.id],auto:1,lk:1});lastItem=prev;continue}
     if(kind){orphan();if(v)extras.push({n:txt.slice(0,40)||kind,c:v,m:kind=='tip'?'equal':'prop',auto:1});continue}
     if(subtotal!=null&&!kind)continue; // nothing after the subtotal is a product (AMOUNT, card lines…)
@@ -921,10 +926,10 @@ function parseLines(lines){
     else{if(!/[a-zà-ÿ]{2,}/i.test(txt))continue;orphan()}
     const lowName=name.toLowerCase();
     const q=lowName.match(/qty\s*:?\s*(\d+)/)||lowName.match(/^(\d+)\s*[x×@]\s+/)||lowName.match(/^(\d{1,2})\s+(?=[a-zà-ÿ])/);
-    const tl=nameOf(name).split(' ').filter(Boolean);while(tl.length>1&&(isCode(tl[tl.length-1].replace(/[:;.,*]+$/,''))||junkTok(tl[tl.length-1]))){if(isCode(tl[tl.length-1]))code=code||tl[tl.length-1];tl.pop()}
+    const tl=nameOf(name).split(' ').filter(Boolean);while(tl.length>1&&tl.slice(0,-1).join('').replace(/[^A-Za-zÀ-ÿ]/g,'').length>=4&&(isCode(tl[tl.length-1].replace(/[:;.,*]+$/,''))||junkTok(tl[tl.length-1]))){if(isCode(tl[tl.length-1]))code=code||tl[tl.length-1];tl.pop()}
     const up=tl.filter(w=>/[A-Z]{2}/.test(w)&&w==w.toUpperCase()).length>=Math.max(2,tl.length*.6);if(up)while(tl.length>1&&/[a-z]/.test(tl[tl.length-1]))tl.pop();
     let n=tl.join(' ').replace(/[:;.,*\s]+$/,'');if(q&&+q[1]>1&&!/×/.test(n))n+=` ×${q[1]}`;
-    const tax=/[THGQP*]/.test(flag)&&!/^[ZEN]$/.test(flag)?true:/^[ZEN]$/.test(flag)?false:null;
+    const tax=/[THGQPF*]/.test(flag)&&!/^[ZEN]$/.test(flag)?true:/^[ZEN]$/.test(flag)?false:null;
     if(v){lastItem={id:uid(),n:n.slice(0,70),p:v,w:{},tax:tax==null?autoTax(n):tax,code,tx0:tax,sku:(txt.match(/^(\d{4,})\s/)||[])[1]};items.push(lastItem)}
   }
   orphan();
@@ -965,8 +970,8 @@ const MON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,d
 function meta(lines,more){const all=lines.concat(more||[]);let store='',date='';
   for(const raw of lines.slice(0,8)){const l=raw.replace(/\s+/g,' ').trim();if(!store&&/^[^\d]/.test(l)&&/[a-zà-ÿ]{4,}/i.test(l)&&(l.match(/[a-zà-ÿ]/gi)||[]).length>l.replace(/\s/g,'').length*.7&&!MONEY.test(l)&&!SKIP.test(l)&&!/\d{1,2}[\/-]\d{1,2}/.test(l)&&l.length<36&&!/order|details|receipt|reçu|facture|delivered|\b20\d\d\b/i.test(l))store=l.replace(/[^\wà-ÿ&' .-]/gi,'').trim()}
   for(const raw of lines.slice(0,12)){const m=raw.match(/\b(?:order|commande) (?:from|chez|de)\s+([A-Za-zÀ-ÿ0-9&' .-]{2,30})/i);if(m){store=m[1].trim();break}}
-  const KS=/\b(provigo|walmart|costco|maxi|iga|metro|provigo|super c|adonis|loblaws|no frills|dollarama|jean coutu|pharmaprix|shoppers|tim hortons|mcdonald'?s|starbucks|amazon|best buy|canadian tire|ikea|home depot|sobeys|food basics|lidl|giant tiger|winners|uber eats|doordash|skipthedishes|instacart|a&w|subway|couche-tard|dépanneur|saq|petro-canada|esso|shell|ultramar|pioneer|circle k|loblaws|independent|zehrs|fortinos|real canadian superstore|t&t|farm boy|longo's|rexall|uniprix|familiprix|brunet|london drugs|staples|bureau en gros|dollar tree|sephora|h&m|uniqlo|simons|la baie|hudson's bay|second cup|a&w|harvey's|pizza pizza|domino's|subway|ikea)\b/i;
-  for(const raw of lines.slice(0,12).concat(more||[],lines.slice(-6))){const w=raw.replace(/[^A-Za-zÀ-ÿ&' -]/g,' ');const m=w.match(KS)||w.replace(/\b[A-Z](?=[A-Z][a-z])/g,'').match(KS);if(m){store=m[1].replace(/\b\w/g,c=>c.toUpperCase());break}}
+  const KS=/\b(provigo|walmart|costco|maxi|iga|metro|provigo|super c|adonis|loblaws|no frills|dollarama|jean coutu|pharmaprix|shoppers|tim hortons|mcdonald'?s|starbucks|amazon|best buy|canadian tire|ikea|home depot|sobeys|food basics|lidl|giant tiger|winners|uber eats|doordash|skipthedishes|instacart|a&w|subway|couche-tard|d[ée]panneur|saq|petro-canada|esso|shell|ultramar|pioneer|circle k|loblaws|independent|zehrs|fortinos|real canadian superstore|t&t|farm boy|longo's|rexall|uniprix|familiprix|brunet|london drugs|staples|bureau en gros|dollar tree|sephora|h&m|uniqlo|simons|la baie|hudson's bay|second cup|a&w|harvey's|pizza pizza|domino's|subway|ikea)\b/i;
+  for(const raw of lines.slice(0,12).concat(more||[],lines.slice(-6))){const w=raw.replace(/[^A-Za-zÀ-ÿ&' -]/g,' ');const m=w.match(KS)||w.replace(/\b[A-Z](?=[A-Z][a-z])/g,'').match(KS);if(m){store=/^d[ée]panneur$|^dépanneur$/i.test(m[1])?w.replace(/\s+/g,' ').trim().slice(0,30).toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase()):m[1].replace(/\b\w/g,c=>c.toUpperCase());break}}
   if(!KS.test(store)){const cap=x=>x.replace(/\b\w/g,c=>c.toUpperCase()),names=KS.source.slice(KS.source.indexOf('(')+1,KS.source.lastIndexOf(')')).split('|').map(x=>x.replace(/['?\\]/g,'')).filter(x=>x.length>=5&&!/\s/.test(x));
     const lev=(a,b)=>{const d=Array.from({length:b.length+1},(_,j)=>j);for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]==b[j-1]?0:1));p=t}}return d[b.length]};
     let hit='';for(const raw of lines.slice(0,12).concat(more||[])){for(const w of raw.toLowerCase().split(/[^a-zà-ÿ]+/))if(w.length>=5)for(const nm of names)if(lev(w,nm)<=(nm.length>=8?2:nm.length>=6?1:0)){hit=nm;break}if(hit)break}
