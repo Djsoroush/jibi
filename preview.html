@@ -315,7 +315,13 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .scanb input,.upl2 input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
 .scan .two button{background:var(--bg)}
 .rdl{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
-.rd{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border-radius:16px;padding:8px}
+.rd{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border-radius:16px;padding:8px}
+.rdv{padding:0;border:0;background:none;min-height:56px;border-radius:10px;overflow:hidden}.rda{display:flex;gap:4px}
+.fbt{position:relative;width:40px;height:40px;min-height:40px;padding:0;border-radius:12px;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;cursor:pointer;color:var(--c-card);font-size:20px;font-weight:700}.fbt.x{color:var(--red)}.fbt svg.i{width:18px;height:18px}
+.fbt input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.edh{display:flex;justify-content:space-between;align-items:center;gap:8px}.fsb{min-height:36px;border-radius:999px;font-size:13px;padding:0 12px;display:flex;align-items:center;gap:6px;margin-top:6px}.fsb svg.i{width:16px;height:16px}
+.viewer{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:20;display:grid;place-items:center;padding:16px}.viewer img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}.viewer button{position:absolute;top:calc(12px + env(safe-area-inset-top));inset-inline-end:12px;width:44px;height:44px;border-radius:50%;padding:0;font-size:24px;background:#fff;color:#000}
+.sheet .rdl{margin:4px 0 0}.sheet h4 small{font-weight:600}
 .rd img,.rdp{width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--bg);display:grid;place-items:center;font-size:10px;color:var(--c-card)}
 .rdt{display:grid;gap:3px;min-width:0}.rdt b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rdt small{font-size:13px;color:var(--mute);font-weight:700}
 .rd.ok small{color:var(--grn)}.rd.warn small,.rdt .wn{color:var(--ora)}.rd.fail small{color:var(--red)}
@@ -699,7 +705,7 @@ settleT:'Settle up',pays:(a,b)=>`${a} → ${b}`,nothing:'Nobody owes anything',s
 shareAll:'Share with everyone',details:'Show receipts & edit',hide:'Hide details',copied:'Copied — paste it in your chat',
 msgYour:n=>`${n}, your share:`,msgSub:'Subtotal',msgTotal:'Your total',msgPaid:'You paid',msgSend:(a,p)=>`👉 Please send ${a} to ${p}. Thanks!`,msgGet:(a,p)=>`👉 You get ${a} from ${p}.`,
 rcN:n=>`${n} receipt${n==1?'':'s'}`,toCollect:'to collect',allSettled:'All settled',total:'Total',newRc:'New receipt',newQ:'Where does this receipt go?',startNew:'Start a new split',addTo:n=>`Add to “${n}”`,moveTo:'Move or join…',joinT:'Join with another receipt in this split',moveT:'Move to another split',moveNew:'Move to a new split',sep:'Separate',sepT:'Make this file its own receipt',foundRc:(n,l)=>`Found ${n} receipts: ${l}. Check each one.`,learnN:'Jibi remembers your changes for next time.',pasteB:'Or paste the receipt’s text (most accurate)',pasteT:'Paste receipt text',pasteH:'On iPhone: open the receipt photo in Photos, tap the Live Text button (lines in a square), then Copy All, and paste here. Or tap the box and choose Scan Text.',pasteGo:'Read text',
-scanB:'Take photos',scanS:'Snap one receipt or several, one photo after another. A long receipt can take 2–3 photos.',pickB:'Choose photos, screenshots or PDFs',takeMore:'Take another photo',addMore:'Add from Photos or Files',moreH:'Keep adding photos: Jibi reads them while you take the next one, and sorts them into receipts by their totals.',contN:n=>`Continue with ${n} file${n==1?'':'s'}`,photoN:n=>`Photo ${n}`,pasteS:'Paste text',handS:'Type it in',privS:'Receipts are read on your phone. Nothing is uploaded.',yourSplits:'Your splits',
+scanB:'Take photos',scanS:'Snap one receipt or several, one photo after another. A long receipt can take 2–3 photos.',pickB:'Choose photos, screenshots or PDFs',takeMore:'Take another photo',addMore:'Add from Photos or Files',moreH:'Keep adding photos: Jibi reads them while you take the next one, and sorts them into receipts by their totals.',contN:n=>`Continue with ${n} file${n==1?'':'s'}`,viewF:'View',retake:'Retake photo',chooseO:'Choose another file',delF:'Delete',rowH:'Tap a photo to see it. 📷 retakes it, 📄 picks another file, × deletes it.',filesB:n=>`Photos (${n})`,filesT:'Receipt photos and files',filesH:'Replace a photo and it’s read again in the same receipt. Delete removes the photo and its items.',noFiles:'No photos (typed in)',addPage:'Add a page to this receipt',photoN:n=>`Photo ${n}`,pasteS:'Paste text',handS:'Type it in',privS:'Receipts are read on your phone. Nothing is uploaded.',yourSplits:'Your splits',
 readingT:'Reading your receipts…',readDone:'Done reading',readingS:'This happens on your phone, so it stays private.',st_wait:'Waiting…',st_prep:'Getting the photo ready…',st_read:p=>`Reading… ${p}%`,st_fail:'Couldn’t read this one. You can type the items in.',st_warn:'Please check the prices on the next screen.',itN:n=>`${n} item${n==1?'':'s'}`,
 goesTo:'Put it in',newSplitC:'A new split',cont:'Continue',contW:'Reading…',typeIn:'Type the items in',untitled:'New split',cancel:'Cancel',
 s1:'Receipt',s2:'People',s3:'Who had what',s4:'Settle up',rcOkT:'Adds up to the receipt total',rcNoTot:'Type the receipt total to double-check',rcBadH:'Tap a price to fix it, or add an item that’s missing.',chkP:'Check this price',noItems:'No items yet',noX:'None',
@@ -716,7 +722,7 @@ settleT:'تسویه',pays:(a,b)=>`${a} ← ${b}`,nothing:'کسی بدهکار ن
 shareAll:'ارسال برای همه',details:'رسیدها و ویرایش',hide:'بستن جزئیات',copied:'کپی شد — در چت بچسبانید',
 msgYour:n=>`${n}، سهم شما:`,msgSub:'جمع',msgTotal:'جمع سهم شما',msgPaid:'پرداختی شما',msgSend:(a,p)=>`👉 لطفاً ${a} برای ${p} بفرستید. ممنون!`,msgGet:(a,p)=>`👉 ${a} از ${p} می‌گیرید.`,
 rcN:n=>`${N(n)} رسید`,toCollect:'برای دریافت',allSettled:'همه تسویه شد',total:'جمع',newRc:'رسید جدید',newQ:'این رسید کجا برود؟',startNew:'شروع دنگ جدید',addTo:n=>`افزودن به «${n}»`,moveTo:'انتقال یا ادغام…',joinT:'ادغام با رسید دیگر همین دنگ',moveT:'انتقال به دنگ دیگر',moveNew:'انتقال به دنگ جدید',sep:'جدا کردن',sepT:'این فایل یک رسید جداگانه شود',foundRc:(n,l)=>`${N(n)} رسید پیدا شد: ${l}. هر کدام را بررسی کنید.`,learnN:'جیبی تغییرات شما را برای دفعه بعد به خاطر می‌سپارد.',pasteB:'یا متن رسید را بچسبانید (دقیق‌ترین روش)',pasteT:'چسباندن متن رسید',pasteH:'در آیفون: عکس رسید را در Photos باز کنید، دکمه Live Text (خطوط داخل مربع) را بزنید، Copy All را بزنید و اینجا بچسبانید. یا روی کادر بزنید و Scan Text را انتخاب کنید.',pasteGo:'خواندن متن',
-scanB:'عکس گرفتن',scanS:'از یک یا چند رسید، پشت سر هم عکس بگیرید. برای رسید بلند ۲ یا ۳ عکس کافی است.',pickB:'انتخاب عکس، اسکرین‌شات یا PDF',takeMore:'عکس بعدی',addMore:'افزودن از Photos یا Files',moreH:'به عکس گرفتن ادامه دهید: جیبی همزمان عکس‌ها را می‌خواند و بر اساس جمع هر رسید، آن‌ها را جدا می‌کند.',contN:n=>`ادامه با ${N(n)} فایل`,photoN:n=>`عکس ${N(n)}`,pasteS:'چسباندن متن',handS:'وارد کردن دستی',privS:'رسیدها روی گوشی خودتان خوانده می‌شوند. چیزی آپلود نمی‌شود.',yourSplits:'دنگ‌های شما',
+scanB:'عکس گرفتن',scanS:'از یک یا چند رسید، پشت سر هم عکس بگیرید. برای رسید بلند ۲ یا ۳ عکس کافی است.',pickB:'انتخاب عکس، اسکرین‌شات یا PDF',takeMore:'عکس بعدی',addMore:'افزودن از Photos یا Files',moreH:'به عکس گرفتن ادامه دهید: جیبی همزمان عکس‌ها را می‌خواند و بر اساس جمع هر رسید، آن‌ها را جدا می‌کند.',contN:n=>`ادامه با ${N(n)} فایل`,viewF:'دیدن',retake:'عکس دوباره',chooseO:'انتخاب فایل دیگر',delF:'حذف',rowH:'برای دیدن روی عکس بزنید. 📷 عکس دوباره، 📄 فایل دیگر، × حذف.',filesB:n=>`عکس‌ها (${N(n)})`,filesT:'عکس‌ها و فایل‌های رسید',filesH:'اگر عکسی را عوض کنید، دوباره در همان رسید خوانده می‌شود. حذف، عکس و اقلامش را برمی‌دارد.',noFiles:'بدون عکس (دستی وارد شده)',addPage:'افزودن صفحه به این رسید',photoN:n=>`عکس ${N(n)}`,pasteS:'چسباندن متن',handS:'وارد کردن دستی',privS:'رسیدها روی گوشی خودتان خوانده می‌شوند. چیزی آپلود نمی‌شود.',yourSplits:'دنگ‌های شما',
 readingT:'در حال خواندن رسیدها…',readDone:'خواندن تمام شد',readingS:'این کار روی گوشی خودتان انجام می‌شود و خصوصی می‌ماند.',st_wait:'در انتظار…',st_prep:'آماده‌سازی عکس…',st_read:p=>`در حال خواندن… ${p}٪`,st_fail:'این یکی خوانده نشد. می‌توانید اقلام را دستی وارد کنید.',st_warn:'لطفاً قیمت‌ها را در صفحه بعد بررسی کنید.',itN:n=>`${N(n)} قلم`,
 goesTo:'کجا اضافه شود؟',newSplitC:'دنگ جدید',cont:'ادامه',contW:'در حال خواندن…',typeIn:'وارد کردن دستی اقلام',untitled:'دنگ جدید',cancel:'انصراف',
 s1:'رسید',s2:'افراد',s3:'سهم هر نفر',s4:'تسویه',rcOkT:'با جمع رسید برابر است',rcNoTot:'جمع رسید را وارد کنید تا بررسی شود',rcBadH:'روی قیمت بزنید تا درستش کنید، یا قلم جاافتاده را اضافه کنید.',chkP:'این قیمت را بررسی کنید',noItems:'هنوز قلمی نیست',noX:'هیچ',
@@ -759,7 +765,7 @@ function skewOf(G,W,H,x0,y0,x1,y1){ // angle (degrees) that makes the text lines
   const sc=a=>{const r=a*Math.PI/180,s=Math.sin(r),c=Math.cos(r),off=(x1-x0)+10,bins=new Float64Array((y1-y0)+2*off);for(let i=0;i<n;i+=step){const b=Math.round(py[i]*c-px[i]*s)+off;if(b>=0&&b<bins.length)bins[b]++}let v=0;for(const b of bins)v+=b*b;return v};
   let best=0,bv=sc(0);for(let a=-12;a<=12;a+=1){const v=sc(a);if(v>bv*1.0001){bv=v;best=a}}
   let fine=best;for(let a=best-1;a<=best+1;a+=.25){const v=sc(a);if(v>bv){bv=v;fine=a}}return Math.abs(fine)<.4?0:fine}
-async function prepImage(src,bin,asPhoto){ // straighten, crop to the paper and clean shadows, so the reader sees crisp text
+async function prepImage(src,bin,asPhoto,useInk){ // straighten, crop to the paper and clean shadows, so the reader sees crisp text
   let im=src,u=null;if(!(src instanceof HTMLCanvasElement)){const o=await loadImg(src);im=o.im;u=o.u}
   try{const W0=im.naturalWidth||im.width,H0=im.naturalHeight||im.height;
     const sw=Math.min(700,W0),sk=W0/sw,sh=Math.max(1,Math.round(H0/sk)),s=cnv(sw,sh),sx=s.getContext('2d',{willReadFrequently:true});sx.drawImage(im,0,0,sw,sh);
@@ -779,7 +785,8 @@ async function prepImage(src,bin,asPhoto){ // straighten, crop to the paper and 
     let s2=digital?(cw<1000?Math.min(2,1400/cw):Math.min(1,2000/cw)):Math.max(.5,Math.min(2.5,1500/cw));if(ch*s2>7000)s2=7000/ch;
     const W=Math.round(cw*s2),H=Math.round(ch*s2),c=cnv(W,H),x=c.getContext('2d',{willReadFrequently:true});
     x.fillStyle=dark?'#000':'#fff';x.fillRect(0,0,W,H);x.save();x.translate(W/2,H/2);if(ang)x.rotate(-ang*Math.PI/180);x.drawImage(im,cx,cy,cw,ch,-W/2,-H/2,W,H);x.restore();
-    const d=x.getImageData(0,0,W,H),a=d.data,G=new Uint8Array(W*H);for(let i=0;i<W*H;i++){const v=(.3*a[i*4]+.59*a[i*4+1]+.11*a[i*4+2])|0;G[i]=dark?255-v:v}
+    const d=x.getImageData(0,0,W,H),a=d.data,G=new Uint8Array(W*H),ink=useInk&&!digital&&!dark; // when asked, the brightest color channel hides pen marks and colored paper; printed text stays black
+    for(let i=0;i<W*H;i++){const v=ink?Math.max(a[i*4],a[i*4+1],a[i*4+2]):(.3*a[i*4]+.59*a[i*4+1]+.11*a[i*4+2])|0;G[i]=dark?255-v:v}
     if(digital){for(let i=0;i<W*H;i++){a[i*4]=a[i*4+1]=a[i*4+2]=G[i];a[i*4+3]=255}}
     else{const M=boxMean(G,W,H,Math.max(15,Math.round(W/25)));
       if(bin){for(let i=0;i<W*H;i++){const o=G[i]<M[i]-22?0:255;a[i*4]=a[i*4+1]=a[i*4+2]=o;a[i*4+3]=255}}
@@ -854,7 +861,7 @@ function sampleSplit(){
 // --- receipt reading (on this device), works with many receipt layouts ---
 const MONEY=/(-)?\s?\$?\s?(\d{1,5})\s?[.,]\s?(\d{2})\s*(-)?\s*([A-Za-z*]{1,3})?\s*$/;
 const MONEYG=/(-)?\$?\s?(\d{1,5})\s?[.,]\s?(\d{2})(?![\d%])(\s*-)?/g;
-const SKIP=/temporary hold|balance due|change due|^change\b|cash|visa|mastercard|master card|amex|debit|interac|ending in|card ?#|card number|card type|auth|approved|approval|points|you saved|payment|tender|merchant|terminal|transaction|trans\.? type|account|ref(erence)? ?#|thank you|merci|store #|tel[: ]|phone|www\.|http|invoice #|receipt #|order#|table \d|server|guests?|cashier|caissi|nombre d.articles|solde|optimum|datetime|retain this|customer copy|^\s*#/i;
+const SKIP=/temporary hold|balance due|change due|^change\b|cash|visa|mastercard|master card|amex|debit|interac|ending in|card ?#|card number|card type|auth|approved|approval|points|you saved|payment|tender|merchant|terminal|transaction|trans\.? type|account|ref(erence)? ?#|thank you|merci|store #|tel[: ]|phone|www\.|http|invoice #|receipt #|order#|table \d|server|guests?|cashier|caissi|membre?\b|member|nombre d.articles|solde|optimum|datetime|retain this|customer copy|^\s*#/i;
 const isCode=w=>/^[A-Z]{2,6}\)?$/.test(w)&&!/[AEIOU]/.test(w);
 const junkTok=w=>/^[\d.,]+$/.test(w)||/^\p{L}$/u.test(w)||/^[^A-Za-zÀ-ÿ0-9]+$/.test(w)||/^\d{1,2}$/.test(w)||/^[A-Za-z]$/.test(w)||/^[a-z]{1,2}[^a-z\s]*$/.test(w);
 function cleanLine(raw){let l=raw.replace(/[|_“”"‘’`~«»°§¢]+/g,' ').replace(/^[^A-Za-z0-9$-]+/,'').replace(/\s+/g,' ').trim();
@@ -862,12 +869,12 @@ function cleanLine(raw){let l=raw.replace(/[|_“”"‘’`~«»°§¢]+/g,' ')
   return l}
 function lastMoney(l){let m,last=null;MONEYG.lastIndex=0;while(m=MONEYG.exec(l))last={i:m.index,len:m[0].length,neg:!!(m[1]||m[4]),v:Math.round(+(m[2]+'.'+m[3])*100)};
   if(!last)return null;const tail=l.slice(last.i+last.len);if(tail.replace(/[^A-Za-z0-9]/g,'').length>3)return null;
-  const fl=(tail.match(/\b([A-Z*]{1,3})\b/)||[])[1]||'';return{...last,flag:fl}}
+  const fl=((tail.match(/\b([A-Za-z*]{1,3})\b/)||[])[1]||'').toUpperCase();return{...last,flag:fl}}
 function subsetSum(items,target){const n=items.length;if(n>22||target<=0)return null;let best=null;
   (function go(i,sum,pick){if(best)return;if(sum==target){best=pick.slice();return}if(i>=n||sum>target)return;pick.push(i);go(i+1,sum+items[i].p,pick);pick.pop();go(i+1,sum,pick)})(0,0,[]);return best}
 function parseLines(lines){
   const pays=[];const items=[],extras=[];let total=null,subtotal=null,savings=0,afterTotal=false,pendingName='',pendingCode='',lastItem=null,taxBase=null;const codes=new Set();
-  const orphan=()=>{if(pendingName&&/\d{8,}/.test(pendingName.raw||'')){items.push({id:uid(),n:pendingName.n,p:0,w:{},tax:/^[A-Z]/.test(pendingCode)?null:autoTax(pendingName.n),code:pendingCode,miss:1})}pendingName='';pendingCode=''};
+  const orphan=()=>{if(pendingName&&items.length&&/^\d{4,}\s+[A-Za-zÀ-ÿ]/.test(pendingName.raw||'')&&!/memb|client|carte|card/i.test(pendingName.raw)){items.push({id:uid(),n:pendingName.n,p:0,w:{},tax:/^[A-Z]/.test(pendingCode)?null:autoTax(pendingName.n),code:pendingCode,miss:1})}pendingName='';pendingCode=''};
   for(const raw of lines){
     const prev=lastItem;lastItem=null;
     const l=cleanLine(raw);if(!l){continue}
@@ -882,14 +889,17 @@ function parseLines(lines){
       continue}
     const m={index:mm.i};const v0=mm.v;
     const kw=l.slice(0,m.index).toLowerCase().replace(/[^a-zà-ÿ ]/g,' ').replace(/\s+/g,' ').trim();
-    const isSub=/\b(sub|sous) ?-? ?total\b/.test(kw),isTot=!isSub&&(/\btotal\b/.test(kw)&&kw.replace(/\b(grand|order|invoice|total|amount|due|to|pay|ttc|with|tip|tips|final|the|cad|x|xx|incl|tax)\b/g,'').replace(/\s/g,'').length<=3||/^(amount due|montant|à payer|balance)/.test(kw)&&!/due date/.test(kw));
-    if(afterTotal){if(isTot&&!mm.neg){if(v0>total)total=v0;continue}if(/\b(tips?|gratuity|pourboire)\b/i.test(l)&&v0){extras.push({n:l.slice(0,m.index).trim().slice(0,30)||'Tip',c:v0,m:'equal',auto:1});total=(total||0)+v0}continue}
+    const isSub=/\b(sub|sous) ?-? ?total\b/.test(kw),isTot=!isSub&&(/\btotal\b/.test(kw)&&kw.replace(/\b(grand|order|invoice|total|amount|due|to|pay|ttc|with|tip|tips|final|the|cad|x|xx|incl|tax)\b/g,'').replace(/\s/g,'').length<=3||/^(amount( due)?|montant|à payer|balance)$/.test(kw));
+    if(afterTotal){if(isTot&&!mm.neg){if(/tip|gratuit|pourboire/.test(kw)&&v0>total)total=v0;continue}if(/\b(tips?|gratuity|pourboire)\b/i.test(l)&&v0){extras.push({n:l.slice(0,m.index).trim().slice(0,30)||'Tip',c:v0,m:'equal',auto:1});total=(total||0)+v0}continue}
     const v=v0*(mm.neg?-1:1),flag=mm.flag.toUpperCase();
     let txt=l.slice(0,m.index).replace(/(\$?\s?\d{1,5}\s?[.,]\s?\d{2}\s*[A-Za-z]?\s*)+$/,'').trim();
     const low=txt.toLowerCase(),lowN=low.replace(/\./g,'');
     if(SKIP.test(low)){continue}
     if(isSub){orphan();subtotal=v;continue}
     if(isTot){orphan();total=v;afterTotal=true;continue}
+    if(mm.neg&&subtotal==null&&items.length&&(/^\d{5,}\s*[\/7]|\/\s*mul/i.test(txt)||!/[a-zà-ÿ]{3,}/i.test(txt.replace(/multiple|multi|tpd|rabais|coupon|instant|savings?|discount|promo|économies?|reduction|réduction/gi,'')))){ // a sale under its item, e.g. "0000398046 / 1192  1,50-" or "/MULTIPLE 10,00-"
+      const ref=(txt.match(/[\/7]\s*(\d{3,})\s*$/)||[])[1];let it=ref&&items.slice().reverse().find(i=>i.sku&&(i.sku==ref||i.sku.slice(-4)==ref.slice(-4)));if(!it)it=items[items.length-1];
+      it.p-=Math.abs(v);it.disc=(it.disc||0)+Math.abs(v);continue}
     if(/saving|discount|rabais|coupon|économ|promo|instant/.test(low)){if(items.length&&subtotal==null)items[items.length-1].p-=Math.abs(v);else savings-=Math.abs(v);continue}
     const ll=l.toLowerCase(),qm=ll.match(/^(\d+)\s*(?:@|x|×|at)\s*\$?\s?\d+[.,]\d{2}/)||ll.match(/^\d+[.,]\d{1,3}\s*(kg|lb)\s*@/);
     const comp=low.slice(0,16).replace(/[^a-z$]/g,'').replace(/tp\$/,'tps');
@@ -905,6 +915,7 @@ function parseLines(lines){
       if(c)extras.push({n:nm,c,m:'tax',auto:1});continue}
     if(kind=='fee'&&prev&&v&&/deposit|consigne|eco|ehf|environment|contenant|bottle|can\b/i.test(low)){extras.push({n:(txt.slice(0,30)||'Deposit')+' · '+prev.n.slice(0,24),c:v,m:'items',its:[prev.id],auto:1,lk:1});lastItem=prev;continue}
     if(kind){orphan();if(v)extras.push({n:txt.slice(0,40)||kind,c:v,m:kind=='tip'?'equal':'prop',auto:1});continue}
+    if(subtotal!=null&&!kind)continue; // nothing after the subtotal is a product (AMOUNT, card lines…)
     let name=txt,code='';const toks=txt.split(' ').filter(w=>!junkTok(w)&&!/^[a-z]{1,3}$/.test(w)&&!/^[^A-Za-z0-9]+$/.test(w));
     if(pendingName&&(!toks.length||!/[a-zà-ÿ]{2,}/i.test(toks.join(' '))||(toks.length<=2&&isCode(toks[0])))){name=pendingName.n;code=toks[0]&&isCode(toks[0])?toks[0]:pendingCode;pendingName='';pendingCode=''}
     else{if(!/[a-zà-ÿ]{2,}/i.test(txt))continue;orphan()}
@@ -914,7 +925,7 @@ function parseLines(lines){
     const up=tl.filter(w=>/[A-Z]{2}/.test(w)&&w==w.toUpperCase()).length>=Math.max(2,tl.length*.6);if(up)while(tl.length>1&&/[a-z]/.test(tl[tl.length-1]))tl.pop();
     let n=tl.join(' ').replace(/[:;.,*\s]+$/,'');if(q&&+q[1]>1&&!/×/.test(n))n+=` ×${q[1]}`;
     const tax=/[THGQP*]/.test(flag)&&!/^[ZEN]$/.test(flag)?true:/^[ZEN]$/.test(flag)?false:null;
-    if(v){lastItem={id:uid(),n:n.slice(0,70),p:v,w:{},tax:tax==null?autoTax(n):tax,code,tx0:tax};items.push(lastItem)}
+    if(v){lastItem={id:uid(),n:n.slice(0,70),p:v,w:{},tax:tax==null?autoTax(n):tax,code,tx0:tax,sku:(txt.match(/^(\d{4,})\s/)||[])[1]};items.push(lastItem)}
   }
   orphan();
   if(total==null&&pays.length){const cnt={};pays.forEach(v=>cnt[v]=(cnt[v]||0)+1);total=+Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||b-a)[0]}
@@ -928,11 +939,18 @@ function parseLines(lines){
   if(taxBase){const pick=subsetSum(items,taxBase);if(pick)items.forEach((i,k)=>i.tax=pick.includes(k))}
   items.forEach(i=>{if(i.tax==null)i.tax=autoTax(i.n);delete i.code;delete i.tx0});
   let isum=items.reduce((s,i)=>s+i.p,0),tsum=extras.filter(x=>x.m=='tax').reduce((s,x)=>s+x.c,0);
-  if(tsum&&isum&&!taxBase&&!codes.size){const rate=tsum/isum;if([.14975,.13,.15,.05,.12,.11,.1].some(r=>Math.abs(rate-r)<.006))items.forEach(i=>i.tax=true)}
+  if(tsum&&isum&&!taxBase&&!codes.size){const rate=tsum/isum;if([.14975,.13,.15,.05,.12,.11].some(r=>Math.abs(rate-r)<.0015))items.forEach(i=>i.tax=true)}
   if(savings&&subtotal!=null&&Math.abs(isum-subtotal)<=2)extras.push({n:'Savings',c:savings,m:'prop',auto:1});
   // a tax line that couldn't be read: take it from the total
   const xsum=extras.reduce((s,x)=>s+x.c,0);
   if(total!=null&&subtotal!=null&&Math.abs(isum-subtotal)<=1){const d=total-isum-xsum;if(d>0&&d<=Math.round(subtotal*.16)+1)extras.push({n:'Tax (from total)',c:d,m:'tax',auto:1})}
+  // check the total against subtotal + taxes: a misread digit (127,26 for 197,26) or a covered total is fixed from the math
+  {const isum2=items.reduce((s,i)=>s+i.p,0),xs=extras.reduce((s,x)=>s+x.c,0),tx=extras.filter(x=>x.m=='tax').reduce((s,x)=>s+x.c,0);
+    const near=(a,b)=>{const A=String(a),B=String(b);if(A.length!=B.length)return false;let d=0;for(let i=0;i<A.length;i++)if(A[i]!=B[i])d++;return d<=1};
+    if(subtotal!=null&&Math.abs(isum2-subtotal)<=1){const e=isum2+xs;if(total==null||Math.abs(total-e)>1&&(near(total,e)||pays.includes(e)))total=e}
+    else if(subtotal!=null&&tx){const e=subtotal+tx;if(total==null||Math.abs(total-e)>1&&(near(total,e)||pays.includes(e)))total=e}
+    else if(total!=null&&pays.length&&!pays.includes(total)&&pays.every(p=>p==pays[0])&&near(total,pays[0]))total=pays[0]}
+  items.forEach(i=>delete i.sku);
   extras.forEach(x=>x.id=uid());
   return{items,extras,total};
 }
@@ -942,13 +960,18 @@ function pairCols(L,x){const names=[],prices=[];let stop=false;
     if(!stop&&/[a-zà-ÿ]{3,}/i.test(l)&&!SKIP.test(l)&&!/\b(tps|tvq|gst|qst|hst|tax)/i.test(low))names.push(nameOf(l))}
   if(names.length<2||prices.length<names.length)return x;
   const items=names.map((n,k)=>({id:uid(),n:n.slice(0,70),p:prices[k],w:{},tax:autoTax(n)}));return{...x,items}}
-function nameOf(t){return t.replace(/^[A-Z]\s+(?=\d{4,})/,'').replace(/\s*(shopped|weight-adjusted|substituted|qty\s*:?\s*\d+).*$/i,'').replace(/you.re all set.*$/i,'').replace(/,\s*(sold in singles|contains:).*$/i,'').replace(/,\s*\d[\d.\s-]*kg.*$/i,'').replace(/^\d{6,}\S*\s*/,'').replace(/^[^A-Za-zÀ-ÿ0-9]+/,'').replace(/\s+\d{6,}$/,'').replace(/^\d+\s*[x×@]\s+/,'').replace(/^\d{1,2}\s+(?=[a-zà-ÿ])/i,'').replace(/\s\d{5,}\S*/g,'').replace(/[:;.,\s]+$/,'').trim()}
+function nameOf(t){return t.replace(/^[A-Z]\s+(?=\d{4,})/,'').replace(/^\d{3,}\s+(?=[A-Za-zÀ-ÿ]{2})/,'').replace(/\s*(shopped|weight-adjusted|substituted|qty\s*:?\s*\d+).*$/i,'').replace(/you.re all set.*$/i,'').replace(/,\s*(sold in singles|contains:).*$/i,'').replace(/,\s*\d[\d.\s-]*kg.*$/i,'').replace(/^\d{6,}\S*\s*/,'').replace(/^[^A-Za-zÀ-ÿ0-9]+/,'').replace(/\s+\d{6,}$/,'').replace(/^\d+\s*[x×@]\s+/,'').replace(/^\d{1,2}\s+(?=[a-zà-ÿ])/i,'').replace(/\s\d{5,}\S*/g,'').replace(/[:;.,\s]+$/,'').trim()}
 const MON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12,janv:1,févr:2,fevr:2,fév:2,mars:3,avr:4,mai:5,juin:6,juil:7,août:8,aout:8,sept:9,déc:12};
-function meta(lines){let store='',date='';
-  for(const raw of lines.slice(0,8)){const l=raw.replace(/\s+/g,' ').trim();if(!store&&/^[^\d]/.test(l)&&/[a-zà-ÿ]{3,}/i.test(l)&&!MONEY.test(l)&&!SKIP.test(l)&&!/\d{1,2}[\/-]\d{1,2}/.test(l)&&l.length<36&&!/order|details|receipt|reçu|facture|delivered|\b20\d\d\b/i.test(l))store=l.replace(/[^\wà-ÿ&' .-]/gi,'').trim()}
+function meta(lines,more){const all=lines.concat(more||[]);let store='',date='';
+  for(const raw of lines.slice(0,8)){const l=raw.replace(/\s+/g,' ').trim();if(!store&&/^[^\d]/.test(l)&&/[a-zà-ÿ]{4,}/i.test(l)&&(l.match(/[a-zà-ÿ]/gi)||[]).length>l.replace(/\s/g,'').length*.7&&!MONEY.test(l)&&!SKIP.test(l)&&!/\d{1,2}[\/-]\d{1,2}/.test(l)&&l.length<36&&!/order|details|receipt|reçu|facture|delivered|\b20\d\d\b/i.test(l))store=l.replace(/[^\wà-ÿ&' .-]/gi,'').trim()}
   for(const raw of lines.slice(0,12)){const m=raw.match(/\b(?:order|commande) (?:from|chez|de)\s+([A-Za-zÀ-ÿ0-9&' .-]{2,30})/i);if(m){store=m[1].trim();break}}
-  const KS=/\b(provigo|walmart|costco|maxi|iga|metro|provigo|super c|adonis|loblaws|no frills|dollarama|jean coutu|pharmaprix|shoppers|tim hortons|mcdonald'?s|starbucks|amazon|best buy|canadian tire|ikea|home depot|sobeys|food basics|lidl|giant tiger|winners|uber eats|doordash|skipthedishes|instacart|a&w|subway|couche-tard|dépanneur|saq)\b/i;
-  for(const raw of lines){const w=raw.replace(/[^A-Za-zÀ-ÿ&' -]/g,' ');const m=w.match(KS)||w.replace(/\b[A-Z](?=[A-Z][a-z])/g,'').match(KS);if(m){store=m[1].replace(/\b\w/g,c=>c.toUpperCase());break}}
+  const KS=/\b(provigo|walmart|costco|maxi|iga|metro|provigo|super c|adonis|loblaws|no frills|dollarama|jean coutu|pharmaprix|shoppers|tim hortons|mcdonald'?s|starbucks|amazon|best buy|canadian tire|ikea|home depot|sobeys|food basics|lidl|giant tiger|winners|uber eats|doordash|skipthedishes|instacart|a&w|subway|couche-tard|dépanneur|saq|petro-canada|esso|shell|ultramar|pioneer|circle k|loblaws|independent|zehrs|fortinos|real canadian superstore|t&t|farm boy|longo's|rexall|uniprix|familiprix|brunet|london drugs|staples|bureau en gros|dollar tree|sephora|h&m|uniqlo|simons|la baie|hudson's bay|second cup|a&w|harvey's|pizza pizza|domino's|subway|ikea)\b/i;
+  for(const raw of lines.slice(0,12).concat(more||[],lines.slice(-6))){const w=raw.replace(/[^A-Za-zÀ-ÿ&' -]/g,' ');const m=w.match(KS)||w.replace(/\b[A-Z](?=[A-Z][a-z])/g,'').match(KS);if(m){store=m[1].replace(/\b\w/g,c=>c.toUpperCase());break}}
+  if(!KS.test(store)){const cap=x=>x.replace(/\b\w/g,c=>c.toUpperCase()),names=KS.source.slice(KS.source.indexOf('(')+1,KS.source.lastIndexOf(')')).split('|').map(x=>x.replace(/['?\\]/g,'')).filter(x=>x.length>=5&&!/\s/.test(x));
+    const lev=(a,b)=>{const d=Array.from({length:b.length+1},(_,j)=>j);for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]==b[j-1]?0:1));p=t}}return d[b.length]};
+    let hit='';for(const raw of lines.slice(0,12).concat(more||[])){for(const w of raw.toLowerCase().split(/[^a-zà-ÿ]+/))if(w.length>=5)for(const nm of names)if(lev(w,nm)<=(nm.length>=8?2:nm.length>=6?1:0)){hit=nm;break}if(hit)break}
+    if(!hit&&lines.slice(0,14).concat(more||[]).some(l=>/holes?a|\bwhol|kirkland/i.test(l)))hit='costco';if(hit)store=cap(hit)}
+  store=store.replace(/\s*-\s*/g,'-');
   for(const raw of lines){const l=raw.toLowerCase();let m;
     if((m=l.match(/\b(20\d\d)[\/.-](\d{1,2})[\/.-](\d{1,2})\b/))&&+m[2]<=12&&+m[3]<=31){date=`${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;break}
     if(m=l.match(/\b([a-zéûè]{3,9})\.?\s+(\d{1,2}),?\s+(20\d\d)/)){const mo=MON[m[1]]||MON[m[1].slice(0,4)]||MON[m[1].slice(0,3)];if(mo){date=`${m[3]}-${String(mo).padStart(2,'0')}-${m[2].padStart(2,'0')}`;break}}
@@ -970,18 +993,45 @@ const ocrWorker=()=>ocrP||(ocrP=(async()=>{if(!window.Tesseract)await loadScript
 function warmReader(){if(ocrP)return;const go=()=>ocrWorker().catch(()=>{});window.requestIdleCallback?requestIdleCallback(go,{timeout:2000}):setTimeout(go,300)}
 let ocrQ=Promise.resolve();
 function ocr(c,psm,pg){const job=ocrQ.then(async()=>{const w=await ocrWorker();ocrLog=m=>{if(m.status=='recognizing text'&&pg)pg(m.progress)};
-  try{await w.setParameters({tessedit_pageseg_mode:String(psm)});const r=await w.recognize(c);return r.data.text.split('\n')}finally{ocrLog=null}});ocrQ=job.catch(()=>{});return job}
+  try{await w.setParameters({tessedit_pageseg_mode:String(psm)});const r=await w.recognize(c,{},{text:true,blocks:true});
+    const words=[];(r.data.blocks||[]).forEach(b=>(b.paragraphs||[]).forEach(p=>(p.lines||[]).forEach(l=>(l.words||[]).forEach(w=>words.push({t:w.text,x0:w.bbox.x0,y0:w.bbox.y0,x1:w.bbox.x1,y1:w.bbox.y1})))));
+    return{lines:r.data.text.split('\n'),words}}finally{ocrLog=null}});ocrQ=job.catch(()=>{});return job}
+const MW=/^[-–]?\$?\d{1,5}[.,:]\d{2}[-–]?(?:[A-Z*]{1,3})?\$?$/,FW=/^[-–]?(?:[A-Z*]{1,3}|\$|[-–])$/;
+function rebuildLines(words){ // put each price back on its item's line, even when the paper is curved or tilted
+  words=words.filter(w=>w.t&&w.t.trim());if(words.length<6)return null;
+  const hs=words.map(w=>w.y1-w.y0).sort((a,b)=>a-b),h=Math.max(8,hs[hs.length>>1]);
+  const x0=Math.min(...words.map(w=>w.x0)),x1=Math.max(...words.map(w=>w.x1)),split=x0+(x1-x0)*.55;
+  const yc=w=>(w.y0+w.y1)/2,R=[],Lw=[];
+  words.forEach(w=>(w.x0>split&&(MW.test(w.t)||FW.test(w.t)||w.t.length<=6&&!/[A-Za-zÀ-ÿ]{3}/.test(w.t))?R:Lw).push(w));
+  const rows=ws=>{const s=ws.slice().sort((a,b)=>yc(a)-yc(b)),out=[];
+    s.forEach(w=>{const r=out[out.length-1];if(r&&Math.abs(yc(w)-r.y)<h*.55){r.w.push(w);r.y=r.w.reduce((a,b)=>a+yc(b),0)/r.w.length}else out.push({w:[w],y:yc(w)})});
+    out.forEach(r=>{r.w.sort((a,b)=>a.x0-b.x0);r.t=r.w.map(w=>w.t).join(' ')});return out};
+  const T=rows(Lw),M=rows(R).map(r=>{const j=r.w.map(w=>w.t).join('');const m=j.match(/^(.*?)([-–]?\$?\d{1,5}[.,:]\d{2}[-–]?)(.*)$/);if(m)r.t=(m[1]?m[1]+' ':'')+m[2]+(m[3]?' '+m[3].replace(/^[-–]/,'-'):'');r.ok=!!m;return r}).filter(r=>r.ok);
+  if(!M.length||!T.length)return null;
+  const n=T.length,U=h*1.2,BIG=1e9;
+  // best[i]: lowest cost so far when the last price went to text row i (i=n means none yet)
+  let best=Array(n+1).fill(null);best[n]={c:0,d:0,path:[]};
+  M.forEach(m=>{const nb=best.map(s=>s&&{c:s.c+U,d:s.d,path:s.path.concat(-1),last:s.last});
+    best.forEach((s,i)=>{if(!s)return;const from=i==n?0:i+1;for(let k=from;k<n;k++){const d=m.y-T[k].y;if(Math.abs(d)>h*1.7)continue;
+      const c=s.c+(i==n?0:Math.abs(d-s.d))+Math.abs(d)*.35;if(!nb[k]||c<nb[k].c)nb[k]={c,d,path:s.path.concat(k)}}});
+    best=nb});
+  let fin=null;best.forEach(s=>{if(s&&(!fin||s.c<fin.c))fin=s});if(!fin)return null;
+  const att=Array(n).fill(''),lone=[];fin.path.forEach((k,j)=>{if(k<0)lone.push(M[j]);else att[k]=M[j].t});
+  const out=T.map((r,i)=>({y:r.y,t:(r.t+(att[i]?' '+att[i]:'')).trim()})).concat(lone.map(r=>({y:r.y,t:r.t})));
+  return out.sort((a,b)=>a.y-b.y).map(r=>r.t)}
 const rsum=x=>x.items.reduce((s,i)=>s+i.p,0)+x.extras.reduce((s,i)=>s+i.c,0);
 const fits=x=>x.total!=null&&x.items.length>0&&Math.abs(rsum(x)-x.total)<1;
 const rscore=x=>(fits(x)?1000:0)+(x.total!=null?50:0)+x.items.filter(i=>i.p>0).length*3-x.items.filter(i=>!i.p||i.check).length*4;
 function parseBest(L){let x=parseLines(L);if(x.items.length<2){const y=pairCols(L,x);if(rscore(y)>rscore(x))x=y}return x}
 async function readImage(src,pg){ // tries the quickest way first, then other ways only if the numbers don't add up
-  pg('prep',0);const c=await prepImage(src);let best=null;
-  const tries=c.kind=='digital'?[[c,6],[c,4],['photo',6]]:[[c,6],[c,4],['bin',6]];
-  for(let k=0;k<tries.length;k++){let[cv,psm]=tries[k];if(cv=='bin'||cv=='photo'){pg('prep',0);cv=await prepImage(src,cv=='bin',cv=='photo')}
-    const L=await ocr(cv,psm,p=>pg('read',(k+p)/(k+1)));const x=parseBest(L);
-    if(!best||rscore(x)>rscore(best.x))best={lines:L,x};if(fits(best.x))break}
-  return best}
+  pg('prep',0);const c=await prepImage(src),pc={},seen=[];let best=null;
+  const tries=c.kind=='digital'?[[c,6],[c,11],['photo',6]]:[[c,6],['bin',11],['ink',11],[c,11]];
+  for(let k=0;k<tries.length;k++){let[cv,psm]=tries[k];if(typeof cv=='string'){const key=cv;if(!pc[key]){pg('prep',0);pc[key]=await prepImage(src,key=='bin',key=='photo',key=='ink'||key=='bin')}cv=pc[key]}
+    const o=await ocr(cv,psm,p=>pg('read',(k+p)/(k+1)));
+    seen.push(...o.lines.slice(0,15));
+    for(const L of [o.lines,rebuildLines(o.words)]){if(!L)continue;const x=parseBest(L);if(!best||rscore(x)>rscore(best.x))best={lines:L,x}}
+    if(fits(best.x))break}
+  best.seen=seen;return best}
 async function readPdf(blob,pg){const lib=await pdfLib();pg('read',.1);const doc=await lib.getDocument({data:await blob.arrayBuffer()}).promise,L=[];
   for(let p=1;p<=doc.numPages;p++){const tc=await (await doc.getPage(p)).getTextContent(),rows={};
     tc.items.forEach(i=>{const y=Math.round(i.transform[5]/3);(rows[y]=rows[y]||[]).push(i)});
@@ -992,41 +1042,53 @@ async function readPdf(blob,pg){const lib=await pdfLib();pg('read',.1);const doc
     await pgx.render({canvasContext:c.getContext('2d'),viewport:v2}).promise;const r=await readImage(c,(s,q)=>pg(s,(p-1+q)/doc.numPages));lines=lines.concat(r.lines)}
   return{lines,x:parseBest(lines)}}
 async function readReceipt(f,pg){pg=pg||(()=>{});const pdf=/pdf/i.test(f.type)||/\.pdf$/i.test(f.name||'');
-  const r=pdf?await readPdf(f,pg):await readImage(f,pg);pg('done',1);return{...r,meta:meta(r.lines),pdf}}
+  const r=pdf?await readPdf(f,pg):await readImage(f,pg);pg('done',1);return{...r,meta:meta(r.lines,r.seen),pdf}}
 // --- reading receipts: several at once, with live progress ---
 let spRead=null,spStep='rc',spBrush='*';
 const RN=2; // two files in flight: one being prepared while the other is read
+let fk=0;
+const mkF=f=>{const pdf=/pdf/i.test(f.type)||/\.pdf$/i.test(f.name||'');return{k:++fk,tok:0,f,pdf,url:pdf?'':URL.createObjectURL(f),st:'wait',pct:0,own:f.name&&!/^image\.(jpe?g|heic|heif|png)$/i.test(f.name)?f.name:''}};
+const fName=(R,F)=>F.own||s_().photoN(R.files.indexOf(F)+1);
 function addFiles(list,toId){
   warmReader();const first=!spRead;
   if(first)spRead={to:toId||'new',fixed:!!toId,done:false,busy:0,files:[]};
-  const R=spRead;R.done=false;
-  [...list].forEach(f=>{const pdf=/pdf/i.test(f.type)||/\.pdf$/i.test(f.name||'');R.files.push({f,n:f.name&&!/^image\.(jpe?g|heic|png)$/i.test(f.name)?f.name:s_().photoN(R.files.length+1),pdf,url:pdf?'':URL.createObjectURL(f),st:'wait',pct:0})});
+  const R=spRead;R.done=false;[...list].forEach(f=>R.files.push(mkF(f)));
   if(first){renderSplit();try{scrollTo(0,0)}catch(e){}}else drawRead();
   pump(R)}
-async function readOne(F){F.st='prep';drawRead();
+async function readOne(F){const tok=++F.tok;F.st='prep';drawRead();let res=null,st='fail';
   try{const to=new Promise((_,no)=>setTimeout(()=>no('timeout'),F.pdf?60000:90000));
-    F.res=await Promise.race([readReceipt(F.f,(s,q)=>{if(s=='read'){F.st='read';F.pct=Math.round(q*100)}else if(s=='prep')F.st='prep';drawRead()}),to]);
-    F.st=fits(F.res.x)?'ok':F.res.x.items.length?'warn':'fail'}
-  catch(e){F.st='fail';if(e=='timeout'){try{(await ocrP).terminate()}catch(z){}ocrP=null}}}
+    res=await Promise.race([readReceipt(F.f,(s,q)=>{if(F.tok!=tok)return;if(s=='read'){F.st='read';F.pct=Math.round(q*100)}else if(s=='prep')F.st='prep';drawRead()}),to]);
+    st=fits(res.x)?'ok':res.x.items.length?'warn':'fail'}
+  catch(e){if(e=='timeout'){try{(await ocrP).terminate()}catch(z){}ocrP=null}}
+  if(F.tok==tok){F.res=res;F.st=st}}
 function pump(R){ // reads photos while you keep taking more; two at a time
   while(R.busy<RN){const F=R.files.find(x=>x.st=='wait');if(!F)break;R.busy++;
     readOne(F).then(()=>{R.busy--;if(spRead!==R)return;if(!R.files.some(x=>/wait|prep|read/.test(x.st)))R.done=true;else pump(R);drawRead()})}}
-function drawRead(){if(!spRead)return;const a=$('sp-rdyn'),b=$('sp-rgo');if(!a||!b){renderSplit();return}a.innerHTML=readDyn();b.outerHTML=readGo()} // the photo buttons stay in place, so a camera that's open keeps working
-function readHtml(){const t=s_();return`<div id="sp-read"><div id="sp-rdyn">${readDyn()}</div>
+function rdStatus(R,F){const t=s_();const line=F.st=='wait'?t.st_wait:F.st=='prep'?t.st_prep:F.st=='read'?t.st_read(N(F.pct)):F.st=='fail'?t.st_fail:
+    `${F.res.meta.store?F.res.meta.store+' · ':''}${t.itN(F.res.x.items.length)}${F.res.x.total!=null?' · '+c2(F.res.x.total):''}`;
+  return`<b>${esc(fName(R,F))}</b><small>${F.st=='ok'?'✓ ':F.st=='warn'?'⚠ ':''}${esc(line)}</small>${F.st=='warn'?`<small class="wn">${esc(t.st_warn)}</small>`:''}
+    ${/wait|prep|read/.test(F.st)?`<span class="bar"><i style="width:${F.st=='read'?Math.max(8,F.pct):F.st=='prep'?4:0}%"></i></span>`:''}`}
+const rdThumb=F=>F.url?`<img src="${esc(F.url)}" alt="">`:`<span class="rdp">${FI}<b>PDF</b></span>`;
+function rdRow(R,F){const t=s_();return`<li class="rd ${F.st}" id="rd-${F.k}" data-u="${esc(F.url)}"><button class="rdv" data-rv="${F.k}" aria-label="${esc(t.viewF)}">${rdThumb(F)}</button><span class="rdt">${rdStatus(R,F)}</span>
+  <span class="rda"><label class="fbt" aria-label="${esc(t.retake)}">${CAM}<input type="file" accept="image/*" capture="environment" data-rrep="${F.k}"></label><label class="fbt" aria-label="${esc(t.chooseO)}">${FI}<input type="file" accept="image/*,application/pdf" data-rrep="${F.k}"></label><button class="fbt x" data-rdel="${F.k}" aria-label="${esc(t.delF)}">×</button></span></li>`}
+function rdChooser(R){const t=s_();return!R.fixed&&splits.length?`<h4 class="lab2" style="margin:18px 0 8px">${esc(t.goesTo)}</h4><div class="sic">
+    <button class="pc${R.to=='new'?' on':''}" style="--pc:var(--ink)" data-rto="new">+ ${esc(t.newSplitC)}</button>
+    ${splits.slice(0,4).map(s=>`<button class="pc${R.to==s.id?' on':''}" style="--pc:var(--ink)" data-rto="${esc(s.id)}">${esc(sname(s))}</button>`).join('')}</div>`:''}
+// updates rows in place: the photo buttons are never replaced, so a camera that's open keeps working
+function drawRead(){const R=spRead;if(!R)return;const ul=$('sp-rdl');if(!ul){renderSplit();return}const t=s_();
+  $('sp-rh').textContent=R.done?t.readDone:t.readingT;
+  R.files.forEach(F=>{let li=$('rd-'+F.k);if(!li){ul.insertAdjacentHTML('beforeend',rdRow(R,F));return}
+    li.className='rd '+F.st;li.querySelector('.rdt').innerHTML=rdStatus(R,F);if(li.dataset.u!=F.url){li.dataset.u=F.url;li.querySelector('.rdv').innerHTML=rdThumb(F)}});
+  [...ul.children].forEach(li=>{if(!R.files.some(F=>'rd-'+F.k==li.id))li.remove()});
+  $('sp-rto').innerHTML=rdChooser(R);$('sp-rgo').outerHTML=readGo()}
+function readHtml(){const t=s_(),R=spRead;return`<div id="sp-read"><h2 id="sp-rh" style="margin:14px 0 4px">${esc(R.done?t.readDone:t.readingT)}</h2><p class="lab sub">${esc(t.readingS)}</p>
+  <ul class="rdl" id="sp-rdl">${R.files.map(F=>rdRow(R,F)).join('')}</ul><p class="hint" style="margin:6px 2px 0">${esc(t.rowH)}</p>
+  <div id="sp-rto">${rdChooser(R)}</div>
   <div class="two" style="margin-top:12px"><label class="upl2">${CAM}<span>${esc(t.takeMore)}</span><input type="file" accept="image/*" capture="environment" data-files="more"></label><label class="upl2">${FI}<span>${esc(t.addMore)}</span><input type="file" multiple accept="image/*,application/pdf" data-files="more"></label></div>
   <p class="hint" style="margin:8px 2px 0">${esc(t.moreH)}</p>
   <div class="stick">${readGo()}<button class="lk" data-rcancel="1" style="justify-self:center">${esc(t.cancel||'Cancel')}</button></div></div>`}
-function readGo(){const t=s_(),R=spRead,ok=R.files.filter(F=>F.st=='ok'||F.st=='warn').length;return`<button class="addb wide" id="sp-rgo" data-rgo="1"${R.done?'':' disabled'}>${esc(R.done?(ok?t.contN(R.files.length):t.typeIn):t.contW)}</button>`}
-function readDyn(){const t=s_(),R=spRead;
-  const line=F=>F.st=='wait'?t.st_wait:F.st=='prep'?t.st_prep:F.st=='read'?t.st_read(N(F.pct)):F.st=='fail'?t.st_fail:
-    `${F.res.meta.store?F.res.meta.store+' · ':''}${t.itN(F.res.x.items.length)}${F.res.x.total!=null?' · '+c2(F.res.x.total):''}`;
-  return`<h2 style="margin:14px 0 4px">${esc(R.done?t.readDone:t.readingT)}</h2><p class="lab sub">${esc(t.readingS)}</p>
-  <ul class="rdl">${R.files.map(F=>`<li class="rd ${F.st}">${F.url?`<img src="${esc(F.url)}" alt="">`:`<span class="rdp">${FI}<b>PDF</b></span>`}
-    <span class="rdt"><b>${esc(F.n)}</b><small>${F.st=='ok'?'✓ ':F.st=='warn'?'⚠ ':''}${esc(line(F))}</small>${F.st=='warn'?`<small class="wn">${esc(t.st_warn)}</small>`:''}
-    ${F.st=='prep'||F.st=='read'||F.st=='wait'?`<span class="bar"><i style="width:${F.st=='read'?Math.max(8,F.pct):F.st=='prep'?4:0}%"></i></span>`:''}</span></li>`).join('')}</ul>
-  ${!R.fixed&&splits.length?`<h4 class="lab2" style="margin:18px 0 8px">${esc(t.goesTo)}</h4><div class="sic">
-    <button class="pc${R.to=='new'?' on':''}" style="--pc:var(--ink)" data-rto="new">+ ${esc(t.newSplitC)}</button>
-    ${splits.slice(0,4).map(s=>`<button class="pc${R.to==s.id?' on':''}" style="--pc:var(--ink)" data-rto="${esc(s.id)}">${esc(sname(s))}</button>`).join('')}</div>`:''}`}
+function readGo(){const t=s_(),R=spRead,ok=R.files.filter(F=>F.st=='ok'||F.st=='warn').length;return`<button class="addb wide" id="sp-rgo" data-rgo="1"${R.done&&R.files.length?'':' disabled'}>${esc(R.done?(ok?t.contN(R.files.length):t.typeIn):t.contW)}</button>`}
+function viewImg(url){if(!url)return;const v=document.createElement('div');v.className='viewer';v.innerHTML=`<img src="${esc(url)}" alt=""><button aria-label="Close">×</button>`;v.onclick=()=>v.remove();document.body.appendChild(v)}
 const AR=()=>P.lang=='fa'?'←':'→';
 const sname=s=>s.name||s.receipts.map(r=>r.store).filter(Boolean).join(' + ')||s_().untitled;
 async function finishRead(){const R=spRead;if(!R)return;spRead=null;
@@ -1036,7 +1098,7 @@ async function finishRead(){const R=spRead;if(!R)return;spRead=null;
   const parsed=[];
   for(const F of R.files){const id=uid();const b=F.pdf?F.f:await shrink(F.f);await fput(id,b);if(F.url)URL.revokeObjectURL(F.url);
     const x=F.res&&F.res.x;if(x){x.items.forEach(i=>i.fid=id);x.extras.forEach(i=>i.fid=id)}
-    parsed.push({file:{id,n:F.n,pdf:F.pdf,t:x?x.total:null},x,meta:F.res?F.res.meta:{}})}
+    parsed.push({file:{id,n:fName(R,F),pdf:F.pdf,t:x?x.total:null},x,meta:F.res?F.res.meta:{}})}
   // which photos belong together: a photo ending with its own TOTAL closes a receipt; photos without one join it
   const groups=[];let cg=[];
   parsed.forEach(p=>{cg.push(p);if(p.x&&p.x.total!=null){groups.push(cg);cg=[]}});
@@ -1051,6 +1113,31 @@ async function finishRead(){const R=spRead;if(!R)return;spRead=null;
   spMsg=made.length>1?t.foundRc(made.length,made.map(x=>`${x.store||'—'} ${c2(x.total!=null?x.total:compute(x).sum)}`).join(' · ')):made[0].items.length?'':t.readFail;
   saveSplits();renderSplit();try{scrollTo(0,0)}catch(e){}
   if(!made[0].items.length&&!made[0].extras.length){const it={id:uid(),n:'',p:0,w:{},tax:false};made[0].items.push(it);spSheet={it:it.id};renderSheet()}}
+const TH={};
+function fThumb(f){if(f.pdf)return`<span class="rdp">${FI}<b>PDF</b></span>`;if(TH[f.id])return`<img src="${esc(TH[f.id])}" alt="">`;
+  if(!(f.id in TH)){TH[f.id]='';fget(f.id).then(b=>{if(b){TH[f.id]=URL.createObjectURL(b);if(spSheet&&spSheet.files)renderSheet()}})}return`<span class="rdp">${FI}</span>`}
+function filesSheet(g,t){return`<h3>${esc(t.filesT)}</h3><p class="hint" style="margin:0">${esc(t.filesH)}</p>
+  ${g.receipts.map(rr=>`<h4>${esc(rr.store||t.newRc)} <small class="lab2">${esc(c2(compute(rr).sum))}</small></h4><ul class="rdl">${(rr.files||[]).map(f=>`<li class="rd ${f.busy?'read':'ok'}"><button type="button" class="rdv" data-fview="${esc(f.id)}">${fThumb(f)}</button>
+    <span class="rdt"><b>${esc(f.n)}</b><small>${f.busy?esc(t.st_read(N(f.pct||0))):f.t!=null?esc(c2(f.t)):''}</small></span>
+    <span class="rda"><label class="fbt" aria-label="${esc(t.retake)}">${CAM}<input type="file" accept="image/*" capture="environment" data-frep="${esc(rr.id)}|${esc(f.id)}"></label><label class="fbt" aria-label="${esc(t.chooseO)}">${FI}<input type="file" accept="image/*,application/pdf" data-frep="${esc(rr.id)}|${esc(f.id)}"></label><button type="button" class="fbt x" data-fdel="${esc(rr.id)}|${esc(f.id)}" aria-label="${esc(t.delF)}">×</button></span></li>`).join('')||`<li class="empty">${esc(t.noFiles)}</li>`}</ul>
+    <label class="upl2" style="margin-top:6px">${CAM}<span>${esc(t.addPage)}</span><input type="file" accept="image/*,application/pdf" data-frep="${esc(rr.id)}|"></label>`).join('')}
+  <button type="button" class="addb" data-shx="1">${esc(t.close)}</button>`}
+// put a new photo in place of an old one (or add a page) in the same receipt, and read it again
+async function replaceFile(rid,fid,file){const g=cur_(),r=g&&g.receipts.find(x=>x.id==rid);if(!r)return;const t=s_();
+  const pdf=/pdf/i.test(file.type)||/\.pdf$/i.test(file.name||''),old=fid?r.files.find(x=>x.id==fid):null;
+  const ent={id:uid(),n:file.name&&!/^image\.(jpe?g|heic|heif|png)$/i.test(file.name)?file.name:t.photoN(r.files.length+(old?0:1)),pdf,busy:1,pct:0,t:null};
+  if(old){ent.n=file.name&&!/^image\./i.test(file.name)?file.name:old.n;r.files[r.files.indexOf(old)]=ent}else r.files.push(ent);
+  renderSheet();let res=null;
+  try{res=await readReceipt(file,(s,q)=>{if(s=='read'){ent.pct=Math.round(q*100);if(spSheet&&spSheet.files)renderSheet()}})}catch(e){}
+  await fput(ent.id,pdf?file:await shrink(file));delete ent.busy;delete TH[ent.id];
+  if(old){const gone=new Set(r.items.filter(i=>i.fid==old.id).map(i=>i.id));r.items=r.items.filter(i=>i.fid!=old.id);r.extras=r.extras.filter(x=>x.fid!=old.id);r.extras.forEach(x=>{if(x.its)x.its=x.its.filter(i=>!gone.has(i))});
+    if(r.total!=null&&old.t!=null)r.total-=old.t;fdel(old.id);if(TH[old.id])URL.revokeObjectURL(TH[old.id])}
+  if(res){const x=res.x;x.items.forEach(i=>i.fid=ent.id);x.extras.forEach(i=>i.fid=ent.id);r.items.push(...x.items);r.extras.push(...x.extras);ent.t=x.total;
+    if(x.total!=null)r.total=(r.files.length>1&&r.total!=null?r.total:0)+x.total;if(res.meta.store&&(!r.store||old&&r.files.length==1))r.store=res.meta.store;if(res.meta.date&&r.files.length==1)r.date=res.meta.date;autoExtras(r);applyLearn(r,x.items)}
+  saveSplits();renderSplit()}
+function deleteFile(rid,fid){const g=cur_(),r=g&&g.receipts.find(x=>x.id==rid),f=r&&r.files.find(x=>x.id==fid);if(!f)return;
+  const gone=new Set(r.items.filter(i=>i.fid==f.id).map(i=>i.id));r.items=r.items.filter(i=>i.fid!=f.id);r.extras=r.extras.filter(x=>x.fid!=f.id);r.extras.forEach(x=>{if(x.its)x.its=x.its.filter(i=>!gone.has(i))});
+  if(r.total!=null&&f.t!=null){r.total-=f.t;if(r.total<=0)r.total=null}r.files=r.files.filter(x=>x!==f);fdel(f.id);saveSplits();renderSplit()}
 function receiptFromText(tx){const L=tx.split('\n');const x=parseBest(L),mt=meta(L);return{x,meta:mt}}
 async function openFile(id){const b=await fget(id);if(!b)return;const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
 
@@ -1081,7 +1168,7 @@ function renderSplit(){
     renderSheet();warmReader();return}
   if(!g.receipts.length){const r=newReceipt(g);rcId=r.id}
   let r=rc_();if(!r){r=g.receipts[0];rcId=r.id}
-  const head=`<button class="bk" data-sp-back="1">‹ ${esc(t.back)}</button>${stepBar(g,t)}`;
+  const nf=g.receipts.reduce((s,x)=>s+(x.files||[]).length,0);const head=`<div class="edh"><button class="bk" data-sp-back="1">‹ ${esc(t.back)}</button><button class="fsb" data-fsheet="1">${CAM} ${esc(t.filesB(nf))}</button></div>${stepBar(g,t)}`;
   if(spRead&&spRead.fixed){E.innerHTML=head+readHtml();renderSheet();return}
   E.innerHTML=head+(spStep=='ppl'?stepPeople(g,t):spStep=='as'?stepAssign(g,r,t):spStep=='sum'?stepSettle(g,t):stepReceipt(g,r,t));
   renderSheet()}
@@ -1140,6 +1227,7 @@ function stepSettle(g,t){const G=gcompute(g),lf=gLeft(g);
   <button class="wide dl" data-sp-del="1">${esc(t.del)}</button>`}
 function renderSheet(){
   const sh=$('spsheet'),g=cur_(),r=rc_(),t=s_();
+  if(spSheet&&spSheet.files&&g){$('spsf').innerHTML=filesSheet(g,t);sh.hidden=false;return}
   if(spSheet&&spSheet.ps){$('spsf').innerHTML=`<h3>${esc(t.pasteT)}</h3><p class="hint" style="margin:0">${esc(t.pasteH)}</p><textarea id="pst" rows="10" style="width:100%;border:1px solid var(--line);border-radius:12px;padding:10px;font:15px/1.4 inherit;background:var(--bg);color:var(--ink)"></textarea><div class="fb"><button type="button" data-shx="1">${esc(t.cancel||'Cancel')}</button><button type="button" class="addb" data-pgo="1">${esc(t.pasteGo)}</button></div>`;sh.hidden=false;return}
   if(spSheet&&spSheet.mv&&g&&r){$('spsf').innerHTML=`<h3>${esc(t.moveTo)}</h3>
     ${g.receipts.length>1?`<h4>${esc(t.joinT)}</h4>${g.receipts.filter(x=>x!==r).map(x=>`<button type="button" class="opt" data-join="${esc(x.id)}"><span><b>${esc(x.store||t.newRc)}</b><small>${esc(c2(compute(x).sum))}</small></span></button>`).join('')}`:''}
@@ -1176,11 +1264,14 @@ function addPerson(g,n){n=n.trim().slice(0,24);if(!n)return;const p={id:uid(),n}
 $('v-split').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.closest('#spsheet'))return;const d=b.dataset;
   if(d.rto){spRead.to=d.rto;drawRead()}
+  else if(d.rv){const F=spRead&&spRead.files.find(x=>x.k==d.rv);if(F){if(F.url)viewImg(F.url);else{const u=URL.createObjectURL(F.f);const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}}}
+  else if(d.rdel){const R=spRead;if(!R)return;const F=R.files.find(x=>x.k==d.rdel);if(!F)return;F.tok++;if(F.url)URL.revokeObjectURL(F.url);R.files=R.files.filter(x=>x!==F);if(/prep|read/.test(F.st))R.busy=Math.max(0,R.busy);R.done=!R.files.some(x=>/wait|prep|read/.test(x.st));drawRead()}
   else if(d.rgo){if(spRead&&spRead.done)finishRead()}
   else if(d.rcancel){if(spRead)spRead.files.forEach(F=>F.url&&URL.revokeObjectURL(F.url));spRead=null;renderSplit()}
   else if(d.hand){startNew()}
   else if(d.step){goStep(d.step)}
   else if(d.move){spSheet={mv:1};renderSheet()}
+  else if(d.fsheet){spSheet={files:1};renderSheet()}
   else if(d.paste){spSheet={ps:d.paste};renderSheet();setTimeout(()=>{try{$('pst').focus()}catch(e){}},50)}
   else if(d.fsep)gUpd((g,r)=>{const f=r.files.find(x=>x.id==d.fsep);const n=newReceipt(g,r);n.files=[f];r.files=r.files.filter(x=>x!==f);n.items=r.items.filter(i=>i.fid==f.id);n.extras=r.extras.filter(i=>i.fid==f.id);r.items=r.items.filter(i=>i.fid!=f.id);r.extras=r.extras.filter(i=>i.fid!=f.id);if(f.t!=null){n.total=f.t;if(r.total!=null)r.total-=f.t}rcId=n.id;spMsg=''})
   else if(d.spOpen){spId=d.spOpen;const g=cur_();rcId=g.receipts[0]&&g.receipts[0].id;spMsg='';spOpenP={};spStep=gLeft(g)||g.people.length<2?(g.people.length<2?'ppl':'as'):'sum';renderSplit();scrollTo(0,0)}
@@ -1191,7 +1282,7 @@ $('v-split').addEventListener('click',e=>{
   else if(d.shp){const g=cur_();shareText(msgFor(g,gcompute(g),d.shp))}
   else if(d.shall){const g=cur_(),G=gcompute(g);const ids=[...new Set(G.tr.flatMap(x=>[x.f,x.t]))].filter(id=>id!='me');shareText(ids.map(id=>msgFor(g,G,id)).join('\n\n— — —\n\n'))}
   else if(d.fopen)openFile(d.fopen);
-  else if(d.frm)gUpd((g,r)=>{fdel(d.frm);r.files=r.files.filter(f=>f.id!=d.frm)});
+  else if(d.frm){const r=rc_();if(r)deleteFile(r.id,d.frm)}
   else if(d.rmp)gUpd(g=>{g.people=g.people.filter(p=>p.id!=d.rmp);g.receipts.forEach(r=>{r.ppl=r.ppl.filter(x=>x!=d.rmp);r.items.forEach(i=>{if(i.w)delete i.w[d.rmp]});if(r.payer==d.rmp)r.payer='me'})});
   else if(d.addn)gUpd(g=>addPerson(g,d.addn));
   else if(d.pay){const[rid,pid]=d.pay.split('|');gUpd(g=>{const r=g.receipts.find(x=>x.id==rid);if(r){r.payer=pid;if(!r.ppl.includes(pid))r.ppl.push(pid)}})}
@@ -1209,6 +1300,8 @@ $('v-split').addEventListener('click',e=>{
 $('v-split').addEventListener('change',e=>{
   const el=e.target,d=el.dataset;if(el.closest('#spsheet'))return;
   if(d.files){const fs=[...el.files];el.value='';if(fs.length)addFiles(fs,d.files=='here'?spId:null);return}
+  if(d.rrep){const R=spRead,F=R&&R.files.find(x=>x.k==d.rrep),f=el.files[0];el.value='';if(!F||!f)return;const n=mkF(f);if(F.url)URL.revokeObjectURL(F.url);
+    Object.assign(F,{f:n.f,pdf:n.pdf,url:n.url,own:n.own,st:'wait',pct:0,res:null});F.tok++;R.done=false;drawRead();pump(R);return}
   if(d.myname){P.name=el.value.trim().slice(0,24);savePrefs();renderSplit();return}
   if(d.gf)gUpd(g=>{g[d.gf]=el.value});
   else if(d.rf)gUpd((g,r)=>{if(d.rf=='total')r.total=el.value===''?null:Math.round(+el.value*100);else{r[d.rf]=el.value;if(d.rf=='date')r.dateSet=1}});
@@ -1219,7 +1312,9 @@ $('v-split').addEventListener('submit',e=>{e.preventDefault();if(!e.target.datas
 $('spsheet').addEventListener('click',e=>{
   if(e.target.id=='spsheet'){const r=rc_();if(r&&spSheet){r.items=r.items.filter(i=>i.n.trim()||i.p||i.id!=spSheet.it);r.extras=r.extras.filter(i=>i.n.trim()||i.c||i.id!=spSheet.x);saveSplits()}spSheet=null;renderSplit();return}
   const b0=e.target.closest('button');if(!b0)return;const d0=b0.dataset;
-  if(d0.shx&&spSheet&&(spSheet.mv||spSheet.ps)){spSheet=null;renderSplit();return}
+  if(d0.shx&&spSheet&&(spSheet.mv||spSheet.ps||spSheet.files)){spSheet=null;renderSplit();return}
+  if(d0.fview){const u=TH[d0.fview];if(u)viewImg(u);else openFile(d0.fview);return}
+  if(d0.fdel){const[rid,fid]=d0.fdel.split('|');deleteFile(rid,fid);return}
   if(d0.rcdel){spSheet=null;gUpd((g,r)=>{(r.files||[]).forEach(f=>fdel(f.id));g.receipts=g.receipts.filter(x=>x!==r);rcId=g.receipts[0]?g.receipts[0].id:null;if(!g.receipts.length){splits=splits.filter(s=>s!==g);spId=null}});return}
   if(d0.pgo){const tx=$('pst').value,where=spSheet.ps;spSheet=null;if(!tx.trim()){renderSplit();return}
     const{x,meta:mt}=receiptFromText(tx);let g=where=='here'?cur_():null;
@@ -1247,7 +1342,7 @@ $('spsheet').addEventListener('click',e=>{
   else if(d.xit)gUpd(()=>{x.its=x.its||[];const j=x.its.indexOf(d.xit);j<0?x.its.push(d.xit):x.its.splice(j,1);if(DEPN.test(x.n)){const it=r.items.find(i=>i.id==d.xit);if(it)teach(it.n,'dep',j<0)}});
   else if(d.rmx){spSheet=null;gUpd(()=>{r.extras=r.extras.filter(z=>z.id!=d.rmx)})}
 });
-$('spsheet').addEventListener('change',e=>{const el=e.target,d=el.dataset,r=rc_();if(!r||!spSheet)return;
+$('spsheet').addEventListener('change',e=>{const el=e.target,d=el.dataset;if(d.frep){const f=el.files[0];el.value='';if(f){const[rid,fid]=d.frep.split('|');replaceFile(rid,fid,f)}return}const r=rc_();if(!r||!spSheet)return;
   const it=spSheet.it&&r.items.find(i=>i.id==spSheet.it),x=spSheet.x&&r.extras.find(i=>i.id==spSheet.x);
   if(d.if)gUpd(()=>{if(d.if=='tax'){it.tax=el.checked;it.taxSet=1;teach(it.n,'tax',el.checked)}else if(d.if=='p')it.p=Math.round((+el.value||0)*100);else{it.n=el.value;if(!it.taxSet)it.tax=autoTax(el.value)}});
   else if(d.xf)gUpd(()=>{if(d.xf=='c')x.c=Math.round((+el.value||0)*100);else x.n=el.value});
