@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="icon-512.png" width="120" alt="Jibi icon: a pocket with a red card peeking out">
+  <img src="icon-512.png" width="120" alt="Jibi icon: a paid receipt with a blue check mark on yellow">
 </p>
 
 <h1 align="center">Jibi · جیبی</h1>
@@ -18,28 +18,28 @@
 ## Screenshots
 
 <p align="center">
-  <img src="screenshots/home.png" width="230" alt="Home screen: next payment countdown, quick totals and chart">
-  <img src="screenshots/chart.png" width="230" alt="By type chart with left to pay, and the Coming up list">
+  <img src="screenshots/home.png" width="230" alt="Home: next payment, days left and the next 7 days">
   <img src="screenshots/calendar.png" width="230" alt="Calendar with colored dots on due days">
+  <img src="screenshots/payments.png" width="230" alt="Payments: month total by type and the full list">
 </p>
 <p align="center">
-  <img src="screenshots/payments.png" width="230" alt="Payments tab, Installments section with progress bars">
+  <img src="screenshots/split.png" width="230" alt="Split: scan a receipt, saved groups and splits">
   <img src="screenshots/add-payment.png" width="230" alt="Add payment form with repeat schedule and Auto pay switch">
   <img src="screenshots/home-farsi.png" width="230" alt="Home screen in Persian, right to left">
 </p>
 <p align="center">
-  <img src="screenshots/home-dark.png" width="230" alt="Home screen in dark mode">
+  <img src="screenshots/home-light.png" width="230" alt="Home screen in light mode">
 </p>
 
 | Screen | What it shows |
 |---|---|
-| Home | Next payment countdown, quick totals, "By type" chart |
-| Chart & Coming up | Left to pay per type, paid vs. left bar, one entry per payment |
-| Calendar | Due days with a colored dot per payment type, month total and list |
-| Payments | Installments section with progress, schedule and next due date |
+| Home | Next payment with days left, the next 7 days, one later payment |
+| Calendar | Colored dot per payment type; tap a day for its list |
+| Payments | Left to pay this month by type, filters, every payment |
+| Split | Scan a receipt, choose who had what, settle up |
 | Add payment | Type picker, repeat every N weeks/months, number of payments, Auto pay |
 | فارسی | Full Persian interface, right to left |
-| Dark mode | Follows the phone's appearance setting |
+| Light mode | Dark is the default; choose Dark, Light or Auto in Settings |
 
 *Screenshots use sample data, not real payments.*
 
@@ -75,21 +75,17 @@ Jibi (جیبی, "pocket" in Persian) keeps every payment deadline in one place, 
 
 **Main features**
 
-- **Home screen**
-  - Countdown to the next payment you pay by hand, with a **Mark as paid** button.
-  - Quick totals: *Due in 7 days*, *Left to pay this month*, *On auto pay*.
-  - **By type** donut chart: switch months with ‹ ›; shows what's left to pay in the center, paid parts faded, and a Paid / Left progress bar.
-  - **Coming up**: one entry per payment (its current period only, no repeats).
-- **Calendar**: monthly view with colored dots by type on each due day, the month's total, and the month's list.
-- **Payments**: separate sections for Cards, Bills, Installments and One-time, with an approximate monthly total per section.
+- **Home**: the next payment you pay by hand, with days left and a **Mark as paid** button, then the next 7 days and one later payment.
+- **Calendar**: colored dots by type on each due day; tap a day for its list, or see the whole month.
+- **Payments**: left to pay this month by type (switch months with ‹ ›), filters for each type, and every payment. Tap one to edit or delete it.
+- **Split**: photograph a receipt (or use a PDF, pasted text or typing) and share the cost in three steps: check the receipt, who had what, settle up. Receipts are read on the phone. Groups of friends can be saved.
 - **Repeat schedules**: every 1, 2, 3… weeks or months.
 - **Auto pay** switch for each payment: marked paid automatically on the due date, never shown in red, still counted in totals.
 - **Credit card statements**: tap **Add amount** to enter each month's statement balance. Each amount belongs only to its own due date and is never carried over to the next month; a card without an amount counts as $0 until you add it, so monthly totals stay correct.
 - **Red alerts**: choose how many days before a deadline a payment turns red (1, 2, 3, 5 or 7 days).
-- **Sticky top bar** on Calendar and Payments that always shows the closest deadline.
 - **English / فارسی** switch with full right-to-left layout.
 - **Phone-first**: bottom tab bar, big touch targets, no pinch or double-tap zoom.
-- **Light and dark mode**, following the phone's setting.
+- **Dark by default**, with Dark, Light and Auto in Settings.
 
 ## Privacy and safety
 
@@ -105,7 +101,7 @@ Jibi (جیبی, "pocket" in Persian) keeps every payment deadline in one place, 
 
 1. Open **https://djsoroush.github.io/jibi/** in **Safari**.
 2. Tap **Share** → **Add to Home Screen** → **Add**.
-3. Open **Jibi** from the yellow pocket icon.
+3. Open **Jibi** from the yellow receipt icon.
 
 Always open Jibi from the Home Screen icon: that copy is where your list is saved. Deleting the icon deletes its data, so keep a backup.
 
@@ -124,13 +120,13 @@ Always open Jibi from the Home Screen icon: that copy is where your list is save
 
 **Mark as paid:** tap **Mark as paid** on any payment you pay by hand. Tap again to undo.
 
-**Edit or delete:** in **Payments**, use **Edit** or **Delete** (a 6-second **Undo** appears after deleting).
+**Edit or delete:** tap a payment, then **Edit** or **Delete** (a 6-second **Undo** appears after deleting).
 
 ## Backup and restore
 
 Your list lives only on your phone, so back it up now and then:
 
-- **Payments** tab → **Back up my list** saves a file called `jibi-backup-YYYY-MM-DD.json` (save it to Files or iCloud Drive).
+- **Settings** → **Back up my data** saves payments, splits and groups in a file called `jibi-backup-YYYY-MM-DD.json` (save it to Files or iCloud Drive). Receipt photos are not included.
 - **Restore from backup** loads that file, e.g. on a new phone.
 
 ## How updates work
@@ -146,7 +142,7 @@ Your list lives only on your phone, so back it up now and then:
 | Type | Static web app (Home Screen web app / PWA manifest) |
 | Code | One `index.html`: HTML, CSS and plain JavaScript, no frameworks and no build step |
 | Hosting | GitHub Pages, from the `main` branch, root folder |
-| Storage | `localStorage` on the device: `mp-items-local` (payments) and `mp-prefs` (language, red-alert days, selected tab) |
+| Storage | `localStorage` on the device: `mp-items-local` (payments) and `mp-prefs` (language, theme, red-alert days), `jibi-splits2` (splits), `jibi-groups` (groups), `jibi-learn` (corrected receipt names); receipt photos are in IndexedDB `jibi` |
 | Fonts | Manrope (English) and Vazirmatn (Persian) from Google Fonts |
 | Languages | English (left-to-right) and Persian (right-to-left); dates use the Gregorian calendar in both |
 
@@ -192,6 +188,13 @@ jibi/
 - Keep stored data backward-compatible: never rename the `localStorage` keys or the payment fields above without converting old data.
 
 ## Changelog
+
+**2026-12-22**
+- New icon and logo: a paid receipt with a blue check mark on yellow.
+- New design for every screen, dark by default, with a Settings sheet.
+- Split: read receipts on the phone, share costs, save groups.
+- Backup includes splits and groups; old receipt photos can be deleted.
+- Fixed: editing a payment that repeats every N weeks no longer changes it to months.
 
 **2026-12-19**
 - Credit card amounts now count only for their own due date (no carry-over estimates); README screenshots added.
