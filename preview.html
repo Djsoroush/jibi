@@ -354,10 +354,12 @@ input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;max-width:1
   <div><div class="ro" data-t="appT" style="min-height:40px">Appearance</div><div class="sg" role="group" id="ths"><button type="button" data-th="dark" data-t="thD">Dark</button><button type="button" data-th="light" data-t="thL">Light</button><button type="button" data-th="auto" data-t="thA">Auto</button></div><p class="hint" style="margin:8px 2px 0" data-t="thS">Auto follows your phone.</p></div>
   <div><div class="ro"><span data-t="langT">Language</span><div class="sg" role="group"><button type="button" id="b-en">English</button><button type="button" id="b-fa">فارسی</button></div></div>
   <label class="ro"><span data-t="redL">Show in red when due within</span><select id="rem"></select></label>
-  <div class="ro"><button type="button" id="bk" data-t="bk">Back up my list</button></div>
-  <div class="ro" style="min-height:0"><label class="rsb"><span data-t="rs">Restore from backup</span><input id="rs" type="file" accept="application/json,.json"></label></div></div>
+  <div class="ro"><button type="button" id="bk" data-t="bk">Back up my data</button></div>
+  <div class="ro" style="min-height:0"><label class="rsb"><span data-t="rs">Restore from backup</span><input id="rs" type="file" accept="application/json,.json"></label></div>
+  <div class="ro"><button type="button" id="cl" style="text-align:start"><span data-t="clT">Delete old receipt photos</span><small id="cl-s"></small></button></div></div>
   <p class="hint" style="margin:0"><span data-t="bkS"></span> <span data-t="foot"></span></p>
 </form></div>
+<div class="sheet" id="clsheet" hidden><form id="clf" role="dialog" aria-modal="true" onsubmit="return false"></form></div>
 <div class="sheet" id="asheet" hidden>
   <form id="af" novalidate>
     <h3 data-t="stmtT">Statement amount</h3>
@@ -390,7 +392,7 @@ hCard:'Credit cards repeat every month on the same day. Add each statement amoun
 cdT:'Today',cdL:'Late',cdU:n=>n==1?'day':'days',late:n=>`${n} day${n>1?'s':''} late`,inD:n=>n==0?'due today':n==1?'due tomorrow':`due in ${n} days`,
 allDone:'All paid. Nice!',perM:'About per month',items:n=>`${n} item${n==1?'':'s'}`,need:'Please fill in this field',
 emptyT:'No payments yet',emptyS:'Add your credit cards, bills and installments to see your deadlines.',addFirst:'Add your first payment',
-bk:'Back up my list',rs:'Restore from backup',bkS:'Your list is saved only on this phone. Make a backup now and then.',replaceQ:'Replace your current list with this backup?',badFile:'That file isn’t a Jibi backup.',
+bk:'Back up my data',rs:'Restore from backup',bkS:'Everything is saved only on this phone. Make a backup now and then. It has your payments, splits and groups, but not receipt photos.',replaceQ:'Replace everything in Jibi now with this backup? Payments, splits and groups that are not in it will be removed.',replaceO:'Replace your current payments with this backup? It has no splits, so yours will stay.',rsOk:'Backup restored',clT:'Delete old receipt photos',clN:'No receipt photos',clC:(n,m)=>`${n} photo${n==1?'':'s'}, ${m}`,clH:'Your splits and amounts stay. Only the photos saved in Jibi are deleted, not the ones in your Photos app. This can’t be undone.',cl30:'Older than 1 month',cl90:'Older than 3 months',cl0:'All receipt photos',clGo:n=>n?`Delete ${n} photo${n==1?'':'s'}`:'Nothing to delete',clOk:n=>`${n} photo${n==1?'':'s'} deleted`,mbL:'less than 0.1 MB',mb:v=>`${v} MB`,badFile:'That file isn’t a Jibi backup.',
 apT:'Auto pay',apS:'Paid automatically on the due date',apNote:'Paid automatically on the due date',
 wkL:'Due in 7 days',leftL:'Left to pay this month',apL:'On auto pay',chartL:'By type',total:'Total',leftS:'Left to pay',paidS:'Paid',leftW:'left',ofT:v=>`of ${v}`,
 setT:'Settings',appT:'Appearance',thD:'Dark',thL:'Light',thA:'Auto',thS:'Auto follows your phone.',langT:'Language',closeS:'Close',nx7:'Next 7 days',dueV:v=>`${v} due`,noWk:'Nothing else in the next 7 days.',aft:'After that',dl:n=>n==1?'day left':'days left',inN:n=>n<0?`${-n} day${n<-1?'s':''} late`:n==0?'Due today':n==1?'Tomorrow':`In ${n} days`,auto:'Auto',whole:'Whole month',noneD:'Nothing due on this day.',totV:v=>`${v} total`,leftP:'left to pay',paidOf:(p,v)=>`${p} paid of ${v}`,all:'All',about:v=>`About ${v} a month`,unpay:'Mark as not paid',isP:n=>`${n} is paid`,isD:n=>`${n} deleted`,chAmt:'Change amount',prevM:'Previous month',nextM:'Next month',
@@ -404,7 +406,7 @@ hCard:'کارت‌های اعتباری هر ماه در همان روز تکر�
 cdT:'امروز',cdL:'دیر شده',cdU:()=>'روز',late:n=>`${N(n)} روز عقب‌افتاده`,inD:n=>n==0?'سررسید امروز':n==1?'سررسید فردا':`${N(n)} روز تا سررسید`,
 allDone:'همه پرداخت شده. عالی!',perM:'تقریباً در ماه',items:n=>`${N(n)} مورد`,need:'لطفاً این قسمت را پر کنید',
 emptyT:'هنوز پرداختی ندارید',emptyS:'کارت‌ها، قبض‌ها و اقساط خود را اضافه کنید تا سررسیدها را ببینید.',addFirst:'افزودن اولین پرداخت',
-bk:'پشتیبان‌گیری از فهرست',rs:'بازیابی از پشتیبان',bkS:'فهرست شما فقط روی همین گوشی ذخیره می‌شود. گاهی پشتیبان بگیرید.',replaceQ:'فهرست فعلی با این پشتیبان جایگزین شود؟',badFile:'این فایل پشتیبان جیبی نیست.',
+bk:'پشتیبان‌گیری از اطلاعات',rs:'بازیابی از پشتیبان',bkS:'همه چیز فقط روی همین گوشی ذخیره می‌شود. گاهی پشتیبان بگیرید. پشتیبان پرداخت‌ها، دنگ‌ها و گروه‌ها را دارد، اما عکس رسیدها را ندارد.',replaceQ:'همه اطلاعات فعلی جیبی با این پشتیبان جایگزین شود؟ پرداخت‌ها، دنگ‌ها و گروه‌هایی که در آن نیستند حذف می‌شوند.',replaceO:'پرداخت‌های فعلی با این پشتیبان جایگزین شود؟ این پشتیبان دنگ ندارد، پس دنگ‌های شما می‌مانند.',rsOk:'پشتیبان بازیابی شد',clT:'حذف عکس رسیدهای قدیمی',clN:'عکسی نیست',clC:(n,m)=>`${N(n)} عکس، ${m}`,clH:'دنگ‌ها و مبلغ‌ها می‌مانند. فقط عکس‌های ذخیره‌شده در جیبی حذف می‌شوند، نه عکس‌های برنامه Photos. این کار برگشت ندارد.',cl30:'قدیمی‌تر از ۱ ماه',cl90:'قدیمی‌تر از ۳ ماه',cl0:'همه عکس رسیدها',clGo:n=>n?`حذف ${N(n)} عکس`:'چیزی برای حذف نیست',clOk:n=>`${N(n)} عکس حذف شد`,mbL:'کمتر از ۰٫۱ مگابایت',mb:v=>`${v} مگابایت`,badFile:'این فایل پشتیبان جیبی نیست.',
 apT:'پرداخت خودکار',apS:'در روز سررسید خودکار پرداخت می‌شود',apNote:'در روز سررسید خودکار پرداخت می‌شود',
 wkL:'سررسید تا ۷ روز',leftL:'مانده این ماه',apL:'پرداخت خودکار',chartL:'به تفکیک نوع',total:'جمع',leftS:'مانده',paidS:'پرداخت‌شده',leftW:'مانده',ofT:v=>`از ${v}`,
 setT:'تنظیمات',appT:'ظاهر',thD:'تیره',thL:'روشن',thA:'خودکار',thS:'خودکار از تنظیم گوشی پیروی می‌کند.',langT:'زبان',closeS:'بستن',nx7:'۷ روز آینده',dueV:v=>`${v} مانده`,noWk:'تا ۷ روز آینده پرداخت دیگری ندارید.',aft:'بعد از آن',dl:()=>'روز مانده',inN:n=>n<0?`${N(-n)} روز عقب‌افتاده`:n==0?'سررسید امروز':n==1?'فردا':`${N(n)} روز دیگر`,auto:'خودکار',whole:'همه ماه',noneD:'این روز پرداختی ندارید.',totV:v=>`جمع ${v}`,leftP:'مانده برای پرداخت',paidOf:(p,v)=>`${p} از ${v} پرداخت شده`,all:'همه',about:v=>`ماهانه حدود ${v}`,unpay:'هنوز پرداخت نشده',isP:n=>`${n} پرداخت شد`,isD:n=>`${n} حذف شد`,chAmt:'تغییر مبلغ',prevM:'ماه قبل',nextM:'ماه بعد',
@@ -587,10 +589,10 @@ function openForm(it){
 const closeForm=()=>{$('sheet').hidden=true};
 function need(el){el.setCustomValidity(t_().need);el.reportValidity();el.focus();el.oninput=()=>el.setCustomValidity('');return false}
 
-$('b-en').onclick=()=>{P.lang='en';render()};
-$('b-fa').onclick=()=>{P.lang='fa';render()};
+$('b-en').onclick=()=>{P.lang='en';render();photoNote()};
+$('b-fa').onclick=()=>{P.lang='fa';render();photoNote()};
 $('fab').onclick=()=>{if(tab=='split'){const f=document.querySelector('#v-split input[capture]')||document.querySelector('#v-split input[data-files]');if(f)f.click()}else openForm(null)};
-$('gear').onclick=()=>{$('setsheet').hidden=false};
+$('gear').onclick=()=>{$('setsheet').hidden=false;photoNote()};
 $('rem').onchange=()=>{P.rem=+$('rem').value;render()};
 document.body.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
@@ -619,7 +621,7 @@ $('af').addEventListener('submit',e=>{e.preventDefault();const v=+$('a-v').value
   const it=items.find(x=>x.id==amTarget.id);if(!it)return;const am={...(it.am||{})};am[amTarget.i]=v;$('asheet').hidden=true;put({...it,am})});
 $('sheet').addEventListener('click',e=>{if(e.target.id=='sheet')closeForm()});
 for(const k of['dsheet','setsheet'])$(k).addEventListener('click',e=>{if(e.target.id==k){dtl=null;$(k).hidden=true}});
-addEventListener('keydown',e=>{if(e.key=='Escape'){closeForm();dtl=null;$('dsheet').hidden=$('setsheet').hidden=$('asheet').hidden=true}});
+addEventListener('keydown',e=>{if(e.key=='Escape'){closeForm();dtl=null;$('dsheet').hidden=$('setsheet').hidden=$('clsheet').hidden=$('asheet').hidden=true}});
 $('f-e').oninput=()=>formType(fType);
 $('f').addEventListener('submit',e=>{
   e.preventDefault();
@@ -638,10 +640,36 @@ $('f').addEventListener('submit',e=>{
 });
 // backup / restore
 $('bk').onclick=()=>{
-  const blob=new Blob([JSON.stringify({app:'jibi',v:1,items,groups},null,1)],{type:'application/json'});
+  const blob=new Blob([JSON.stringify({app:'jibi',v:2,items,splits,groups,name:P.name||''},null,1)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='jibi-backup-'+iso(today)+'.json';document.body.appendChild(a);a.click();a.remove();
 };
-$('rs').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(Array.isArray(j.items)&&(items.length==0||window.confirm(t_().replaceQ))){items=j.items;if(Array.isArray(j.groups)){groups=j.groups;saveGroups()}saveLocal();render()}}catch(x){$('setsheet').hidden=true;showNote('badFile')}e.target.value=''};
+const okSplit=g=>g&&g.id&&Array.isArray(g.people)&&Array.isArray(g.receipts)&&g.receipts.every(r=>r&&Array.isArray(r.items)&&Array.isArray(r.extras)&&Array.isArray(r.ppl));
+$('rs').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const t=t_();
+  let j=null;try{j=JSON.parse(await f.text())}catch(x){}
+  if(!j||!Array.isArray(j.items)||(j.splits!=null&&!(Array.isArray(j.splits)&&j.splits.every(okSplit)))){$('setsheet').hidden=true;showNote('badFile');return}
+  if((items.length||(j.splits&&splits.length)||(j.groups&&groups.length))&&!window.confirm(j.splits?t.replaceQ:t.replaceO))return;
+  items=j.items;if(Array.isArray(j.groups)){groups=j.groups;saveGroups()}
+  if(j.splits){const had=photoList().map(p=>p.f.id);splits=j.splits;spId=null;rcId=null;if(j.name)P.name=j.name;
+    const keep=new Set(splits.flatMap(g=>g.receipts.flatMap(r=>(r.files||[]).map(z=>z.id))));had.forEach(id=>{if(!keep.has(id))fdel(id)});
+    for(const p of photoList())if(!await fget(p.f.id))dropPhoto(p); // photos aren't in the backup, so on another phone they are missing
+    saveSplits()}
+  saveLocal();noteKey='';$('setsheet').hidden=true;render();say(t.rsOk)};
+// receipt photos take most of the space, so old ones can be cleared while the splits stay
+const photoList=()=>splits.flatMap(g=>g.receipts.flatMap(r=>(r.files||[]).filter(f=>!f.gone&&!f.busy).map(f=>({r,f,at:f.at||+pd(r.date)||0}))));
+const photoSize=async l=>(await Promise.all(l.flatMap(p=>[p.f.id,p.f.id+'~s']).map(fget))).reduce((s,b)=>s+(b?b.size:0),0);
+const mbs=b=>{const t=t_(),v=b/1e6;return v<.1?t.mbL:t.mb((Math.round(v*10)/10).toLocaleString(P.lang=='fa'?'fa-IR':'en-CA'))};
+// the file's entry stays, marked as gone, so the receipt's total and pages still add up
+function dropPhoto(p){p.f.gone=1;p.r.items.forEach(i=>{if(i.fid==p.f.id)delete i.bx});if(TH[p.f.id])URL.revokeObjectURL(TH[p.f.id]);delete TH[p.f.id];delete SPU[p.f.id]}
+async function photoNote(){const l=photoList(),e=$('cl-s');$('cl').disabled=!l.length;if(!l.length){e.textContent=t_().clN;return}const z=await photoSize(l);e.textContent=t_().clC(l.length,mbs(z))}
+let clDays=30;const oldPhotos=d=>d?photoList().filter(p=>p.at<+addD(today,-d)):photoList();
+async function cleanSheet(){const t=t_(),o=[30,90,0].map(d=>[d,oldPhotos(d)]),z=await Promise.all(o.map(x=>photoSize(x[1]))),n=o.find(x=>x[0]==clDays)[1].length;
+  $('clf').innerHTML=`<div class="shh"><h3>${esc(t.clT)}</h3><button type="button" class="gear" data-clx="1" aria-label="${esc(t.closeS)}">${X_}</button></div>
+    <div class="mopts">${o.map(([d,l],i)=>`<button type="button" class="mo${d==clDays?' on':''}" data-cld="${d}" aria-pressed="${d==clDays}"><b>${esc(t['cl'+d])}</b><small>${esc(l.length?t.clC(l.length,mbs(z[i])):t.clN)}</small></button>`).join('')}</div>
+    <p class="hint" style="margin:0">${esc(t.clH)}</p><button type="button" class="go" style="background:#d3291e;color:#fff${n?'':';opacity:.5'}" data-clgo="1"${n?'':' disabled'}>${esc(t.clGo(n))}</button>`;$('clsheet').hidden=false}
+$('cl').onclick=()=>{clDays=30;cleanSheet()};
+$('clsheet').addEventListener('click',async e=>{const b=e.target.closest('button');if(e.target.id=='clsheet'||b&&b.dataset.clx){$('clsheet').hidden=true;return}if(!b)return;
+  if(b.dataset.cld!=null){clDays=+b.dataset.cld;cleanSheet()}
+  else if(b.dataset.clgo){b.disabled=true;const l=oldPhotos(clDays);l.forEach(dropPhoto);saveSplits();await Promise.all(l.map(p=>fdel(p.f.id)));$('clsheet').hidden=true;$('setsheet').hidden=true;render();say(t_().clOk(l.length))}});
 
 // ===================== Split (دنگ) =====================
 const ST={
@@ -656,7 +684,7 @@ settleT:'Settle up',pays:(a,b)=>`${a} → ${b}`,nothing:'Nobody owes anything',s
 shareAll:'Share with everyone',details:'Show receipts & edit',hide:'Hide details',copied:'Copied — paste it in your chat',
 msgYour:n=>`${n}, your share:`,msgSub:'Subtotal',msgTotal:'Your total',msgPaid:'You paid',msgSend:(a,p)=>`👉 Please send ${a} to ${p}. Thanks!`,msgGet:(a,p)=>`👉 You get ${a} from ${p}.`,
 rcN:n=>`${n} receipt${n==1?'':'s'}`,toCollect:'to collect',allSettled:'All settled',total:'Total',newRc:'New receipt',newQ:'Where does this receipt go?',startNew:'Start a new split',addTo:n=>`Add to “${n}”`,moveTo:'Move or join…',joinT:'Join with another receipt in this split',moveT:'Move to another split',moveNew:'Move to a new split',sep:'Separate',sepT:'Make this file its own receipt',foundRc:(n,l)=>`Found ${n} receipts: ${l}. Check each one.`,learnN:'Jibi remembers your changes for next time.',pasteB:'Or paste the receipt’s text (most accurate)',pasteT:'Paste receipt text',pasteH:'On iPhone: open the receipt photo in Photos, tap the Live Text button (lines in a square), then Copy All, and paste here. Or tap the box and choose Scan Text.',pasteGo:'Read text',
-scanB:'Take photos',scanS:'Snap one receipt or several, one photo after another. A long receipt can take 2–3 photos.',pickB:'Choose photos, screenshots or PDFs',takeMore:'Take another photo',addMore:'Add from Photos or Files',moreH:'Keep adding photos: Jibi reads them while you take the next one, and sorts them into receipts by their totals.',contN:n=>`Continue with ${n} file${n==1?'':'s'}`,viewF:'View',retake:'Retake photo',chooseO:'Choose another file',delF:'Delete',rowH:'Tap a photo to see it. 📷 retakes it, 📄 picks another file, × deletes it.',filesB:n=>`Photos (${n})`,filesT:'Receipt photos and files',filesH:'Replace a photo and it’s read again in the same receipt. Delete removes the photo and its items.',noFiles:'No photos (typed in)',addPage:'Add a page to this receipt',photoN:n=>`Photo ${n}`,pasteS:'Paste text',handS:'Type it in',privS:'Receipts are read on your phone. Nothing is uploaded.',yourSplits:'Your splits',
+scanB:'Take photos',scanS:'Snap one receipt or several, one photo after another. A long receipt can take 2–3 photos.',pickB:'Choose photos, screenshots or PDFs',takeMore:'Take another photo',addMore:'Add from Photos or Files',moreH:'Keep adding photos: Jibi reads them while you take the next one, and sorts them into receipts by their totals.',contN:n=>`Continue with ${n} file${n==1?'':'s'}`,viewF:'View',retake:'Retake photo',chooseO:'Choose another file',delF:'Delete',rowH:'Tap a photo to see it. 📷 retakes it, 📄 picks another file, × deletes it.',filesB:n=>`Photos (${n})`,filesT:'Receipt photos and files',filesH:'Replace a photo and it’s read again in the same receipt. Delete removes the photo and its items.',phGone:'Photo deleted',noFiles:'No photos (typed in)',addPage:'Add a page to this receipt',photoN:n=>`Photo ${n}`,pasteS:'Paste text',handS:'Type it in',privS:'Receipts are read on your phone. Nothing is uploaded.',yourSplits:'Your splits',
 readingT:'Reading your receipts…',readDone:'Done reading',readingS:'This happens on your phone, so it stays private.',st_wait:'Waiting…',st_prep:'Getting the photo ready…',st_read:p=>`Reading… ${p}%`,st_fail:'Couldn’t read this one. You can type the items in.',st_warn:'Please check the prices on the next screen.',itN:n=>`${n} item${n==1?'':'s'}`,
 goesTo:'Put it in',newSplitC:'A new split',cont:'Continue',contW:'Reading…',typeIn:'Type the items in',untitled:'New split',cancel:'Cancel',
 s1:'Receipt',s2:'People',s3:'Who had what',s4:'Settle up',rcOkT:'Adds up to the receipt total',rcNoTot:'Type the receipt total to double-check',rcBadH:'Tap a price to fix it, or add an item that’s missing.',chkP:'Check this price',noItems:'No items yet',noX:'None',
@@ -676,7 +704,7 @@ settleT:'تسویه',pays:(a,b)=>`${a} ← ${b}`,nothing:'کسی بدهکار ن
 shareAll:'ارسال برای همه',details:'رسیدها و ویرایش',hide:'بستن جزئیات',copied:'کپی شد — در چت بچسبانید',
 msgYour:n=>`${n}، سهم شما:`,msgSub:'جمع',msgTotal:'جمع سهم شما',msgPaid:'پرداختی شما',msgSend:(a,p)=>`👉 لطفاً ${a} برای ${p} بفرستید. ممنون!`,msgGet:(a,p)=>`👉 ${a} از ${p} می‌گیرید.`,
 rcN:n=>`${N(n)} رسید`,toCollect:'برای دریافت',allSettled:'همه تسویه شد',total:'جمع',newRc:'رسید جدید',newQ:'این رسید کجا برود؟',startNew:'شروع دنگ جدید',addTo:n=>`افزودن به «${n}»`,moveTo:'انتقال یا ادغام…',joinT:'ادغام با رسید دیگر همین دنگ',moveT:'انتقال به دنگ دیگر',moveNew:'انتقال به دنگ جدید',sep:'جدا کردن',sepT:'این فایل یک رسید جداگانه شود',foundRc:(n,l)=>`${N(n)} رسید پیدا شد: ${l}. هر کدام را بررسی کنید.`,learnN:'جیبی تغییرات شما را برای دفعه بعد به خاطر می‌سپارد.',pasteB:'یا متن رسید را بچسبانید (دقیق‌ترین روش)',pasteT:'چسباندن متن رسید',pasteH:'در آیفون: عکس رسید را در Photos باز کنید، دکمه Live Text (خطوط داخل مربع) را بزنید، Copy All را بزنید و اینجا بچسبانید. یا روی کادر بزنید و Scan Text را انتخاب کنید.',pasteGo:'خواندن متن',
-scanB:'عکس گرفتن',scanS:'از یک یا چند رسید، پشت سر هم عکس بگیرید. برای رسید بلند ۲ یا ۳ عکس کافی است.',pickB:'انتخاب عکس، اسکرین‌شات یا PDF',takeMore:'عکس بعدی',addMore:'افزودن از Photos یا Files',moreH:'به عکس گرفتن ادامه دهید: جیبی همزمان عکس‌ها را می‌خواند و بر اساس جمع هر رسید، آن‌ها را جدا می‌کند.',contN:n=>`ادامه با ${N(n)} فایل`,viewF:'دیدن',retake:'عکس دوباره',chooseO:'انتخاب فایل دیگر',delF:'حذف',rowH:'برای دیدن روی عکس بزنید. 📷 عکس دوباره، 📄 فایل دیگر، × حذف.',filesB:n=>`عکس‌ها (${N(n)})`,filesT:'عکس‌ها و فایل‌های رسید',filesH:'اگر عکسی را عوض کنید، دوباره در همان رسید خوانده می‌شود. حذف، عکس و اقلامش را برمی‌دارد.',noFiles:'بدون عکس (دستی وارد شده)',addPage:'افزودن صفحه به این رسید',photoN:n=>`عکس ${N(n)}`,pasteS:'چسباندن متن',handS:'وارد کردن دستی',privS:'رسیدها روی گوشی خودتان خوانده می‌شوند. چیزی آپلود نمی‌شود.',yourSplits:'دنگ‌های شما',
+scanB:'عکس گرفتن',scanS:'از یک یا چند رسید، پشت سر هم عکس بگیرید. برای رسید بلند ۲ یا ۳ عکس کافی است.',pickB:'انتخاب عکس، اسکرین‌شات یا PDF',takeMore:'عکس بعدی',addMore:'افزودن از Photos یا Files',moreH:'به عکس گرفتن ادامه دهید: جیبی همزمان عکس‌ها را می‌خواند و بر اساس جمع هر رسید، آن‌ها را جدا می‌کند.',contN:n=>`ادامه با ${N(n)} فایل`,viewF:'دیدن',retake:'عکس دوباره',chooseO:'انتخاب فایل دیگر',delF:'حذف',rowH:'برای دیدن روی عکس بزنید. 📷 عکس دوباره، 📄 فایل دیگر، × حذف.',filesB:n=>`عکس‌ها (${N(n)})`,filesT:'عکس‌ها و فایل‌های رسید',filesH:'اگر عکسی را عوض کنید، دوباره در همان رسید خوانده می‌شود. حذف، عکس و اقلامش را برمی‌دارد.',phGone:'عکس حذف شده',noFiles:'بدون عکس (دستی وارد شده)',addPage:'افزودن صفحه به این رسید',photoN:n=>`عکس ${N(n)}`,pasteS:'چسباندن متن',handS:'وارد کردن دستی',privS:'رسیدها روی گوشی خودتان خوانده می‌شوند. چیزی آپلود نمی‌شود.',yourSplits:'دنگ‌های شما',
 readingT:'در حال خواندن رسیدها…',readDone:'خواندن تمام شد',readingS:'این کار روی گوشی خودتان انجام می‌شود و خصوصی می‌ماند.',st_wait:'در انتظار…',st_prep:'آماده‌سازی عکس…',st_read:p=>`در حال خواندن… ${p}٪`,st_fail:'این یکی خوانده نشد. می‌توانید اقلام را دستی وارد کنید.',st_warn:'لطفاً قیمت‌ها را در صفحه بعد بررسی کنید.',itN:n=>`${N(n)} قلم`,
 goesTo:'کجا اضافه شود؟',newSplitC:'دنگ جدید',cont:'ادامه',contW:'در حال خواندن…',typeIn:'وارد کردن دستی اقلام',untitled:'دنگ جدید',cancel:'انصراف',
 s1:'رسید',s2:'افراد',s3:'سهم هر نفر',s4:'تسویه',rcOkT:'با جمع رسید برابر است',rcNoTot:'جمع رسید را وارد کنید تا بررسی شود',rcBadH:'روی قیمت بزنید تا درستش کنید، یا قلم جاافتاده را اضافه کنید.',chkP:'این قیمت را بررسی کنید',noItems:'هنوز قلمی نیست',noX:'هیچ',
@@ -1163,7 +1191,7 @@ async function finishRead(){const R=spRead;if(!R)return;spRead=null;
   const parsed=[];
   for(const F of R.files){const id=uid();const b=F.pdf?F.f:await shrink(F.f);await fput(id,b);if(F.res&&F.res.pic)await fput(id+'~s',F.res.pic);if(F.url)URL.revokeObjectURL(F.url);
     const x=F.res&&F.res.x;if(x){x.items.forEach(i=>i.fid=id);x.extras.forEach(i=>i.fid=id)}
-    parsed.push({file:{id,n:fName(R,F),pdf:F.pdf,t:x?x.total:null},x,meta:F.res?F.res.meta:{}})}
+    parsed.push({file:{id,n:fName(R,F),pdf:F.pdf,at:Date.now(),t:x?x.total:null},x,meta:F.res?F.res.meta:{}})}
   // which photos belong together: a photo ending with its own TOTAL closes a receipt; photos without one join it
   const groups=[];let cg=[];
   parsed.forEach(p=>{cg.push(p);if(p.x&&p.x.total!=null){groups.push(cg);cg=[]}});
@@ -1179,18 +1207,18 @@ async function finishRead(){const R=spRead;if(!R)return;spRead=null;
   saveSplits();renderSplit();try{scrollTo(0,0)}catch(e){}
   if(!made[0].items.length&&!made[0].extras.length){const it={id:uid(),n:'',p:0,w:{},tax:false};made[0].items.push(it);spEd=it.id;renderSplit()}}
 const TH={};
-function fThumb(f){if(f.pdf)return`<span class="rdp">${FI}<b>PDF</b></span>`;if(TH[f.id])return`<img src="${esc(TH[f.id])}" alt="">`;
+function fThumb(f){if(f.gone)return`<span class="rdp">${FI}</span>`;if(f.pdf)return`<span class="rdp">${FI}<b>PDF</b></span>`;if(TH[f.id])return`<img src="${esc(TH[f.id])}" alt="">`;
   if(!(f.id in TH)){TH[f.id]='';fget(f.id).then(b=>{if(b){TH[f.id]=URL.createObjectURL(b);if(spSheet&&spSheet.files)renderSheet()}})}return`<span class="rdp">${FI}</span>`}
 function filesSheet(g,t){return`<h3>${esc(t.filesT)}</h3><p class="hint" style="margin:0">${esc(t.filesH)}</p>
   ${g.receipts.map(rr=>`<h4>${esc(rr.store||t.newRc)} <small class="lab2">${esc(c2(compute(rr).sum))}</small></h4><ul class="rdl">${(rr.files||[]).map(f=>`<li class="rd ${f.busy?'read':'ok'}"><button type="button" class="rdv" data-fview="${esc(f.id)}">${fThumb(f)}</button>
-    <span class="rdt"><b>${esc(f.n)}</b><small>${f.busy?esc(t.st_read(N(f.pct||0))):f.t!=null?esc(c2(f.t)):''}</small></span>
+    <span class="rdt"><b>${esc(f.n)}</b><small>${f.busy?esc(t.st_read(N(f.pct||0))):f.gone?esc(t.phGone):f.t!=null?esc(c2(f.t)):''}</small></span>
     <span class="rda"><label class="fbt" aria-label="${esc(t.retake)}">${CAM}<input type="file" accept="image/*" capture="environment" data-frep="${esc(rr.id)}|${esc(f.id)}"></label><label class="fbt" aria-label="${esc(t.chooseO)}">${FI}<input type="file" accept="image/*,application/pdf" data-frep="${esc(rr.id)}|${esc(f.id)}"></label><button type="button" class="fbt x" data-fdel="${esc(rr.id)}|${esc(f.id)}" aria-label="${esc(t.delF)}">×</button></span></li>`).join('')||`<li class="empty">${esc(t.noFiles)}</li>`}</ul>
     <label class="upl2" style="margin-top:6px">${CAM}<span>${esc(t.addPage)}</span><input type="file" accept="image/*,application/pdf" data-frep="${esc(rr.id)}|"></label>`).join('')}
   <button type="button" class="addb" data-shx="1">${esc(t.close)}</button>`}
 // put a new photo in place of an old one (or add a page) in the same receipt, and read it again
 async function replaceFile(rid,fid,file){const g=cur_(),r=g&&g.receipts.find(x=>x.id==rid);if(!r)return;const t=s_();
   const pdf=/pdf/i.test(file.type)||/\.pdf$/i.test(file.name||''),old=fid?r.files.find(x=>x.id==fid):null;
-  const ent={id:uid(),n:file.name&&!/^image\.(jpe?g|heic|heif|png)$/i.test(file.name)?file.name:t.photoN(r.files.length+(old?0:1)),pdf,busy:1,pct:0,t:null};
+  const ent={id:uid(),n:file.name&&!/^image\.(jpe?g|heic|heif|png)$/i.test(file.name)?file.name:t.photoN(r.files.length+(old?0:1)),pdf,at:Date.now(),busy:1,pct:0,t:null};
   if(old){ent.n=file.name&&!/^image\./i.test(file.name)?file.name:old.n;r.files[r.files.indexOf(old)]=ent}else r.files.push(ent);
   renderSheet();let res=null;
   try{res=await readReceipt(file,(s,q)=>{if(s=='read'){ent.pct=Math.round(q*100);if(spSheet&&spSheet.files)renderSheet()}})}catch(e){}
