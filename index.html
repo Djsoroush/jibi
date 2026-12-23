@@ -259,6 +259,7 @@ body.flow{padding-bottom:0}body.flow .top,body.flow .pv,body.flow .nav-b,body.fl
 .fh .ft1{text-align:center;font-size:15px;font-weight:800}.fpg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;width:132px;margin:5px auto 0}.fpg i{height:4px;border-radius:4px;background:var(--line)}.fpg i.on{background:var(--yel)}
 .ffoot{position:sticky;bottom:0;z-index:3;background:var(--bg);border-top:1px solid var(--line);margin:18px -16px 0;padding:10px 16px calc(12px + env(safe-area-inset-bottom))}
 .ffoot .addb{min-height:52px;border-radius:14px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px}.ffoot .addb[disabled]{opacity:.55}
+.ffoot .fin{min-height:48px;margin-top:8px;border-radius:14px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px}
 .fbody{min-height:calc(100dvh - 150px)}
 .rcs{display:flex;gap:6px;overflow-x:auto;margin:4px -16px 0;padding:2px 16px 6px;scrollbar-width:none}
 .rcs .rtab{min-height:40px}.rcs label.rtab{flex-direction:row;align-items:center;gap:4px;border:1.5px dashed var(--c-card);color:var(--lnk);font-weight:800;position:relative;cursor:pointer;overflow:hidden}.rcs label input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0}
@@ -272,7 +273,10 @@ body.flow{padding-bottom:0}body.flow .top,body.flow .pv,body.flow .nav-b,body.fl
 .ied .f2{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:10px}.ied input:not([type=checkbox]){width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:0 12px;font-weight:700;color:var(--ink)}
 .ied .ck{flex-direction:row;align-items:center;gap:10px;color:var(--ink);font-size:15px;min-height:44px;cursor:pointer}.ied .ck input{width:24px;height:24px;min-height:0;margin:0;accent-color:var(--grn)}
 .ied .eb{display:flex;justify-content:space-between;align-items:center}.ied .dl{margin:0;border:0;background:none;padding:0}.ied .okb{background:var(--ink);color:var(--bg);border:0;padding:0 20px}
-.pbig{display:flex;gap:4px;overflow-x:auto;margin:10px -16px 0;padding:6px 12px 8px;scrollbar-width:none}
+.pbig{display:flex;gap:4px;overflow-x:auto;margin:10px -16px 0;padding:10px 12px 8px;scrollbar-width:none}
+.pbw{position:relative;flex:none}
+.pbx{position:absolute;top:-10px;inset-inline-end:-4px;width:36px;min-height:36px;height:36px;border:0;background:none;padding:0;display:grid;place-items:center}
+.pbx i{width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);box-shadow:0 0 0 2px var(--bg);font:800 16px/21px Manrope,system-ui,sans-serif;text-align:center}
 .pb1{flex:none;width:70px;border:0;background:none;padding:0;display:grid;justify-items:center;gap:5px;font-size:13px;color:var(--mute)}.pb1>span:last-child{max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pb1 .pav{width:48px;height:48px;font-size:18px}.pb1.sel{color:var(--ink)}.pb1.sel .pav{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--pc)}.pb1 .pls{width:48px;height:48px;border-radius:50%;border:2px dashed var(--mute);display:grid;place-items:center;font-size:20px;color:var(--ink)}
 .grp1{width:100%;display:flex;align-items:center;gap:14px;text-align:start;background:var(--card);border:0;border-radius:16px;padding:12px 14px;margin-top:10px}.grp1 small{display:block;color:var(--mute);font-size:13px}
@@ -678,7 +682,7 @@ document.body.addEventListener('click',e=>{
   else if(b.dataset.ed){dtl=null;$('dsheet').hidden=true;openForm(items.find(i=>i.id==b.dataset.ed))}
   else if(b.dataset.del){const it=items.find(x=>x.id==b.dataset.del);if(!it)return;const old=JSON.parse(JSON.stringify(it));dtl=null;drop(it.id);say(t_().isD(nm(it)),old)}
 });
-$('undo').onclick=()=>{if(undoItem){put(undoItem);undoItem=null}$('toast').hidden=true};
+$('undo').onclick=()=>{if(typeof undoItem=='function')undoItem();else if(undoItem)put(undoItem);undoItem=null;$('toast').hidden=true};
 $('f-x').onclick=closeForm;
 let amTarget=null;
 $('a-x').onclick=()=>{$('asheet').hidden=true};
@@ -778,7 +782,7 @@ goesTo:'Put it in',newSplitC:'A new split',cont:'Continue',contW:'Reading…',ty
 s1:'Receipt',s2:'People',s3:'Who had what',s4:'Settle up',rcOkT:'Adds up to the receipt total',rcNoTot:'Type the receipt total to double-check',rcBadH:'Tap a price to fix it, or add an item that’s missing.',chkP:'Check this price',noItems:'No items yet',noX:'None',
 addAnother:'Scan another receipt',moreRc:'Move, join or delete',next:'Next',whoT:'Who’s splitting?',recentP:'Add again',whoPaid:'Who paid?',onRcs:'Who was at each place?',onRcsH:'Only these people share that receipt.',addOne:'Add at least one friend',
 asT:'Who had what?',asH:'Pick a person, then tap their items. Tap again to undo. Tap ⋯ for uneven shares.',eqAll:'Split everything equally',eqRest:'Split the rest equally',left:n=>`${n} item${n==1?'':'s'} left`,allAs:'Everything is assigned',shares:'Shares',xAuto:'Taxes, fees and tips are shared automatically. Tap one to change how.',nextRc:n=>`Next: ${n}`,seeRes:'See who owes what',goAs:'Tap to finish assigning items.',
-delQ:'Delete this split?',delH:'Its receipts, photos and amounts will be removed.',h1:'Check the receipt',h2:'Who had what',h3:'Settle up',you:'You',addsUp:'Adds up',over:d=>`Items are ${d} over`,under:d=>`Items are ${d} under`,noTot:'Add the total',toChk:n=>n==1?'1 item to check':`${n} items to check`,otherN:n=>`The other ${n} items`,chkS:'Check this',
+finB:'Done',rmvP:n=>`Remove ${n}`,rmvd:n=>`${n} removed`,delQ:'Delete this split?',delH:'Its receipts, photos and amounts will be removed.',h1:'Check the receipt',h2:'Who had what',h3:'Settle up',you:'You',addsUp:'Adds up',over:d=>`Items are ${d} over`,under:d=>`Items are ${d} under`,noTot:'Add the total',toChk:n=>n==1?'1 item to check':`${n} items to check`,otherN:n=>`The other ${n} items`,chkS:'Check this',
 w_price:'This price may be wrong.',w_name:'This name was hard to read.',w_fixed:p=>`First read as ${p}. This price makes the total match.`,w_word:n=>`First read as “${n}”.`,w_new:'This line was easy to miss.',onPh:'On your receipt:',taxIt:'This item is taxed',okB:'Looks right',contAny:'Continue anyway',plusRc:'Receipt',nxRc:n=>`Next: check ${n}`,hintU:'A price may be too low, or an item may be missing.',hintO:'A price may be too high, or a line may not be an item.',seePh:'See the photo',
 txN:'Tax, fees and tip',menuPh:'Receipt photos',menuAdd:'Add another receipt',menuPpl:'Edit people',menuNm:'Name this split',menuPaste:'Paste receipt text',menuMv:'Move, join or delete this receipt',menuChk:'Check the receipt again',menuAll:'All splits',addShort:'Add',sameAs:'Same group as before',eqB:'Equally',itB:'By item',each:n=>`each, for ${n} people`,tapHad:n=>`Tap what ${n} had.`,tapYou:'Tap what you had.',restAll:'Share everything with everyone',rest1:'Share the last item with everyone',restN:n=>`Share the other ${n} with everyone`,needP:'Add someone to continue',shBy:l=>`Shared by ${l}`,evr:'everyone',whoIn:'Who shares this receipt?',partsH:'Give someone more parts if they had more.',payYou:n=>`${n} pays you`,youPay:n=>`You pay ${n}`,payTo:(a,b)=>`${a} pays ${b}`,yourSh:'Your own share',ownSh:n=>`${n}’s own share`,eqOf:c=>`Equal share of ${c}`,shareRes:'Share the result',sendTo:n=>`Send to ${n}`,paidBack:'Paid back',paidAl:'Already paid',edPpl:'People',rmv:'Remove',rcInfo:'Receipt',whoPd:s=>`Who paid at ${s}?`,moreOpt:'More options',stepOf:n=>`Step ${n} of 3`,},
 fa:{navS:'دنگ',scanR:'اسکن رسید',scanR2:'یک یا چند عکس. جیبی آن‌ها را روی گوشی شما می‌خواند.',phPdf:'عکس یا PDF',yGr:'گروه‌های شما',ngB:'گروه جدید',edG:'ویرایش گروه',gnm:'نام گروه',gnmE:'هم‌خانه‌ها',gmm:'نام‌ها، با ویرگول بین آن‌ها',gmmE:'علی، سارا، رضا',gHint:'کسانی را که زیاد با آن‌ها دنگ می‌کنید ذخیره کنید تا با یک لمس اضافه شوند.',nP:n=>`${N(n)} نفر`,spW:g=>`دنگ با ${g}`,whoN:'این بار چه کسانی هستند؟',delG:'حذف گروه',svG:'ذخیره به عنوان گروه',saveB:'ذخیره',splitT:'تقسیم صورت‌حساب',splitS:'یک رسید یا چند رسید از فروشگاه‌های مختلف، تا آخرین سنت.',newS:'دنگ جدید',noSplits:'هنوز دنگی ندارید. «دنگ جدید» را بزنید.',store:'فروشگاه',storeP:'فروشگاه یا مکان',date:'تاریخ',me:'من',addP:'افزودن دوست',myName:'نام شما',payer:'پرداخت‌کننده',
@@ -798,7 +802,7 @@ goesTo:'کجا اضافه شود؟',newSplitC:'دنگ جدید',cont:'ادامه
 s1:'رسید',s2:'افراد',s3:'سهم هر نفر',s4:'تسویه',rcOkT:'با جمع رسید برابر است',rcNoTot:'جمع رسید را وارد کنید تا بررسی شود',rcBadH:'روی قیمت بزنید تا درستش کنید، یا قلم جاافتاده را اضافه کنید.',chkP:'این قیمت را بررسی کنید',noItems:'هنوز قلمی نیست',noX:'هیچ',
 addAnother:'اسکن رسید دیگر',moreRc:'انتقال، ادغام یا حذف',next:'بعدی',whoT:'چه کسانی شریک‌اند؟',recentP:'افزودن دوباره',whoPaid:'چه کسی پرداخت کرد؟',onRcs:'چه کسانی در هر خرید بودند؟',onRcsH:'فقط همین افراد در آن رسید شریک‌اند.',addOne:'حداقل یک دوست اضافه کنید',
 asT:'سهم هر نفر از اقلام',asH:'یک نفر را انتخاب کنید، بعد روی اقلامش بزنید. دوباره بزنید تا برداشته شود. برای سهم نابرابر ⋯ را بزنید.',eqAll:'همه را مساوی تقسیم کن',eqRest:'بقیه را مساوی تقسیم کن',left:n=>`${N(n)} قلم مانده`,allAs:'همه اقلام تقسیم شد',shares:'سهم‌ها',xAuto:'مالیات، هزینه‌ها و انعام خودکار تقسیم می‌شوند. برای تغییر روی هر کدام بزنید.',nextRc:n=>`بعدی: ${n}`,seeRes:'ببینید چه کسی چقدر بدهکار است',goAs:'برای تمام کردن تقسیم اقلام بزنید.',
-delQ:'این دنگ حذف شود؟',delH:'رسیدها، عکس‌ها و مبلغ‌های آن پاک می‌شود.',h1:'بررسی رسید',h2:'سهم هر نفر',h3:'تسویه',you:'شما',addsUp:'جمع درست است',over:d=>`اقلام ${d} بیشتر از جمع است`,under:d=>`اقلام ${d} کمتر از جمع است`,noTot:'جمع رسید را وارد کنید',toChk:n=>`${N(n)} قلم نیاز به بررسی دارد`,otherN:n=>`${N(n)} قلم دیگر`,chkS:'بررسی کنید',
+finB:'پایان',rmvP:n=>`حذف ${n}`,rmvd:n=>`${n} حذف شد`,delQ:'این دنگ حذف شود؟',delH:'رسیدها، عکس‌ها و مبلغ‌های آن پاک می‌شود.',h1:'بررسی رسید',h2:'سهم هر نفر',h3:'تسویه',you:'شما',addsUp:'جمع درست است',over:d=>`اقلام ${d} بیشتر از جمع است`,under:d=>`اقلام ${d} کمتر از جمع است`,noTot:'جمع رسید را وارد کنید',toChk:n=>`${N(n)} قلم نیاز به بررسی دارد`,otherN:n=>`${N(n)} قلم دیگر`,chkS:'بررسی کنید',
 w_price:'شاید این قیمت درست نباشد.',w_name:'نام این قلم خوانا نبود.',w_fixed:p=>`اول ${p} خوانده شد. با این قیمت، جمع درست می‌شود.`,w_word:n=>`اول «${n}» خوانده شد.`,w_new:'این خط ممکن بود جا بیفتد.',onPh:'روی رسید شما:',taxIt:'این قلم مالیات دارد',okB:'درست است',contAny:'ادامه با همین مقدار',plusRc:'رسید',nxRc:n=>`بعدی: بررسی ${n}`,hintU:'شاید قیمتی کمتر خوانده شده یا قلمی جا افتاده باشد.',hintO:'شاید قیمتی بیشتر خوانده شده یا خطی اضافه باشد.',seePh:'دیدن عکس',
 txN:'مالیات، هزینه‌ها و انعام',menuPh:'عکس‌های رسید',menuAdd:'افزودن رسید دیگر',menuPpl:'ویرایش افراد',menuNm:'نام این دنگ',menuPaste:'چسباندن متن رسید',menuMv:'انتقال، ادغام یا حذف این رسید',menuChk:'بررسی دوباره رسید',menuAll:'همه دنگ‌ها',addShort:'افزودن',sameAs:'همان گروه قبلی',eqB:'مساوی',itB:'بر اساس اقلام',each:n=>`سهم هر نفر، برای ${N(n)} نفر`,tapHad:n=>`روی اقلام ${n} بزنید.`,tapYou:'روی اقلام خودتان بزنید.',restAll:'همه را بین همه تقسیم کن',rest1:'قلم آخر را بین همه تقسیم کن',restN:n=>`${N(n)} قلم دیگر را بین همه تقسیم کن`,needP:'برای ادامه یک نفر اضافه کنید',shBy:l=>`مشترک بین ${l}`,evr:'همه',whoIn:'چه کسانی در این رسید شریک‌اند؟',partsH:'به کسی که سهم بیشتری داشته، سهم بیشتری بدهید.',payYou:n=>`${n} به شما می‌پردازد`,youPay:n=>`شما به ${n} می‌پردازید`,payTo:(a,b)=>`${a} به ${b} می‌پردازد`,yourSh:'سهم خودتان',ownSh:n=>`سهم ${n}`,eqOf:c=>`سهم مساوی از ${c}`,shareRes:'ارسال نتیجه',sendTo:n=>`ارسال برای ${n}`,paidBack:'پرداخت شد',paidAl:'قبلاً پرداخت کرده',edPpl:'افراد',rmv:'حذف',rcInfo:'رسید',whoPd:s=>`چه کسی در ${s} پرداخت کرد؟`,moreOpt:'گزینه‌های بیشتر',stepOf:n=>`مرحله ${N(n)} از ۳`,}};
 const s_=()=>ST[P.lang];
@@ -1291,7 +1295,7 @@ async function finishRead(){const R=spRead;if(!R)return;spRead=null;
     const own=gr.filter(p=>p.x&&p.x.total!=null);if(own.length)tgt.total=own.reduce((s,p)=>s+p.x.total,0);
     autoExtras(tgt);applyLearn(tgt,tgt.items);made.push(tgt)});
   spPre=[];const t=s_();rcId=made[0].id;spStep='rc';spSheet=null;
-  spEd=null;spIn='rc';spMsg=made.length>1?'':made[0].items.length?'':t.readFail;
+  spEd=null;spMsg=made.length>1?'':made[0].items.length?'':t.readFail;
   saveSplits();renderSplit();try{scrollTo(0,0)}catch(e){}
   if(!made[0].items.length&&!made[0].extras.length){const it={id:uid(),n:'',p:0,w:{},tax:false};made[0].items.push(it);spEd=it.id;renderSplit()}}
 const TH={};
@@ -1350,7 +1354,7 @@ function renderSplit(){
   if(spRead&&spRead.fixed){E.innerHTML=head+readHtml();renderSheet();return}
   const px=E.querySelector('.pbig'),sx=px?px.scrollLeft:0;E.innerHTML=head+(spStep=='as'?stepWho(g,t):spStep=='sum'?stepSettle(g,t):stepReceipt(g,r,t));const p2=E.querySelector('.pbig');if(p2)p2.scrollLeft=sx;
   loadStrips();renderSheet()}
-const STEPS=['rc','as','sum'];let spEd=null,spX=false,spIn='rc';
+const STEPS=['rc','as','sum'];let spEd=null,spX=false;
 const BCK=()=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${P.lang=='fa'?'M9 5l7 7-7 7':'M15 5l-7 7 7 7'}"/></svg>`;
 const DOTS='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.5"/></svg>',TICK='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
 const dname=(g,id)=>id=='me'?s_().you:pname(g,id);
@@ -1390,7 +1394,7 @@ const allGroups=g=>{const k=a=>a.map(x=>x.toLowerCase()).sort().join('|'),sv=gro
 const inits=(names)=>`<span class="avs">${names.slice(0,4).map((n,i)=>`<span class="pav s" style="background:${PCOL[(i+1)%PCOL.length]}">${esc(n[0].toUpperCase())}</span>`).join('')}</span>`;
 function shName(g,r,t){return r.ppl.length==g.people.length?t.evr:r.ppl.map(id=>dname(g,id)).join(P.lang=='fa'?'، ':', ')}
 function stepWho(g,t){const n=g.people.length,eq=g.mode=='eq',many=g.receipts.length>1;if(!g.people.some(p=>p.id==spBrush))spBrush='me';
-  let h=`<div class="fbody"><h2 style="margin:10px 0 0">${esc(t.whoT)}</h2><div class="pbig">${g.people.map(p=>`<button class="pb1${!eq&&n>1&&spBrush==p.id?' sel':''}" style="--pc:${pcol(g,p.id)}" data-brush="${esc(p.id)}"${eq?'':` aria-pressed="${spBrush==p.id}"`}>${pav(g,p.id)}<span>${esc(dname(g,p.id))}</span></button>`).join('')}<button class="pb1" data-padd="1"><span class="pls">+</span><span>${esc(t.addShort)}</span></button></div>`;
+  let h=`<div class="fbody"><h2 style="margin:10px 0 0">${esc(t.whoT)}</h2><div class="pbig">${g.people.map(p=>`<div class="pbw"><button class="pb1${!eq&&n>1&&spBrush==p.id?' sel':''}" style="--pc:${pcol(g,p.id)}" data-brush="${esc(p.id)}"${eq?'':` aria-pressed="${spBrush==p.id}"`}>${pav(g,p.id)}<span>${esc(dname(g,p.id))}</span></button>${p.id=='me'?'':`<button class="pbx" data-rmq="${esc(p.id)}" aria-label="${esc(t.rmvP(pname(g,p.id)))}"><i>×</i></button>`}</div>`).join('')}<button class="pb1" data-padd="1"><span class="pls">+</span><span>${esc(t.addShort)}</span></button></div>`;
   let foot;
   if(n<2){h+=allGroups(g).map((a,i)=>`<button class="grp1" data-grp="${i}">${inits(a.m)}<span>${esc(a.n||a.m.join(cma()))}<small>${esc(a.n?a.m.join(cma()):t.sameAs)}</small></span></button>`).join('');foot=`<button class="addb wide" disabled>${esc(t.needP)}</button>`}
   else{h+=`<div class="seg2" role="group"><button data-mode="eq" aria-pressed="${eq}">${esc(t.eqB)}</button><button data-mode="it" aria-pressed="${!eq}">${esc(t.itB)}</button></div>`;
@@ -1409,7 +1413,7 @@ function stepSettle(g,t){const G=gcompute(g),lf=gLeft(g),many=g.receipts.length>
   ${lf?`<button class="qa wide" data-step="as" style="text-align:start"><b>⚠ ${esc(t.left(lf))}</b><span>${esc(t.goAs)}</span></button>`:''}
   <ul class="list">${G.tr.length?G.tr.map(x=>{const k=tkey(x),st=!!g.settled[k],op=!!spOpenP[k];return`<li class="rs1${st?' st':''}"><div class="rh1"><button class="rb1" data-pop="${esc(k)}" aria-expanded="${op}">${pav(g,x.f)}<span><small>${esc(lab(x))}</small><b>${esc(c2(x.a))}</b></span></button><label class="stk" aria-label="${esc(t.paidBack)}"><input type="checkbox" data-st="${esc(k)}"${st?' checked':''}><span></span></label></div>${op?detHtml(g,G,x.f,t):''}</li>`}).join(''):`<li class="empty">${esc(t.nothing)}</li>`}</ul>
   <div style="margin-top:8px">${own.map(p=>`<div class="own"><button class="ownb" data-pop="${esc(p.id)}" aria-expanded="${!!spOpenP[p.id]}"><span>${esc(p.id=='me'?t.yourSh:t.ownSh(pname(g,p.id)))}</span><span>${esc(c2(G.share[p.id]))}</span></button>${spOpenP[p.id]?detHtml(g,G,p.id,t):''}</div>`).join('')}</div></div>
-  <div class="ffoot">${G.tr.length?`<button class="addb wide" data-shall="1">${SHI} ${esc(t.shareRes)}</button>`:`<button class="addb wide" data-sp-back="1">${esc(t.menuAll)}</button>`}</div>`}
+  <div class="ffoot">${G.tr.length?`<button class="addb wide" data-shall="1">${SHI} ${esc(t.shareRes)}</button><button class="wide fin" data-sp-back="1">${TICK} ${esc(t.finB)}</button>`:`<button class="addb wide" data-sp-back="1">${TICK} ${esc(t.finB)}</button>`}</div>`}
 function menuHtml(g,t){const ic=p=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`,m=(a,p,l,c)=>`<button type="button" class="mi${c||''}" ${a}>${ic(p)}${esc(l)}</button>`;
   return`<div>${spStep!='rc'?m('data-mrc="1"','<path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',t.menuChk):''}${m('data-mph="1"','<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M4 17l5-5 4 4 3-3 4 4"/>',t.menuPh)}
   <label class="mi">${CAM}${esc(t.menuAdd)}<input type="file" multiple accept="image/*,application/pdf" data-mfiles="1"></label>
@@ -1461,7 +1465,7 @@ async function shareText(tx){
   if(navigator.share){try{await navigator.share({text:tx});return}catch(e){if(e&&e.name=='AbortError')return}}
   try{await navigator.clipboard.writeText(tx)}catch(e){const a=document.createElement('textarea');a.value=tx;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(x){}a.remove()}
   say(s_().copied)}
-function startNew(){const g={id:uid(),name:'',mode:'eq',people:newPeople(),receipts:[],settled:{}};const r=newReceipt(g);splits.unshift(g);spId=g.id;rcId=r.id;spStep='rc';spMsg='';spOpenP={};const it={id:uid(),n:'',p:0,w:{},tax:false};r.items.push(it);spEd=it.id;spIn='rc';saveSplits();renderSplit();try{scrollTo(0,0)}catch(e){}}
+function startNew(){const g={id:uid(),name:'',mode:'eq',people:newPeople(),receipts:[],settled:{}};const r=newReceipt(g);splits.unshift(g);spId=g.id;rcId=r.id;spStep='rc';spMsg='';spOpenP={};const it={id:uid(),n:'',p:0,w:{},tax:false};r.items.push(it);spEd=it.id;saveSplits();renderSplit();try{scrollTo(0,0)}catch(e){}}
 function gUpd(fn){const g=cur_();if(!g)return;fn(g,rc_());saveSplits();renderSplit()}
 function newReceipt(g,like){const r={id:uid(),store:'',date:like?like.date:iso(today),payer:like?like.payer:'me',ppl:like?like.ppl.slice():g.people.map(p=>p.id),items:[],extras:[],files:[],total:null};g.receipts.push(r);return r}
 
@@ -1469,6 +1473,7 @@ function dropEmpty(){const r=rc_();if(r&&spEd){r.items=r.items.filter(i=>i.id!=s
 function closeEd(){const r=rc_(),it=r&&r.items.find(i=>i.id==spEd);if(it){if(it.check&&it.p){delete it.check;delete it.why;delete it.was;delete it.wn}
     if(it.n0&&it.n.trim()&&it.n!=it.n0){teach(it.n0,'nm',it.n.trim());it.n0=it.n}} // a corrected name is remembered for the next receipt
   dropEmpty();spEd=null;saveSplits();renderSplit()}
+function removePerson(g,id){g.people=g.people.filter(p=>p.id!=id);g.receipts.forEach(r=>{r.ppl=r.ppl.filter(x=>x!=id);if(!r.ppl.length)r.ppl=['me'];r.items.forEach(i=>{if(i.w)delete i.w[id]});if(r.payer==id)r.payer='me'});g.settled={};if(g.people.length<2&&spStep=='sum')spStep='as'}
 function leaveSplit(){const g=cur_();dropEmpty();spEd=null;spSheet=null;if(g&&!g.receipts.some(x=>x.items.length||x.extras.length)){splits=splits.filter(s=>s!==g);saveSplits()}spId=null;rcId=null;spMsg='';renderSplit();try{scrollTo(0,0)}catch(e){}}
 function goStep(s){spStep=s;spMsg='';spEd=null;spSheet=null;renderSplit();try{scrollTo(0,0)}catch(e){}}
 function addPerson(g,n){n=n.trim().slice(0,24);if(!n)return;const p={id:uid(),n};g.people.push(p);g.receipts.forEach(r=>r.ppl.push(p.id))}
@@ -1483,7 +1488,7 @@ $('v-split').addEventListener('click',e=>{
   else if(d.gnew){spSheet={ng:1};renderSheet();try{$('g-n').focus()}catch(e){}}
   else if(d.gopen){spSheet={gr:d.gopen,off:[]};renderSheet()}
   else if(d.step){goStep(d.step)}
-  else if(d.fback){if(spRead&&spRead.fixed){spRead.files.forEach(F=>F.url&&URL.revokeObjectURL(F.url));spRead=null;renderSplit();return}const i=STEPS.indexOf(spStep);if(i<=0||spStep==spIn){spIn='rc';leaveSplit()}else goStep(STEPS[i-1])}
+  else if(d.fback){if(spRead&&spRead.fixed){spRead.files.forEach(F=>F.url&&URL.revokeObjectURL(F.url));spRead=null;renderSplit();return}const i=STEPS.indexOf(spStep);if(i<=0)leaveSplit();else goStep(STEPS[i-1])}
   else if(d.menu){spSheet={menu:1};renderSheet()}
   else if(d.rci){spSheet={rci:1};renderSheet()}
   else if(d.ed1){dropEmpty();spEd=d.ed1;renderSplit()}
@@ -1492,6 +1497,8 @@ $('v-split').addEventListener('click',e=>{
   else if(d.strip)viewLine(d.strip,d.pos);
   else if(d.xtog){spX=!spX;renderSplit()}
   else if(d.rcnext){dropEmpty();spEd=null;spX=false;const g=cur_(),r=rc_();if(!g||!r)return;r.ck=1;const nx=g.receipts.find(x=>!x.ck);saveSplits();if(nx){rcId=nx.id;spMsg='';renderSplit();scrollTo(0,0)}else goStep('as')}
+  else if(d.rmq){const g=cur_(),was=JSON.stringify(g),n=pname(g,d.rmq);gUpd(g=>removePerson(g,d.rmq));
+    say(s_().rmvd(n),()=>{const i=splits.findIndex(s=>s.id==g.id);if(i<0)return;splits[i]=JSON.parse(was);saveSplits();renderSplit()})}
   else if(d.padd){spSheet={padd:1};renderSheet();try{$('sp-np').focus()}catch(e){}}
   else if(d.grp){const g0=cur_(),a=allGroups(g0)[+d.grp];if(a)gUpd(g=>a.m.forEach(n=>addPerson(g,n)))}
   else if(d.mode)gUpd(g=>{g.mode=d.mode;if(d.mode=='it')spBrush='me'});
@@ -1501,7 +1508,7 @@ $('v-split').addEventListener('click',e=>{
   else if(d.fsheet){spSheet={files:1};renderSheet()}
   else if(d.paste){spPre=[];spSheet={ps:d.paste};renderSheet();setTimeout(()=>{try{$('pst').focus()}catch(e){}},50)}
   else if(d.fsep)gUpd((g,r)=>{const f=r.files.find(x=>x.id==d.fsep);const n=newReceipt(g,r);n.files=[f];r.files=r.files.filter(x=>x!==f);n.items=r.items.filter(i=>i.fid==f.id);n.extras=r.extras.filter(i=>i.fid==f.id);r.items=r.items.filter(i=>i.fid!=f.id);r.extras=r.extras.filter(i=>i.fid!=f.id);if(f.t!=null){n.total=f.t;if(r.total!=null)r.total-=f.t}rcId=n.id;spMsg=''})
-  else if(d.spOpen){spId=d.spOpen;const g=cur_();rcId=g.receipts[0]&&g.receipts[0].id;spMsg='';spOpenP={};spEd=null;spX=false;spSheet=null;spStep=g.people.length<2?(g.receipts.every(x=>x.ck)?'as':'rc'):gLeft(g)?'as':'sum';spIn=spStep;renderSplit();scrollTo(0,0)}
+  else if(d.spOpen){spId=d.spOpen;const g=cur_();rcId=g.receipts[0]&&g.receipts[0].id;spMsg='';spOpenP={};spEd=null;spX=false;spSheet=null;spStep=g.people.length<2?(g.receipts.every(x=>x.ck)?'as':'rc'):gLeft(g)?'as':'sum';renderSplit();scrollTo(0,0)}
   else if(d.spBack)leaveSplit();
   else if(d.rc){dropEmpty();spEd=null;rcId=d.rc;spMsg='';renderSplit();scrollTo(0,0)}
   else if(d.spDel){const g=cur_();g.receipts.forEach(r=>(r.files||[]).forEach(f=>fdel(f.id)));splits=splits.filter(s=>s.id!=spId);spId=null;saveSplits();renderSplit()}
@@ -1553,7 +1560,7 @@ $('spsheet').addEventListener('click',e=>{
   if(d0.mdelgo){const g=cur_();g.receipts.forEach(r=>(r.files||[]).forEach(f=>fdel(f.id)));splits=splits.filter(s=>s!==g);spId=null;spSheet=null;saveSplits();renderSplit();return}
   if(d0.paddgo){const v=$('sp-np').value;spSheet=null;gUpd(g=>addPerson(g,v));return}
   if(d0.addn){gUpd(g=>addPerson(g,d0.addn));return}
-  if(d0.rmp){gUpd(g=>{g.people=g.people.filter(p=>p.id!=d0.rmp);g.receipts.forEach(r=>{r.ppl=r.ppl.filter(x=>x!=d0.rmp);if(!r.ppl.length)r.ppl=['me'];r.items.forEach(i=>{if(i.w)delete i.w[d0.rmp]});if(r.payer==d0.rmp)r.payer='me'});g.settled={};if(g.people.length<2&&spStep=='sum')spStep='as'});return}
+  if(d0.rmp){gUpd(g=>removePerson(g,d0.rmp));return}
   if(d0.rpp){const[rid,pid]=d0.rpp.split('|');gUpd(g=>{const r=g.receipts.find(x=>x.id==rid);if(!r)return;const j=r.ppl.indexOf(pid);if(j<0)r.ppl.push(pid);else if(r.ppl.length>1)r.ppl.splice(j,1)});return}
   if(d0.shx&&spSheet&&!spSheet.it&&!spSheet.x){spSheet=null;renderSplit();return}
   if(d0.fview){const u=TH[d0.fview];if(u)viewImg(u);else openFile(d0.fview);return}
@@ -1564,7 +1571,7 @@ $('spsheet').addEventListener('click',e=>{
     if(!g){g={id:uid(),name:'',mode:'eq',people:newPeople(),receipts:[],settled:{}};splits.unshift(g);spId=g.id}
     let r=rc_();if(!r||r.items.length||r.extras.length||where!='here')r=newReceipt(g,g.receipts[g.receipts.length-1]);
     r.items.push(...x.items);r.extras.push(...x.extras);if(x.total!=null)r.total=x.total;if(mt.store)r.store=mt.store;if(mt.date)r.date=mt.date;
-    autoExtras(r);applyLearn(r,r.items);rcId=r.id;spStep='rc';spIn='rc';spEd=null;spMsg=x.items.length?'':s_().readFail;saveSplits();renderSplit();try{scrollTo(0,0)}catch(e){}return}
+    autoExtras(r);applyLearn(r,r.items);rcId=r.id;spStep='rc';spEd=null;spMsg=x.items.length?'':s_().readFail;saveSplits();renderSplit();try{scrollTo(0,0)}catch(e){}return}
   if(d0.join){const g=cur_(),r=rc_(),tg=g.receipts.find(x=>x.id==d0.join);if(!tg)return;spSheet=null;
     tg.items.push(...r.items);tg.extras.push(...r.extras);tg.files=(tg.files||[]).concat(r.files||[]);r.ppl.forEach(id=>{if(!tg.ppl.includes(id))tg.ppl.push(id)});
     if(r.total!=null||tg.total!=null)tg.total=(tg.total||0)+(r.total||0);if(!tg.store)tg.store=r.store;g.receipts=g.receipts.filter(x=>x!==r);rcId=tg.id;saveSplits();renderSplit();return}
