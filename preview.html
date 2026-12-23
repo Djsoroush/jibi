@@ -372,11 +372,12 @@ input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;max-width:1
 <style>
 .tour{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;justify-content:center;outline:0}
 .tin{width:min(480px,100%);display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 24px calc(18px + env(safe-area-inset-bottom));overflow:hidden}
-.ttop{display:flex;justify-content:space-between;align-items:center;flex:none}.ro .sg button,.ttop .sg button{flex:none}.ttop .sg button{min-height:40px;padding:0 12px;font-size:14px}
+.ttop,.tnav{direction:ltr} /* the buttons stay in one place in both languages */
+.ttop{display:flex;justify-content:space-between;align-items:center;flex:none}.ro .sg button,.ttop .sg button{flex:none}.ttop .sg button{font-family:Manrope,Vazirmatn,system-ui,sans-serif;min-height:40px;padding:0 12px;font-size:14px}
 .tskip{border:0;background:none;color:var(--mute);padding:0 4px;font-size:15px}
 .tsl{flex:1;min-height:0;position:relative;touch-action:pan-y}
 .sl{position:absolute;inset:0;display:flex;flex-direction:column;visibility:hidden;opacity:0;transform:translateX(28px);transition:opacity .35s,transform .35s,visibility 0s .35s}
-.sl.bf,:root[dir=rtl] .sl{transform:translateX(-28px)}:root[dir=rtl] .sl.bf{transform:translateX(28px)}
+.sl.bf{transform:translateX(-28px)}
 .tsl .sl.on{visibility:visible;opacity:1;transform:none;transition:opacity .35s,transform .35s}
 .sl:not(.on) *{animation:none!important}
 .tpic{flex:1;min-height:0;display:grid;place-items:center}
@@ -421,7 +422,7 @@ input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;max-width:1
     <div class="sl"><div class="tpic"><div class="bub"><svg viewBox="0 0 270 270" aria-hidden="true"><rect x="87" y="46" width="96" height="178" rx="20" fill="#101418" stroke="#f1f4f6" stroke-width="6"/><rect x="120" y="58" width="30" height="6" rx="3" fill="#f1f4f6"/><g class="w3i d2"><rect x="101" y="78" width="68" height="20" rx="7" fill="#2f6fed"/></g><g class="w3i d1"><rect x="101" y="104" width="68" height="20" rx="7" fill="#f07a1a"/></g><g class="w3i"><rect x="101" y="130" width="68" height="20" rx="7" fill="#8b5cf6"/></g><g class="w3k"><path class="w3s" d="M121 182v-9a14 14 0 0 1 28 0v9" fill="none" stroke="#ffd84a" stroke-width="7"/><rect x="112" y="179" width="46" height="33" rx="9" fill="#ffd84a"/><circle cx="135" cy="195" r="5" fill="#101418"/></g></svg></div></div><div class="ttx"><h2></h2><p></p></div></div>
     <div class="sl"><div class="tpic"><div class="bub"><svg viewBox="0 0 270 270" aria-hidden="true" id="w4"></svg></div></div><div class="ttx"><h2></h2><p></p></div></div>
   </div>
-  <div class="tnav"><button type="button" class="tar" id="tprev"><svg class="i flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="tdt" id="tdt" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div><button type="button" class="tar" id="tnext"><svg class="i flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="tgo" id="tgo"></button></div></div>
+  <div class="tnav"><button type="button" class="tar" id="tprev"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="tdt" id="tdt" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div><button type="button" class="tar" id="tnext"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="tgo" id="tgo"></button></div></div>
 </div></div>
 <div class="toast" id="toast" hidden><span id="toast-t"></span><button id="undo" data-t="undo">Undo</button></div>
 
@@ -723,8 +724,8 @@ $('tskip').onclick=closeTour;$('tprev').onclick=()=>goTour(tk-1);$('tnext').oncl
 $('tgo').onclick=()=>{closeTour();if(tFirst)openForm(null)};
 document.querySelectorAll('[data-tl]').forEach(b=>b.onclick=()=>{P.lang=b.dataset.tl;render();drawTour()});
 let tx0=null;$('tsl').addEventListener('touchstart',e=>{tx0=e.touches.length==1?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
-$('tsl').addEventListener('touchend',e=>{if(!tx0)return;const c=e.changedTouches[0],dx=c.clientX-tx0[0],dy=c.clientY-tx0[1];tx0=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5)goTour(tk+((dx<0)==(P.lang!='fa')?1:-1))});
-$('tour').addEventListener('keydown',e=>{const d=e.key=='ArrowRight'?1:e.key=='ArrowLeft'?-1:0;if(d)goTour(tk+(P.lang=='fa'?-d:d));else if(e.key=='Escape')closeTour()});
+$('tsl').addEventListener('touchend',e=>{if(!tx0)return;const c=e.changedTouches[0],dx=c.clientX-tx0[0],dy=c.clientY-tx0[1];tx0=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5)goTour(tk+(dx<0?1:-1))});
+$('tour').addEventListener('keydown',e=>{const d=e.key=='ArrowRight'?1:e.key=='ArrowLeft'?-1:0;if(d)goTour(tk+d);else if(e.key=='Escape')closeTour()});
 // backup / restore
 $('bk').onclick=()=>{
   const blob=new Blob([JSON.stringify({app:'jibi',v:2,items,splits,groups,name:P.name||''},null,1)],{type:'application/json'});
