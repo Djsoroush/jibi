@@ -712,7 +712,7 @@ $('f-e').oninput=()=>formType(fType);
 $('f').addEventListener('submit',e=>{
   e.preventDefault();
   const name=$('f-n').value.trim(),amt=+$('f-a').value,d=$('f-d').value,k=fType;
-  if(!name)return need($('f-n'));if(k!='card'&&!(amt>0))return need($('f-a'));if(!d)return need($('f-d'));
+  if(!name)return need($('f-n'));if(k!='card'&&!(amt>0))return need($('f-a'));if(!okDay(d))return need($('f-d'));
   const old=editId&&items.find(i=>i.id==editId),cv0=$('f-c').value.trim(),c=Math.floor(+cv0),rep=k=='inst'||k=='bill';
   const same=!!old&&old.t==k&&shownDate(old)==d&&(!rep||(old.e||1)==Math.max(+$('f-e').value||1,1)&&(old.u||'m')==$('f-u').value),done=same&&!!old.c&&!nextDue(old);
   if(rep&&(k=='inst'||cv0!=='')&&!(c>=1||done&&cv0==='0'))return need($('f-c'));
@@ -772,7 +772,7 @@ function cleanItem(o){
   if(!isObj(o)||!okId(o.id)||!TYPES.includes(o.t)||!okDay(o.s))return null;
   const n=isObj(o.n)?{en:txt(o.n.en),fa:txt(o.n.fa)}:txt(o.n);if(!(isObj(n)?n.en||n.fa:n))return null;
   const it={id:String(o.id),t:o.t,n,a:okN(+o.a)?Math.max(0,+o.a):0,s:o.s,e:whole(o.e,1,520)?+o.e:1,u:o.u=='w'?'w':'m',p:Array.isArray(o.p)?[...new Set(o.p.filter(i=>whole(i,0,5000)).map(Number))]:[]};
-  if(whole(o.c,1,600))it.c=+o.c;if(isObj(o.am))it.am=numMap(o.am,k=>whole(k,0,5000));if(o.ap){it.ap=true;if(okDay(o.ap0))it.ap0=o.ap0}if(whole(o.md,1,31))it.md=+o.md;
+  if(whole(o.c,1,5000))it.c=+o.c;if(isObj(o.am))it.am=numMap(o.am,k=>whole(k,0,5000));if(o.ap){it.ap=true;if(okDay(o.ap0))it.ap0=o.ap0}if(whole(o.md,1,31))it.md=+o.md;
   if(Array.isArray(o.h)){it.h=o.h.filter(x=>isObj(x)&&okDay(x.d)).map(x=>({d:x.d,a:okN(x.a)?x.a:null}));if(!it.h.length)delete it.h}
   return it}
 function cleanReceipt(r,people){

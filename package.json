@@ -3,7 +3,8 @@
   "private": true,
   "description": "Only for the automatic tests. The app itself has no build step and no dependencies.",
   "scripts": {
-    "test": "playwright test --trace off"
+    "test": "playwright test --trace off",
+    "pictures": "node tools/pictures.js"
   },
   "devDependencies": {
     "@playwright/test": "^1.56.0"

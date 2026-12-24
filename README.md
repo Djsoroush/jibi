@@ -69,25 +69,25 @@ Always open Jibi from the Home Screen icon: that copy is where your list is save
 
 **Add a payment:** tap the yellow **+** button, pick a type, then fill in:
 
-- **Name**, e.g. "CIBC Visa", "Rent", "Best Buy laptop".
+- **Name**, e.g. "Everyday credit card", "Rent", "New laptop".
 - **Amount** (not needed for credit cards).
 - **Next due date**: for credit cards, use the *Payment due date* on the statement, not the statement date.
 - **Repeats every** N weeks or months (bills and installments).
 - **Payments left** (installments) or **Number of payments** (bills; leave empty if ongoing).
-- **Auto pay** if the payment is taken automatically.
+- **Auto pay** if the payment is taken automatically. It covers due dates from the day you turn it on, so a late payment stays late.
 
 **Credit cards each month:** when the statement arrives, tap **Add amount** on that card's due date and enter the statement balance. The amount counts only for that month. Paying the full statement balance avoids interest.
 
 **Mark as paid:** tap **Mark as paid** on any payment you pay by hand. Tap again to undo.
 
-**Edit or delete:** tap a payment, then **Edit** or **Delete** (a 6-second **Undo** appears after deleting).
+**Edit or delete:** tap a payment, then **Edit** or **Delete** (a 6-second **Undo** appears after deleting). Editing keeps your paid history.
 
 ## 💾 Backup and restore
 
 Your list lives only on your phone, so back it up now and then:
 
 - **Settings** → **Back up my data** saves payments, splits and groups in a file called `jibi-backup-YYYY-MM-DD.json` (save it to Files or iCloud Drive). Receipt photos are not included.
-- **Restore from backup** loads that file, e.g. on a new phone.
+- **Restore from backup** loads that file, e.g. on a new phone. The whole file is checked first; if it's damaged, nothing changes.
 - **Settings** → **Delete old receipt photos** frees space; the splits and their totals stay.
 
 ## 🔒 Privacy and safety
@@ -97,7 +97,7 @@ Your list lives only on your phone, so back it up now and then:
 - **No accounts, no tracking, no analytics, no cookies.**
 - **HTTPS** is enforced by GitHub Pages, so the app can't be changed on its way to your phone.
 - The only outside request is to **Google Fonts** (for the Manrope and Vazirmatn fonts). It never includes your data.
-- **Never enter card numbers, account numbers or passwords.** Jibi doesn't need them; a name like "CIBC Visa" is enough.
+- **Never enter card numbers, account numbers or passwords.** Jibi doesn't need them; a name like "Everyday credit card" is enough.
 - Commits use GitHub's private `noreply` email address.
 
 ## 🔄 How updates work
@@ -140,6 +140,9 @@ Posters: [English](screenshots/poster.jpg) · [فارسی](screenshots/poster-fa
 | `p` | List of paid period numbers |
 | `am` | Credit cards: statement amount per period number |
 | `ap` | `true` if auto pay |
+| `ap0` | Auto pay covers due dates from this day (missing: all of them) |
+| `h` | Payments made before the schedule was changed: date `d` and amount `a` |
+| `md` | Day of the month to come back to after a short month (29 to 31) |
 
 ## 📁 Project structure
 
@@ -152,6 +155,8 @@ jibi/
 ├── icon-192.png          app icon
 ├── icon-512.png          large app icon
 ├── screenshots/          pictures for this README (sample data) and the posters
+├── tests/                automatic browser tests, run by GitHub on every change
+├── tools/                makes the README pictures and posters from the test page
 ├── vendor/               receipt reader, served by Jibi itself (nothing is sent to other sites)
 │   ├── ocr/              Tesseract.js 5.1.1 + English and French fast text models
 │   └── pdf/              PDF.js 3.11.174, reads text from PDF receipts
@@ -165,10 +170,19 @@ jibi/
 - **Tests:** `npm ci`, then `npx playwright install chromium` and `npm test`. They open the test page in a real browser, with saving turned on, and GitHub runs them on every change.
 - **Receipt reader (Split):** photos are straightened, cropped to the paper and cleaned of shadows on the phone, then read with Tesseract. Screenshots (light or dark mode) and PDFs are detected and handled their own way; scanned PDFs are read like photos. If the numbers don't add up to the receipt total, a second reading method is tried automatically.
 - Push to `main`; GitHub Pages publishes it automatically.
-- README pictures are made from the test page (sample data) at 390×844, 2× scale, with headless Chrome. Retake them whenever the design changes.
+- **Pictures:** `npm run pictures` makes every README picture and both posters again from the test page, so they only show invented sample data. Run it whenever the design changes.
 - Keep stored data backward-compatible: never rename the `localStorage` keys or the payment fields above without converting old data.
 
 ## 📝 Changelog
+
+**2026-12-24**
+- The countdown moves on by itself when the app stays open for days.
+- Editing a payment keeps its paid history, and a payment due on the 31st stays on the 31st.
+- Turning on auto pay no longer marks late payments as paid.
+- Split: a "Paid back" tick only covers the amount it was given for, and moving a receipt keeps the person who paid.
+- Backup files are checked before they're used, and Jibi warns you if the phone's storage is full.
+- A receipt photo that gets stuck no longer blocks the next one.
+- Automatic tests, and clearly invented sample data everywhere.
 
 **2026-12-22**
 - Welcome tour in English and Persian, also in Settings.
