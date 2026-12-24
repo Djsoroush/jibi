@@ -43,9 +43,9 @@ TPS 5%                0.21
 TVQ 9.975%            0.43
 TOTAL                18.63
 2026-12-20 14:22`;
-const photo = async browser => {
+const photo = async (browser, text = RECEIPT) => {
   const p = await browser.newPage({ viewport: { width: 600, height: 800 } });
-  await p.setContent(`<body style="margin:0;background:#555"><pre style="margin:40px;padding:30px;background:#fff;font:22px/1.5 monospace">${RECEIPT}</pre>`);
+  await p.setContent(`<body style="margin:0;background:#555"><pre style="margin:40px;padding:30px;background:#fff;font:22px/1.5 monospace">${text}</pre>`);
   const buffer = await p.screenshot(); await p.close();
   return { name: 'r.png', mimeType: 'image/png', buffer };
 };

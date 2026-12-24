@@ -42,3 +42,70 @@ test('an interrupted first download is explained, and starts again with the inte
   await page.evaluate(() => dispatchEvent(new Event('online')));
   await expect(page.locator('.rd.ok')).toBeVisible({ timeout: 50000 });
 });
+
+// Invented French receipts. Each row: name, price in cents, taxed.
+const FRENCH = {
+  'groceries with a discount and a bottle deposit': [`        EPICERIE EXEMPLE
+
+LAIT 2L               4.59
+FROMAGE CHEDDAR       7.99
+RABAIS                2.00-
+EAU GAZEUSE           3.49 FP
+CONSIGNE              0.10
+PAIN CROUTE           3.29
+
+SOUS-TOTAL           17.46
+TPS 5%                0.17
+TVQ 9.975%            0.35
+TOTAL                17.98
+2026-12-20 14:22`, [['LAIT 2L', 459, false], ['FROMAGE CHEDDAR', 599, false], ['EAU GAZEUSE', 349, true], ['PAIN CROUTE', 329, false]], [10, 17, 35], 1798],
+  'a restaurant bill with a tip after the total': [`       RESTO EXEMPLE
+
+2 POUTINE            23.90
+1 SALADE CESAR       12.50
+3 LIMONADE           11.25
+
+SOUS-TOTAL           47.65
+TPS                   2.38
+TVQ                   4.75
+TOTAL                54.78
+POURBOIRE             8.22
+TOTAL                63.00
+20 DEC 2026`, [['POUTINE ×2', 2390, true], ['SALADE CESAR', 1250, true], ['LIMONADE ×3', 1125, true]], [238, 475, 822], 6300],
+  'prices with a comma and the dollar sign after': [`      PHARMACIE EXEMPLE
+
+SHAMPOING             6,99 $
+DENTIFRICE            3,49 $
+SAVON MAIN            4,29 $
+
+SOUS-TOTAL           14,77 $
+TPS                   0,74 $
+TVQ                   1,47 $
+TOTAL                16,98 $`, [['SHAMPOING', 699, true], ['DENTIFRICE', 349, true], ['SAVON MAIN', 429, true]], [74, 147], 1698],
+};
+for (const name in FRENCH)
+  test(`reads a French receipt: ${name}`, async ({ open, browser }) => {
+    const [text, items, extras, total] = FRENCH[name], { page } = await open({ tab: 'split' });
+    await page.clock.resume();
+    const pic = (await photo(browser, text)).buffer.toString('base64');
+    const got = await page.evaluate(async b => {
+      const { x } = await __jr.readReceipt(new File([Uint8Array.from(atob(b), c => c.charCodeAt(0))], 'r.png', { type: 'image/png' }));
+      return [x.items.map(i => [i.n, i.p, i.tax]), x.extras.map(e => e.c), x.total];
+    }, pic);
+    expect(got).toEqual([items, extras, total]);
+  });
+
+test('a corrected name is remembered for the next receipt', async ({ open, browser }) => {
+  const { page } = await open({ tab: 'split' });
+  await page.clock.resume();
+  const pic = await photo(browser);
+  const readIt = async () => { await page.setInputFiles('#sp-file', pic); await page.click('#sp-rgo:not([disabled])', { timeout: 50000 }); };
+  await readIt();
+  await page.locator('[data-ed1]', { hasText: 'POMMES GALA' }).click();
+  await page.locator('#v-split [data-ef=n]').fill('Gala apples');
+  await page.locator('[data-ed1]', { hasText: 'LAIT' }).click();
+  await page.reload(); await page.click('[data-v=split]');
+  await readIt();
+  await expect(page.locator('.fbody')).toContainText('Gala apples');
+  await expect(page.locator('.fbody')).not.toContainText('POMMES');
+});
