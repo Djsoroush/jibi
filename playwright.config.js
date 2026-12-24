@@ -9,6 +9,7 @@ module.exports = defineConfig({
     viewport: { width: 390, height: 844 },
     locale: 'en-CA',
     timezoneId: 'America/Toronto',
+    serviceWorkers: 'block', // only offline.spec.js turns the offline copy on
     baseURL: 'http://localhost:8123',
     launchOptions: process.env.PLAYWRIGHT_CHROMIUM ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM } : {},
   },

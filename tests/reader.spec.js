@@ -1,24 +1,4 @@
-const { test, expect } = require('./helpers');
-
-// An invented receipt, drawn by the test itself.
-const RECEIPT = `        SAMPLE MARKET
-
-LAIT 2L               4.59
-PAIN BLE ENTIER       3.99
-CHIPS NATURE          4.29 FP
-POMMES GALA           5.12
-
-SOUS-TOTAL           17.99
-TPS 5%                0.21
-TVQ 9.975%            0.43
-TOTAL                18.63
-2026-12-20 14:22`;
-const photo = async browser => {
-  const p = await browser.newPage({ viewport: { width: 600, height: 800 } });
-  await p.setContent(`<body style="margin:0;background:#555"><pre style="margin:40px;padding:30px;background:#fff;font:22px/1.5 monospace">${RECEIPT}</pre>`);
-  const buffer = await p.screenshot(); await p.close();
-  return { name: 'r.png', mimeType: 'image/png', buffer };
-};
+const { test, expect, photo } = require('./helpers');
 
 test('reads a receipt photo on the device, and sends it nowhere', async ({ open, browser }) => {
   const { page, hosts } = await open({ tab: 'split' });
@@ -28,7 +8,7 @@ test('reads a receipt photo on the device, and sends it nowhere', async ({ open,
   await expect(page.locator('.rch')).toContainText('$18.63');
   await expect(page.locator('.rch')).toContainText('Adds up');
   for (const x of ['LAIT', 'PAIN', 'CHIPS', 'POMMES']) await expect(page.locator('.fbody')).toContainText(x);
-  expect([...hosts].filter(h => h !== 'localhost')).toEqual(['fonts.googleapis.com']);
+  expect([...hosts].filter(h => h !== 'localhost')).toEqual([]);
 });
 
 test('one photo that gets stuck does not block the next one', async ({ page, open, browser }) => {
@@ -49,5 +29,16 @@ test('one photo that gets stuck does not block the next one', async ({ page, ope
   await expect(page.locator('.rd.fail')).toBeVisible();
   await page.setInputFiles('[data-files=more]:not([capture])', pic);
   await page.clock.resume();
+  await expect(page.locator('.rd.ok')).toBeVisible({ timeout: 50000 });
+});
+
+test('an interrupted first download is explained, and starts again with the internet', async ({ page, open, browser }) => {
+  await page.route('**/lang/fra*', r => r.abort());
+  await open({ tab: 'split' });
+  await page.clock.resume();
+  await page.setInputFiles('#sp-file', await photo(browser));
+  await expect(page.locator('.rd.fail')).toContainText('needs internet the first time', { timeout: 20000 });
+  await page.unroute('**/lang/fra*');
+  await page.evaluate(() => dispatchEvent(new Event('online')));
   await expect(page.locator('.rd.ok')).toBeVisible({ timeout: 50000 });
 });

@@ -12,9 +12,11 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png?v=2">
 <link rel="icon" href="icon-192.png?v=2">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Vazirmatn:wght@400;600;700;800&display=swap">
 <style>
+@font-face{font-family:Manrope;font-weight:200 800;font-display:swap;src:url(vendor/fonts/manrope-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Manrope;font-weight:200 800;font-display:swap;src:url(vendor/fonts/manrope-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Vazirmatn;font-weight:100 900;font-display:swap;src:url(vendor/fonts/vazirmatn-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:Vazirmatn;font-weight:100 900;font-display:swap;src:url(vendor/fonts/vazirmatn-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#f1f4f6);--mute:light-dark(#5b6672,#a0abb6);--line:light-dark(#dfe3e7,#2b333c);--card:light-dark(#f3f4f6,#1a2027);--lift:light-dark(#fff,#2b343e);--hero:light-dark(#101418,#1f272f);--lnk:light-dark(#2459cf,#8fb1ff);--rtx:light-dark(#d3291e,#ff7a70);--otx:light-dark(#a85a00,#f3a43a);--yel:#ffd84a;--red:#e5372b;--ora:#e8890c;--grn:#1f9d55;
 --c-card:#2f6fed;--c-bill:#f07a1a;--c-inst:#8b5cf6;--c-once:#0f9d8a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}:root[data-theme=auto]{color-scheme:light dark}
@@ -888,7 +890,7 @@ shareAll:'Share with everyone',details:'Show receipts & edit',hide:'Hide details
 msgYour:n=>`${n}, your share:`,msgSub:'Subtotal',msgTotal:'Your total',msgPaid:'You paid',msgSend:(a,p)=>`👉 Please send ${a} to ${p}. Thanks!`,msgGet:(a,p)=>`👉 You get ${a} from ${p}.`,
 rcN:n=>`${n} receipt${n==1?'':'s'}`,toCollect:'to collect',allSettled:'All settled',total:'Total',newRc:'New receipt',newQ:'Where does this receipt go?',startNew:'Start a new split',addTo:n=>`Add to “${n}”`,moveTo:'Move or join…',joinT:'Join with another receipt in this split',moveT:'Move to another split',moveNew:'Move to a new split',sep:'Separate',sepT:'Make this file its own receipt',foundRc:(n,l)=>`Found ${n} receipts: ${l}. Check each one.`,learnN:'Jibi remembers your changes for next time.',pasteB:'Or paste the receipt’s text (most accurate)',pasteT:'Paste receipt text',pasteH:'On iPhone: open the receipt photo in Photos, tap the Live Text button (lines in a square), then Copy All, and paste here. Or tap the box and choose Scan Text.',pasteGo:'Read text',
 scanB:'Take photos',scanS:'Snap one receipt or several, one photo after another. A long receipt can take 2–3 photos.',pickB:'Choose photos, screenshots or PDFs',takeMore:'Take another photo',addMore:'Add from Photos or Files',moreH:'Keep adding photos: Jibi reads them while you take the next one, and sorts them into receipts by their totals.',contN:n=>`Continue with ${n} file${n==1?'':'s'}`,viewF:'View',retake:'Retake photo',chooseO:'Choose another file',delF:'Delete',rowH:'Tap a photo to see it. 📷 retakes it, 📄 picks another file, × deletes it.',filesB:n=>`Photos (${n})`,filesT:'Receipt photos and files',filesH:'Replace a photo and it’s read again in the same receipt. Delete removes the photo and its items.',phGone:'Photo deleted',noFiles:'No photos (typed in)',addPage:'Add a page to this receipt',photoN:n=>`Photo ${n}`,pasteS:'Paste text',handS:'Type it in',privS:'Receipts are read on your phone. Nothing is uploaded.',yourSplits:'Your splits',
-readingT:'Reading your receipts…',readDone:'Done reading',readingS:'This happens on your phone, so it stays private.',st_wait:'Waiting…',st_prep:'Getting the photo ready…',st_read:p=>`Reading… ${p}%`,st_fail:'Couldn’t read this one. You can type the items in.',st_warn:'Please check the prices on the next screen.',itN:n=>`${n} item${n==1?'':'s'}`,
+readingT:'Reading your receipts…',readDone:'Done reading',readingS:'This happens on your phone, so it stays private.',st_wait:'Waiting…',st_prep:'Getting the photo ready…',st_read:p=>`Reading… ${p}%`,st_fail:'Couldn’t read this one. You can type the items in.',st_net:'Reading receipts needs internet the first time. Connect, and it starts by itself.',st_warn:'Please check the prices on the next screen.',itN:n=>`${n} item${n==1?'':'s'}`,
 goesTo:'Put it in',newSplitC:'A new split',cont:'Continue',contW:'Reading…',typeIn:'Type the items in',untitled:'New split',cancel:'Cancel',
 s1:'Receipt',s2:'People',s3:'Who had what',s4:'Settle up',rcOkT:'Adds up to the receipt total',rcNoTot:'Type the receipt total to double-check',rcBadH:'Tap a price to fix it, or add an item that’s missing.',chkP:'Check this price',noItems:'No items yet',noX:'None',
 addAnother:'Scan another receipt',moreRc:'Move, join or delete',next:'Next',whoT:'Who’s splitting?',recentP:'Add again',whoPaid:'Who paid?',onRcs:'Who was at each place?',onRcsH:'Only these people share that receipt.',addOne:'Add at least one friend',
@@ -908,7 +910,7 @@ shareAll:'ارسال برای همه',details:'رسیدها و ویرایش',hid
 msgYour:n=>`${n}، سهم شما:`,msgSub:'جمع',msgTotal:'جمع سهم شما',msgPaid:'پرداختی شما',msgSend:(a,p)=>`👉 لطفاً ${a} برای ${p} بفرستید. ممنون!`,msgGet:(a,p)=>`👉 ${a} از ${p} می‌گیرید.`,
 rcN:n=>`${N(n)} رسید`,toCollect:'برای دریافت',allSettled:'همه تسویه شد',total:'جمع',newRc:'رسید جدید',newQ:'این رسید کجا برود؟',startNew:'شروع دنگ جدید',addTo:n=>`افزودن به «${n}»`,moveTo:'انتقال یا ادغام…',joinT:'ادغام با رسید دیگر همین دنگ',moveT:'انتقال به دنگ دیگر',moveNew:'انتقال به دنگ جدید',sep:'جدا کردن',sepT:'این فایل یک رسید جداگانه شود',foundRc:(n,l)=>`${N(n)} رسید پیدا شد: ${l}. هر کدام را بررسی کنید.`,learnN:'جیبی تغییرات شما را برای دفعه بعد به خاطر می‌سپارد.',pasteB:'یا متن رسید را بچسبانید (دقیق‌ترین روش)',pasteT:'چسباندن متن رسید',pasteH:'در آیفون: عکس رسید را در Photos باز کنید، دکمه Live Text (خطوط داخل مربع) را بزنید، Copy All را بزنید و اینجا بچسبانید. یا روی کادر بزنید و Scan Text را انتخاب کنید.',pasteGo:'خواندن متن',
 scanB:'عکس گرفتن',scanS:'از یک یا چند رسید، پشت سر هم عکس بگیرید. برای رسید بلند ۲ یا ۳ عکس کافی است.',pickB:'انتخاب عکس، اسکرین‌شات یا PDF',takeMore:'عکس بعدی',addMore:'افزودن از Photos یا Files',moreH:'به عکس گرفتن ادامه دهید: جیبی همزمان عکس‌ها را می‌خواند و بر اساس جمع هر رسید، آن‌ها را جدا می‌کند.',contN:n=>`ادامه با ${N(n)} فایل`,viewF:'دیدن',retake:'عکس دوباره',chooseO:'انتخاب فایل دیگر',delF:'حذف',rowH:'برای دیدن روی عکس بزنید. 📷 عکس دوباره، 📄 فایل دیگر، × حذف.',filesB:n=>`عکس‌ها (${N(n)})`,filesT:'عکس‌ها و فایل‌های رسید',filesH:'اگر عکسی را عوض کنید، دوباره در همان رسید خوانده می‌شود. حذف، عکس و اقلامش را برمی‌دارد.',phGone:'عکس حذف شده',noFiles:'بدون عکس (دستی وارد شده)',addPage:'افزودن صفحه به این رسید',photoN:n=>`عکس ${N(n)}`,pasteS:'چسباندن متن',handS:'وارد کردن دستی',privS:'رسیدها روی گوشی خودتان خوانده می‌شوند. چیزی آپلود نمی‌شود.',yourSplits:'دنگ‌های شما',
-readingT:'در حال خواندن رسیدها…',readDone:'خواندن تمام شد',readingS:'این کار روی گوشی خودتان انجام می‌شود و خصوصی می‌ماند.',st_wait:'در انتظار…',st_prep:'آماده‌سازی عکس…',st_read:p=>`در حال خواندن… ${p}٪`,st_fail:'این یکی خوانده نشد. می‌توانید اقلام را دستی وارد کنید.',st_warn:'لطفاً قیمت‌ها را در صفحه بعد بررسی کنید.',itN:n=>`${N(n)} قلم`,
+readingT:'در حال خواندن رسیدها…',readDone:'خواندن تمام شد',readingS:'این کار روی گوشی خودتان انجام می‌شود و خصوصی می‌ماند.',st_wait:'در انتظار…',st_prep:'آماده‌سازی عکس…',st_read:p=>`در حال خواندن… ${p}٪`,st_fail:'این یکی خوانده نشد. می‌توانید اقلام را دستی وارد کنید.',st_net:'خواندن رسید بار اول به اینترنت نیاز دارد. وصل شوید تا خودش شروع شود.',st_warn:'لطفاً قیمت‌ها را در صفحه بعد بررسی کنید.',itN:n=>`${N(n)} قلم`,
 goesTo:'کجا اضافه شود؟',newSplitC:'دنگ جدید',cont:'ادامه',contW:'در حال خواندن…',typeIn:'وارد کردن دستی اقلام',untitled:'دنگ جدید',cancel:'انصراف',
 s1:'رسید',s2:'افراد',s3:'سهم هر نفر',s4:'تسویه',rcOkT:'با جمع رسید برابر است',rcNoTot:'جمع رسید را وارد کنید تا بررسی شود',rcBadH:'روی قیمت بزنید تا درستش کنید، یا قلم جاافتاده را اضافه کنید.',chkP:'این قیمت را بررسی کنید',noItems:'هنوز قلمی نیست',noX:'هیچ',
 addAnother:'اسکن رسید دیگر',moreRc:'انتقال، ادغام یا حذف',next:'بعدی',whoT:'چه کسانی شریک‌اند؟',recentP:'افزودن دوباره',whoPaid:'چه کسی پرداخت کرد؟',onRcs:'چه کسانی در هر خرید بودند؟',onRcsH:'فقط همین افراد در آن رسید شریک‌اند.',addOne:'حداقل یک دوست اضافه کنید',
@@ -1191,12 +1193,19 @@ function meta(lines,more){const all=lines.concat(more||[]);let store='',date='';
   return{store,date}}
 function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 const VND=p=>new URL('vendor/'+p,location.href).href; // the reader's files are part of Jibi itself: nothing is sent anywhere
+// The reader's files are kept on the phone after their first use, so receipts can be read without internet too.
+async function kept(p){const u=VND(p),c=window.caches?await caches.open('jibi-reader-1').catch(()=>null):null;let r=c&&await c.match(u).catch(()=>null);
+  if(!r){r=await fetch(u);if(!r.ok)throw'net';if(c)await c.put(u,r.clone()).catch(()=>{})}
+  return URL.createObjectURL(await r.blob())}
+const SIMD=()=>{try{return WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,4,1,96,0,0,3,2,1,0,10,6,1,4,0,18,0,11]))}catch(e){return false}};
 let pdfP=null;
-const pdfLib=()=>pdfP||(pdfP=(async()=>{if(!window.pdfjsLib)await loadScript(VND('pdf/pdf.min.js'));pdfjsLib.GlobalWorkerOptions.workerSrc=VND('pdf/pdf.worker.min.js');return pdfjsLib})().catch(e=>{pdfP=null;throw e}));
+const pdfLib=()=>pdfP||(pdfP=(async()=>{if(!window.pdfjsLib)await loadScript(await kept('pdf/pdf.min.js'));pdfjsLib.GlobalWorkerOptions.workerSrc=await kept('pdf/pdf.worker.min.js');return pdfjsLib})().catch(()=>{pdfP=null;throw'net'}));
 let ocrP=null,ocrLog=null;
-const ocrWorker=()=>ocrP||(ocrP=(async()=>{if(!window.Tesseract)await loadScript(VND('ocr/tesseract.min.js'));
-  return Tesseract.createWorker('eng+fra',1,{workerPath:VND('ocr/worker.min.js'),corePath:VND('ocr/'),langPath:VND('ocr/lang'),cachePath:'jibi-ocr-fast',logger:m=>{if(ocrLog)ocrLog(m)}})})().catch(e=>{ocrP=null;throw e}));
-function warmReader(){if(ocrP)return;const go=()=>ocrWorker().catch(()=>{});window.requestIdleCallback?requestIdleCallback(go,{timeout:2000}):setTimeout(go,300)}
+const ocrWorker=()=>ocrP||(ocrP=(async()=>{if(!window.Tesseract)await loadScript(await kept('ocr/tesseract.min.js'));
+  const o={workerPath:await kept('ocr/worker.min.js'),corePath:await kept(`ocr/tesseract-core-${SIMD()?'simd-':''}lstm.wasm.js`)+'#.js',langPath:VND('ocr/lang'),cachePath:'jibi-ocr-fast',logger:m=>{if(ocrLog)ocrLog(m)}};
+  // when a language file can't be downloaded, createWorker never answers: errorHandler is the only sign
+  return new Promise((ok,no)=>{o.errorHandler=no;Tesseract.createWorker('eng+fra',1,o).then(ok,no)})})().catch(()=>{ocrP=null;throw'net'}));
+function warmReader(){if(ocrP)return;const go=()=>ocrWorker().then(pdfLib).catch(()=>{});window.requestIdleCallback?requestIdleCallback(go,{timeout:2000}):setTimeout(go,300)}
 let ocrQ=Promise.resolve(),ocrStop=null; // ocrStop: gives up on a photo that takes too long, so the next one can start
 function ocr(c,psm,pg){const job=ocrQ.then(async()=>{const w=await ocrWorker();ocrLog=m=>{if(m.status=='recognizing text'&&pg)pg(m.progress)};
   try{await w.setParameters({tessedit_pageseg_mode:String(psm)});const r=await Promise.race([w.recognize(c,{},{text:true,blocks:true}),new Promise((_,no)=>{ocrStop=()=>no('stopped')})]);
@@ -1351,16 +1360,18 @@ function addFiles(list,toId){
   const R=spRead;R.done=false;[...list].forEach(f=>R.files.push(mkF(f)));
   if(first){renderSplit();try{scrollTo(0,0)}catch(e){}}else drawRead();
   pump(R)}
-async function readOne(F){const tok=++F.tok;F.st='prep';drawRead();let res=null,st='fail';
+async function readOne(F){const tok=++F.tok;F.st='prep';F.net=0;drawRead();let res=null,st='fail';
   try{const to=new Promise((_,no)=>setTimeout(()=>no('timeout'),F.pdf?60000:90000));
     res=await Promise.race([readReceipt(F.f,(s,q)=>{if(F.tok!=tok)return;if(s=='read'){F.st='read';F.pct=Math.round(q*100)}else if(s=='prep')F.st='prep';drawRead()}),to]);
     st=fits(res.x)?'ok':res.x.items.length?'warn':'fail'}
-  catch(e){if(e=='timeout'&&ocrP){const w=ocrP;ocrP=null;w.then(x=>x.terminate()).catch(()=>{});if(ocrStop)ocrStop()}}
+  catch(e){if(e=='net'&&F.tok==tok)F.net=1;if(e=='timeout'&&ocrP){const w=ocrP;ocrP=null;w.then(x=>x.terminate()).catch(()=>{});if(ocrStop)ocrStop()}}
   if(F.tok==tok){F.res=res;F.st=st}}
 function pump(R){ // reads photos while you keep taking more; two at a time
   while(R.busy<RN){const F=R.files.find(x=>x.st=='wait');if(!F)break;R.busy++;
     readOne(F).then(()=>{R.busy--;if(spRead!==R)return;if(!R.files.some(x=>/wait|prep|read/.test(x.st)))R.done=true;else pump(R);drawRead()})}}
-function rdStatus(R,F){const t=s_();const line=F.st=='wait'?t.st_wait:F.st=='prep'?t.st_prep:F.st=='read'?t.st_read(N(F.pct)):F.st=='fail'?t.st_fail:
+// photos that waited for the reader's first download are read by themselves when the internet is back
+addEventListener('online',()=>{const R=spRead;if(!R)return;const w=R.files.filter(F=>F.net&&F.st=='fail');if(!w.length)return;w.forEach(F=>{F.st='wait'});R.done=false;drawRead();pump(R)});
+function rdStatus(R,F){const t=s_();const line=F.st=='wait'?t.st_wait:F.st=='prep'?t.st_prep:F.st=='read'?t.st_read(N(F.pct)):F.st=='fail'?(F.net?t.st_net:t.st_fail):
     `${F.res.meta.store?F.res.meta.store+' · ':''}${t.itN(F.res.x.items.length)}${F.res.x.total!=null?' · '+c2(F.res.x.total):''}`;
   return`<b>${esc(fName(R,F))}</b><small>${F.st=='ok'?'✓ ':F.st=='warn'?'⚠ ':''}${esc(line)}</small>${F.st=='warn'?`<small class="wn">${esc(t.st_warn)}</small>`:''}
     ${/wait|prep|read/.test(F.st)?`<span class="bar"><i style="width:${F.st=='read'?Math.max(8,F.pct):F.st=='prep'?4:0}%"></i></span>`:''}`}
@@ -1730,6 +1741,8 @@ const h=location.hash.slice(1);calSel=iso(today);tab=h=='calendar'?'cal':h=='pay
 render();
 if(PREVIEW){if(!h)openTour(true)} // the test page saves nothing, so it opens on every visit; a #home link goes past it
 else if(!P.tour){if(items.length||splits.length||groups.length){P.tour=1;savePrefs()}else openTour(true)}
+// keeps a copy of the app on the phone, so it opens without internet (see sw.js)
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{scope:PREVIEW?'./preview.html':'./',updateViaCache:'none'}).catch(()=>{});
 }
 </script>
 </body>
