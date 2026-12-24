@@ -316,7 +316,7 @@ body.flow{padding-bottom:0}body.flow .top,body.flow .pv,body.flow .nav-b,body.fl
 .shh{display:flex;justify-content:space-between;align-items:center;gap:12px}.shh h3{overflow-wrap:anywhere}
 .dt{text-align:center;display:grid;justify-items:center;gap:2px}.dt b{font-size:40px;font-weight:800;letter-spacing:-1px;line-height:1.15}.dt span{color:var(--mute);font-weight:600}.dt button{border:0;background:none;color:var(--lnk);padding:0 12px}.dt button b{color:var(--ink)}
 .lk2,.dl2{border:0;background:none;color:var(--lnk)}.dl2{color:var(--rtx)}
-.ro{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:12px;min-height:56px;font-weight:700;font-size:16px;color:var(--ink)}.ro small{display:block;font-size:14px;color:var(--mute);font-weight:600}.ro+.ro{border-top:1px solid var(--line)}.ro select{width:auto;flex:none}.ro>button{border:0;background:none;padding:0;color:var(--lnk)}
+.ro{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:12px;min-height:56px;font-weight:700;font-size:16px;color:var(--ink)}.ro small{display:block;font-size:14px;color:var(--mute);font-weight:600}.ro+.ro{border-top:1px solid var(--line)}.ro select,.ro input{width:auto;flex:none}.ro>button{border:0;background:none;padding:0;color:var(--lnk)}
 .sg{display:flex;background:var(--card);border-radius:14px;padding:4px}.sg button{flex:1;border:0;background:none;border-radius:11px;font-size:15px;color:var(--mute);padding:0 14px;white-space:nowrap}.sg [aria-pressed=true]{background:var(--lift);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
 label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:var(--mute)}
 input,select{min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);width:100%}
@@ -334,7 +334,7 @@ input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;max-width:1
 .sw input:checked::after{transform:translateX(20px)}
 :root[dir=rtl] .sw input:checked::after{transform:translateX(-20px)}
 .sws{background:var(--card);border-radius:14px}.sws .sw{background:none}.sws .sw+.sw{border-top:1px solid var(--line);border-radius:0}
-.calb{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px}.calb svg.i{width:20px;height:20px;color:var(--tc)}
+.calb{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px}.calb{border:2px solid var(--tc)}.calb svg.i{width:20px;height:20px;color:var(--tc)}
 .cev{display:grid;grid-template-columns:4px 1fr;gap:12px;background:var(--card);border-radius:14px;padding:14px}.cev>i{background:var(--yel);border-radius:4px}.cev b{display:block;font-size:17px}.cev small{display:block;font-size:14px;color:var(--mute);font-weight:600}
 .hint{font-size:13px;color:var(--mute);margin:-4px 0 0}
 .fb{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:4px}
@@ -464,7 +464,7 @@ bk:'Back up my data',rs:'Restore from backup',bkS:'Everything is saved only on t
 apT:'Auto pay',apS:'Paid automatically on the due date',apNote:'Paid automatically on the due date',
 wkL:'Due in 7 days',leftL:'Left to pay this month',apL:'On auto pay',chartL:'By type',total:'Total',leftS:'Left to pay',paidS:'Paid',leftW:'left',ofT:v=>`of ${v}`,
 setT:'Settings',appT:'Appearance',thD:'Dark',thL:'Light',thA:'Auto',thS:'Auto follows your phone.',langT:'Language',closeS:'Close',nx7:'Next 7 days',dueV:v=>`${v} due`,noWk:'Nothing else in the next 7 days.',aft:'After that',dl:n=>n==1?'day left':'days left',inN:n=>n<0?`${-n} day${n<-1?'s':''} late`:n==0?'Due today':n==1?'Tomorrow':`In ${n} days`,auto:'Auto',whole:'Whole month',noneD:'Nothing due on this day.',totV:v=>`${v} total`,leftP:'left to pay',paidOf:(p,v)=>`${p} paid of ${v}`,all:'All',about:v=>`About ${v} a month`,unpay:'Mark as not paid',isP:n=>`${n} is paid`,isD:n=>`${n} deleted`,chAmt:'Change amount',prevM:'Previous month',nextM:'Next month',
-calB:'Add to my calendar',calS:'Optional alert before the due date',calAll:'Add all payments to my calendar',calAllS:'Optional: your phone’s calendar will remind you',calT:n=>`${n} is due`,calSm:'SAMPLE: ',calD:'Reminder from Jibi. Mark it as paid in the app.',calW:'Alert me',calN:n=>n==1?'1 day before':`${n} days before`,calH:'You also get an alert on the due date. Both come at 9 in the morning.',calGo:'Add to calendar',calSv:'Or save the calendar file',calP:'The file is made on your phone and has no amounts. If you change or delete a payment, or pay it early, update your calendar too.',calNo:'No upcoming payments to add',
+calB:'Add to my calendar',calS:'Optional alert before the due date',calAll:'Add all payments to my calendar',calAllS:'Optional: your phone’s calendar will remind you',calT:n=>`${n} is due`,calSm:'SAMPLE: ',calD:'Reminder from Jibi. Mark it as paid in the app.',calW:'Alert me',calN:n=>n==1?'1 day before':`${n} days before`,calAt:'Time',calH:'You also get an alert on the due date, at the same time.',calGo:'Add to calendar',calSv:'Or save the calendar file',calP:'The file is made on your phone and has no amounts. If you change or delete a payment, or pay it early, update your calendar too. Some calendars, like Google’s, may use their own alert settings.',calNo:'No upcoming payments to add',
 tour:'Welcome tour',tourS:'The short intro from the start',tSkip:'Skip',tGo:'Let’s go',tPrev:'Previous',tNext:'Next',tw:[
 ['Never miss a payment','Cards, bills and installments in one place. *Your next payment is always on top*, with the days left. It turns red when the date is close.'],
 ['Split a bill with one photo','*Take a photo of the receipt.* Jibi reads the items, you pick who had what, and it works out who owes whom.'],
@@ -484,7 +484,7 @@ bk:'پشتیبان‌گیری از اطلاعات',rs:'بازیابی از پش�
 apT:'پرداخت خودکار',apS:'در روز سررسید خودکار پرداخت می‌شود',apNote:'در روز سررسید خودکار پرداخت می‌شود',
 wkL:'سررسید تا ۷ روز',leftL:'مانده این ماه',apL:'پرداخت خودکار',chartL:'به تفکیک نوع',total:'جمع',leftS:'مانده',paidS:'پرداخت‌شده',leftW:'مانده',ofT:v=>`از ${v}`,
 setT:'تنظیمات',appT:'ظاهر',thD:'تیره',thL:'روشن',thA:'خودکار',thS:'خودکار از تنظیم گوشی پیروی می‌کند.',langT:'زبان',closeS:'بستن',nx7:'۷ روز آینده',dueV:v=>`${v} مانده`,noWk:'تا ۷ روز آینده پرداخت دیگری ندارید.',aft:'بعد از آن',dl:()=>'روز مانده',inN:n=>n<0?`${N(-n)} روز عقب‌افتاده`:n==0?'سررسید امروز':n==1?'فردا':`${N(n)} روز دیگر`,auto:'خودکار',whole:'همه ماه',noneD:'این روز پرداختی ندارید.',totV:v=>`جمع ${v}`,leftP:'مانده برای پرداخت',paidOf:(p,v)=>`${p} از ${v} پرداخت شده`,all:'همه',about:v=>`ماهانه حدود ${v}`,unpay:'هنوز پرداخت نشده',isP:n=>`${n} پرداخت شد`,isD:n=>`${n} حذف شد`,chAmt:'تغییر مبلغ',prevM:'ماه قبل',nextM:'ماه بعد',
-calB:'افزودن به تقویم من',calS:'هشدار اختیاری قبل از سررسید',calAll:'افزودن همه پرداخت‌ها به تقویم',calAllS:'اختیاری: تقویم گوشی به شما یادآوری می‌کند',calT:n=>`سررسید ${n}`,calSm:'نمونه: ',calD:'یادآوری از جیبی. بعد از پرداخت، آن را در برنامه علامت بزنید.',calW:'به من خبر بده',calN:n=>`${N(n)} روز قبل`,calH:'روز سررسید هم یک هشدار می‌گیرید. هر دو ساعت ۹ صبح می‌آیند.',calGo:'افزودن به تقویم',calSv:'یا ذخیره فایل تقویم',calP:'این فایل روی گوشی شما ساخته می‌شود و مبلغ ندارد. اگر پرداختی را تغییر دادید، زودتر پرداخت کردید یا حذف کردید، تقویم را هم به‌روز کنید.',calNo:'پرداختی در پیش نیست که اضافه شود',
+calB:'افزودن به تقویم من',calS:'هشدار اختیاری قبل از سررسید',calAll:'افزودن همه پرداخت‌ها به تقویم',calAllS:'اختیاری: تقویم گوشی به شما یادآوری می‌کند',calT:n=>`سررسید ${n}`,calSm:'نمونه: ',calD:'یادآوری از جیبی. بعد از پرداخت، آن را در برنامه علامت بزنید.',calW:'به من خبر بده',calN:n=>`${N(n)} روز قبل`,calAt:'ساعت',calH:'روز سررسید هم در همین ساعت یک هشدار می‌گیرید.',calGo:'افزودن به تقویم',calSv:'یا ذخیره فایل تقویم',calP:'این فایل روی گوشی شما ساخته می‌شود و مبلغ ندارد. اگر پرداختی را تغییر دادید، زودتر پرداخت کردید یا حذف کردید، تقویم را هم به‌روز کنید. بعضی تقویم‌ها، مثل تقویم گوگل، ممکن است تنظیم هشدار خودشان را به کار ببرند.',calNo:'پرداختی در پیش نیست که اضافه شود',
 tour:'آشنایی با جیبی',tourS:'همان معرفی کوتاه شروع برنامه',tSkip:'رد کردن',tGo:'شروع کنیم',tPrev:'قبلی',tNext:'بعدی',tw:[
 ['هیچ پرداختی یادتان نمی‌رود','کارت و قبض و قسط، همه یک‌جا. *پرداخت بعدی همیشه بالای صفحه است* و می‌بینید چند روز وقت دارید. نزدیک سررسید هم قرمز می‌شود.'],
 ['عکس بگیرید، دنگ‌ها معلوم می‌شود','جیبی رسید را می‌خواند. شما فقط بگویید هر چیز مال کی بوده، *حساب‌وکتابش با جیبی.*'],
@@ -498,7 +498,7 @@ let today,cur;
 const setToday=()=>{const n=new Date();today=new Date(n.getFullYear(),n.getMonth(),n.getDate());cur=today.getFullYear()*12+today.getMonth()};setToday();
 let P={lang:'en',rem:3,seg:'card',th:'dark'};
 try{Object.assign(P,JSON.parse(localStorage.getItem('mp-prefs'))||{})}catch(e){}
-if(P.lang!='fa')P.lang='en';if(!['dark','light','auto'].includes(P.th))P.th='dark';if(![1,2,3,5,7].includes(P.rem))P.rem=3;if(!['card','bill','inst','once'].includes(P.seg))P.seg='card';if(typeof P.name!='string')delete P.name;
+if(P.lang!='fa')P.lang='en';if(!['dark','light','auto'].includes(P.th))P.th='dark';if(![1,2,3,5,7].includes(P.rem))P.rem=3;if(!['card','bill','inst','once'].includes(P.seg))P.seg='card';if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(P.calT))delete P.calT;if(typeof P.name!='string')delete P.name;
 let items=[],undoItem=null,undoT,view=0,cv=0,tab='home',editId=null,fType='bill',noteKey='',pf='all',calSel=null,dtl=null;
 const t_=()=>T[P.lang];
 const loc=()=>P.lang=='fa'?'fa-IR-u-ca-gregory':'en-CA';
@@ -757,11 +757,12 @@ const icsDay=d=>iso(d).replace(/-/g,''),icsTxt=x=>String(x).replace(/\\/g,'\\\\'
 // a line longer than 75 bytes continues on the next line, after a space
 const icsFold=l=>{const e=new TextEncoder();let o='',n=0;for(const ch of l){const k=e.encode(ch).length;if(n+k>74){o+='\r\n ';n=1}o+=ch;n+=k}return o};
 const calName=it=>(PREVIEW?t_().calSm:'')+t_().calT(nm(it));
+const calTime=()=>P.calT||'09:00',calMin=()=>{const[h,m]=calTime().split(':');return h*60+ +m}; // the time of the alerts, remembered for the next payment
 function icsEvent(it,days){const i=calFrom(it);if(i<0)return[];const mon=it.t!='once'&&it.u!='w',day=it.md||pd(it.s).getDate();
   const ev=(d,id,more)=>['BEGIN:VEVENT',`UID:jibi-${it.id}${id}@djsoroush.github.io`,'DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'SEQUENCE:'+Math.floor(Date.now()/6e4),
     'DTSTART;VALUE=DATE:'+icsDay(d),'DTEND;VALUE=DATE:'+icsDay(addD(d,1)),'SUMMARY:'+icsTxt(calName(it)),'DESCRIPTION:'+icsTxt(it.ap?t_().apNote+'. '+t_().calD:t_().calD),'TRANSP:TRANSPARENT',...more,
-    // both alerts come at 9 in the morning: some days before, and on the day
-    ...[9-24*days,9].flatMap(h=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsTxt(calName(it)),`TRIGGER:${h<0?'-':''}PT${Math.abs(h)}H`,'END:VALARM']),'END:VEVENT'];
+    // both alerts come at the chosen time: some days before, and on the day
+    ...[-1440*days,0].map(m=>m+calMin()).flatMap(m=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsTxt(calName(it)),`TRIGGER:${m<0?'-':''}PT${Math.floor(Math.abs(m)/60)}H${Math.abs(m)%60?Math.abs(m)%60+'M':''}`,'END:VALARM']),'END:VEVENT'];
   // calendars skip February for a payment on the 29th or 30th, so its last day gets an event of its own (for the next 5 years)
   const short=k=>mon&&day>28&&day<31&&occAt(it,k).getDate()<day,ks=[];for(let k=i;k<cnt(it)&&k<i+(short(i)||mon&&day>28?60:200);k++)ks.push(k);
   const out=ks.filter(k=>short(k)&&!isP(it,k)).flatMap(k=>ev(occAt(it,k),'-'+icsDay(occAt(it,k)),[])),reg=ks.filter(k=>!short(k)),st=reg.findIndex(k=>!isP(it,k));
@@ -776,10 +777,11 @@ function drawCal(){const t=t_(),one=calIts.length==1?calIts[0]:null,d=one&&occAt
   $('calf').innerHTML=`<div class="shh"><h3>${esc(t.calB)}</h3><button type="button" class="gear" data-calx="1" aria-label="${esc(t.closeS)}">${X_}</button></div>
     <div class="cev"><i></i><div>${one?`<b>${esc(calName(one))}</b><small>${esc(fd(d,{weekday:'long',month:'long',day:'numeric'}))}</small><small>${esc(one.t=='once'?t.once:t.freq(one.e||1,one.u))}</small>`:`<b>${esc(t.items(calIts.length))}</b><small>${esc(calIts.map(nm).join(cma()))}</small>`}</div></div>
     <label class="ro"><span>${esc(t.calW)}</span><select id="cal-d">${[1,2,3,5,7].map(n=>`<option value="${n}"${n==calDays?' selected':''}>${esc(t.calN(n))}</option>`).join('')}</select></label>
+    <label class="ro"><span>${esc(t.calAt)}</span><input id="cal-t" type="time" required value="${calTime()}"></label>
     <p class="hint" style="margin:0">${esc(t.calH)}</p><button type="button" class="go" data-calgo="1">${esc(t.calGo)}</button><button type="button" class="lk2" data-calsave="1">${esc(t.calSv)}</button>
     <p class="hint" style="margin:0">${esc(t.calP)}</p>`;$('calsheet').hidden=false}
 function calSave(f){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
-$('calsheet').addEventListener('change',e=>{if(e.target.id=='cal-d')calDays=+e.target.value});
+$('calsheet').addEventListener('change',e=>{if(e.target.id=='cal-d')calDays=+e.target.value;if(e.target.id=='cal-t'){if(e.target.value)P.calT=e.target.value;else e.target.value=calTime();savePrefs()}});
 $('calsheet').addEventListener('click',async e=>{const b=e.target.closest('button');if(e.target.id=='calsheet'||b&&b.dataset.calx){$('calsheet').hidden=true;return}if(!b)return;
   const f=new File([icsFile(calIts,calDays)],'jibi-reminders.ics',{type:'text/calendar'});
   if(b.dataset.calsave){calSave(f);return}

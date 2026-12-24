@@ -92,3 +92,25 @@ test('a new payment can go to the calendar from the form, only when asked', asyn
   await page.locator('#v-pay [data-dt]').first().click(); await page.click('[data-ed]');
   await expect(page.locator('#w-cal')).toBeHidden(); // a saved payment has the button on its own page
 });
+
+test('the alerts come at the chosen time, which is remembered', async ({ open }) => {
+  const { page, saved } = await open({ tab: 'payments', data: { [ITEMS]: [bill()] } });
+  const triggers = async () => (await read(page, async () => {})).text.match(/TRIGGER:.*/g).slice(0, 2).map(x => x.trim());
+  await one(page)();
+  await expect(page.locator('#cal-t')).toHaveValue('09:00');
+  await page.fill('#cal-t', '20:30'); await page.locator('#cal-t').blur();
+  expect(await triggers()).toEqual(['TRIGGER:-PT51H30M', 'TRIGGER:PT20H30M']); // 3 days before, and on the day
+  await page.fill('#cal-t', ''); await page.locator('#cal-t').blur();
+  await expect(page.locator('#cal-t')).toHaveValue('20:30'); // an empty time is not accepted
+  await page.reload(); await one(page)();
+  await expect(page.locator('#cal-t')).toHaveValue('20:30');
+  await page.fill('#cal-t', '00:00'); await page.locator('#cal-t').blur();
+  expect(await triggers()).toEqual(['TRIGGER:-PT72H', 'TRIGGER:PT0H']);
+  expect((await saved('mp-prefs')).calT).toBe('00:00');
+});
+
+test('a damaged saved time falls back to 9 in the morning', async ({ open }) => {
+  const { page } = await open({ tab: 'payments', data: { [ITEMS]: [bill()], 'mp-prefs': { tour: 1, calT: '"><img src=x>' } } });
+  await one(page)();
+  await expect(page.locator('#cal-t')).toHaveValue('09:00');
+});
