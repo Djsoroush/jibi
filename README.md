@@ -25,7 +25,7 @@ Jibi (جیبی, "pocket" in Persian) keeps every payment date in one place. Open
 <p align="center"><img src="screenshots/screens.jpg" alt="Home, Calendar, Payments, Split and Settle up screens" width="100%"></p>
 <p align="center"><img src="screenshots/more.jpg" alt="Welcome tour, Add a payment, the Persian version and light mode" width="85%"></p>
 
-<sub>Screens use sample data, not real payments.</sub>
+<sub><b>Every name and amount in these pictures is invented.</b> Jibi has no server and no accounts: what you enter stays on your own phone, and nobody else can see it, not even me.</sub>
 
 ## ✨ Features
 
@@ -162,6 +162,7 @@ jibi/
 
 - Edit `index.html` and open it in a browser to test. There's no build step.
 - **Test page:** `preview.html` (https://djsoroush.github.io/jibi/preview.html) is the next version with sample data, for trying changes on a real phone before they go live. Nothing is saved there, and it never touches the real app's data. It's the same code as `index.html` with `const PREVIEW=true;`.
+- **Tests:** `npm ci`, then `npx playwright install chromium` and `npm test`. They open the test page in a real browser, with saving turned on, and GitHub runs them on every change.
 - **Receipt reader (Split):** photos are straightened, cropped to the paper and cleaned of shadows on the phone, then read with Tesseract. Screenshots (light or dark mode) and PDFs are detected and handled their own way; scanned PDFs are read like photos. If the numbers don't add up to the receipt total, a second reading method is tried automatically.
 - Push to `main`; GitHub Pages publishes it automatically.
 - README pictures are made from the test page (sample data) at 390×844, 2× scale, with headless Chrome. Retake them whenever the design changes.

@@ -1,0 +1,11 @@
+{
+  "name": "jibi-tests",
+  "private": true,
+  "description": "Only for the automatic tests. The app itself has no build step and no dependencies.",
+  "scripts": {
+    "test": "playwright test --trace off"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0"
+  }
+}
