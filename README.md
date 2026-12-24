@@ -34,7 +34,8 @@ Jibi (جیبی, "pocket" in Persian) keeps every payment date in one place. Open
 - **Red alert:** a payment turns red 1, 2, 3, 5 or 7 days before it's due; you choose
 - **Calendar:** colored dots on due days; tap a day to see its payments
 - **Payments:** what's left to pay this month, by type, and your full list
-- **Calendar reminders (optional):** add one payment or all of them to your phone's own calendar, with an alert some days before and on the due date
+- **Calendar reminders (optional):** add one payment or all of them to your phone's own calendar, with an alert some days before and on the due date, at the time you choose
+- **Works without internet:** after the first visit, Jibi opens and saves changes on the metro or in airplane mode
 
 **Four kinds of payment**
 
@@ -51,7 +52,7 @@ Turn on **Auto pay** for payments taken automatically: they're marked paid on th
 - Take one photo or several, or use a PDF, pasted text or typing
 - Tap who had what, and Jibi works out who pays whom
 - Save groups of friends for next time
-- Receipts are read on the phone; the photo isn't sent anywhere
+- Receipts are read on the phone, even without internet; the photo isn't sent anywhere
 
 **Look and feel**
 - Dark by default, with Light and Auto in Settings
@@ -81,7 +82,7 @@ Always open Jibi from the Home Screen icon: that copy is where your list is save
 
 **Mark as paid:** tap **Mark as paid** on any payment you pay by hand. Tap again to undo.
 
-**Get an alert (optional):** tap a payment, then **Add to my calendar**, or add all of them in **Settings**. Your phone's calendar alerts you at 9 in the morning, 1 to 7 days before (you choose) and on the due date. The calendar doesn't follow Jibi, so if you change or delete a payment, or pay it early, update it there too.
+**Get an alert (optional):** turn on **Add to my calendar** while adding a payment, tap the same button on a saved one, or add all of them in **Settings**. Choose the time and how many days before (1 to 7); a second alert comes on the due date. Your calendar asks you to confirm. Some calendars, like Google's, may use their own alert settings. The calendar doesn't follow Jibi, so if you change or delete a payment, or pay it early, update it there too.
 
 **Edit or delete:** tap a payment, then **Edit** or **Delete** (a 6-second **Undo** appears after deleting). Editing keeps your paid history.
 
@@ -100,15 +101,16 @@ Your list lives only on your phone, so back it up now and then:
 - **This repository holds only the empty app code.** Anyone who opens the link sees a blank app, never your list.
 - **No accounts, no tracking, no analytics, no cookies.**
 - **HTTPS** is enforced by GitHub Pages, so the app can't be changed on its way to your phone.
-- The only outside request is to **Google Fonts** (for the Manrope and Vazirmatn fonts). It never includes your data.
+- **No requests to other sites.** The fonts and the receipt reader are part of Jibi itself.
+- **Jibi can't see your calendar.** It only makes a file, and you confirm each time.
 - **Never enter card numbers, account numbers or passwords.** Jibi doesn't need them; a name like "Everyday credit card" is enough.
 - Commits use GitHub's private `noreply` email address.
 
 ## 🔄 How updates work
 
-- The app loads its newest version from GitHub each time you open it, so updates arrive automatically (GitHub Pages can take up to about 10 minutes).
+- With internet, Jibi opens its newest version each time, so updates arrive automatically (GitHub Pages can take up to about 10 minutes).
+- Without internet, or when the connection takes more than 3 seconds, it opens the copy saved on your phone. The first visit from the Home Screen icon needs internet, to save that copy.
 - Your saved list is stored separately from the app code, so updates never erase it. Every change keeps old data compatible.
-- Jibi needs an internet connection to open (no offline mode yet).
 
 ## 🖼️ Share it
 
@@ -126,8 +128,9 @@ Posters: [English](screenshots/poster.jpg) · [فارسی](screenshots/poster-fa
 | Type | Static web app (Home Screen web app / PWA manifest) |
 | Code | One `index.html`: HTML, CSS and plain JavaScript, no frameworks and no build step |
 | Hosting | GitHub Pages, from the `main` branch, root folder |
-| Storage | `localStorage` on the device: `mp-items-local` (payments) and `mp-prefs` (language, theme, red-alert days), `jibi-splits2` (splits), `jibi-groups` (groups), `jibi-learn` (corrected receipt names); receipt photos are in IndexedDB `jibi` |
-| Fonts | Manrope (English) and Vazirmatn (Persian) from Google Fonts |
+| Storage | `localStorage` on the device: `mp-items-local` (payments) and `mp-prefs` (language, theme, red-alert days, alert time), `jibi-splits2` (splits), `jibi-groups` (groups), `jibi-learn` (corrected receipt names); receipt photos are in IndexedDB `jibi` |
+| Offline | A service worker (`sw.js`) keeps the page and fonts in Cache Storage; the receipt reader is kept there after its first download. The network is tried first, so nobody gets stuck on an old version |
+| Fonts | Manrope (English) and Vazirmatn (Persian), served by Jibi itself |
 | Languages | English (left-to-right) and Persian (right-to-left); dates use the Gregorian calendar in both |
 
 **Saved payment format** (one object per payment):
@@ -154,6 +157,7 @@ Posters: [English](screenshots/poster.jpg) · [فارسی](screenshots/poster-fa
 jibi/
 ├── index.html            the whole app
 ├── preview.html          test page for the next version (sample data, saves nothing)
+├── sw.js                 opens Jibi without internet, and hands calendar files to the iPhone
 ├── manifest.webmanifest  Home Screen name, colors and icons
 ├── icon-180.png          iPhone Home Screen icon
 ├── icon-192.png          app icon
@@ -161,7 +165,8 @@ jibi/
 ├── screenshots/          pictures for this README (sample data) and the posters
 ├── tests/                automatic browser tests, run by GitHub on every change
 ├── tools/                makes the README pictures and posters from the test page
-├── vendor/               receipt reader, served by Jibi itself (nothing is sent to other sites)
+├── vendor/               receipt reader and fonts, served by Jibi itself (nothing is sent to other sites)
+│   ├── fonts/            Manrope and Vazirmatn, with their licenses
 │   ├── ocr/              Tesseract.js 5.1.1 + English and French fast text models
 │   └── pdf/              PDF.js 3.11.174, reads text from PDF receipts
 └── README.md             this file
@@ -180,7 +185,10 @@ jibi/
 ## 📝 Changelog
 
 **2026-12-24**
-- New, optional: add payments to your phone's calendar and get alerts.
+- Jibi opens without internet, and reads receipts without it too.
+- New, optional: add payments to your phone's calendar and get alerts at the time you choose, also while adding a payment.
+- On an iPhone, "Add to calendar" opens the calendar instead of the share menu.
+- The fonts are part of Jibi, so it no longer contacts Google.
 - The countdown moves on by itself when the app stays open for days.
 - Editing a payment keeps its paid history, and a payment due on the 31st stays on the 31st.
 - Turning on auto pay no longer marks late payments as paid.

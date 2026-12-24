@@ -12,9 +12,11 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png?v=2">
 <link rel="icon" href="icon-192.png?v=2">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Vazirmatn:wght@400;600;700;800&display=swap">
 <style>
+@font-face{font-family:Manrope;font-weight:200 800;font-display:swap;src:url(vendor/fonts/manrope-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Manrope;font-weight:200 800;font-display:swap;src:url(vendor/fonts/manrope-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Vazirmatn;font-weight:100 900;font-display:swap;src:url(vendor/fonts/vazirmatn-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:Vazirmatn;font-weight:100 900;font-display:swap;src:url(vendor/fonts/vazirmatn-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#f1f4f6);--mute:light-dark(#5b6672,#a0abb6);--line:light-dark(#dfe3e7,#2b333c);--card:light-dark(#f3f4f6,#1a2027);--lift:light-dark(#fff,#2b343e);--hero:light-dark(#101418,#1f272f);--lnk:light-dark(#2459cf,#8fb1ff);--rtx:light-dark(#d3291e,#ff7a70);--otx:light-dark(#a85a00,#f3a43a);--yel:#ffd84a;--red:#e5372b;--ora:#e8890c;--grn:#1f9d55;
 --c-card:#2f6fed;--c-bill:#f07a1a;--c-inst:#8b5cf6;--c-once:#0f9d8a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}:root[data-theme=auto]{color-scheme:light dark}
@@ -314,7 +316,7 @@ body.flow{padding-bottom:0}body.flow .top,body.flow .pv,body.flow .nav-b,body.fl
 .shh{display:flex;justify-content:space-between;align-items:center;gap:12px}.shh h3{overflow-wrap:anywhere}
 .dt{text-align:center;display:grid;justify-items:center;gap:2px}.dt b{font-size:40px;font-weight:800;letter-spacing:-1px;line-height:1.15}.dt span{color:var(--mute);font-weight:600}.dt button{border:0;background:none;color:var(--lnk);padding:0 12px}.dt button b{color:var(--ink)}
 .lk2,.dl2{border:0;background:none;color:var(--lnk)}.dl2{color:var(--rtx)}
-.ro{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:12px;min-height:56px;font-weight:700;font-size:16px;color:var(--ink)}.ro small{display:block;font-size:14px;color:var(--mute);font-weight:600}.ro+.ro{border-top:1px solid var(--line)}.ro select{width:auto;flex:none}.ro>button{border:0;background:none;padding:0;color:var(--lnk)}
+.ro{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:12px;min-height:56px;font-weight:700;font-size:16px;color:var(--ink)}.ro small{display:block;font-size:14px;color:var(--mute);font-weight:600}.ro+.ro{border-top:1px solid var(--line)}.ro select,.ro input{width:auto;flex:none}.ro>button{border:0;background:none;padding:0;color:var(--lnk)}
 .sg{display:flex;background:var(--card);border-radius:14px;padding:4px}.sg button{flex:1;border:0;background:none;border-radius:11px;font-size:15px;color:var(--mute);padding:0 14px;white-space:nowrap}.sg [aria-pressed=true]{background:var(--lift);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
 label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:var(--mute)}
 input,select{min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);width:100%}
@@ -331,7 +333,8 @@ input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;max-width:1
 .sw input:checked{background:var(--grn)}
 .sw input:checked::after{transform:translateX(20px)}
 :root[dir=rtl] .sw input:checked::after{transform:translateX(-20px)}
-.calb{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px}.calb svg.i{width:20px;height:20px}
+.sws{background:var(--card);border-radius:14px}.sws .sw{background:none}.sws .sw+.sw{border-top:1px solid var(--line);border-radius:0}
+.calb{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px}.calb{border:2px solid var(--tc)}.calb svg.i{width:20px;height:20px;color:var(--tc)}
 .cev{display:grid;grid-template-columns:4px 1fr;gap:12px;background:var(--card);border-radius:14px;padding:14px}.cev>i{background:var(--yel);border-radius:4px}.cev b{display:block;font-size:17px}.cev small{display:block;font-size:14px;color:var(--mute);font-weight:600}
 .hint{font-size:13px;color:var(--mute);margin:-4px 0 0}
 .fb{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:4px}
@@ -349,7 +352,8 @@ input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;max-width:1
     </div>
     <div id="w-rep" class="rep"><span data-t="every">Repeats every</span><input id="f-e" type="number" inputmode="numeric" min="1" max="52" aria-label="Interval"><select id="f-u" aria-label="Unit"></select></div>
     <label id="w-c"><span id="f-cl">Payments left</span><input id="f-c" type="number" inputmode="numeric" min="1" max="520"></label>
-    <label class="sw"><span><span data-t="apT">Auto pay</span><small data-t="apS">Paid automatically on the due date</small></span><input id="f-ap" type="checkbox" role="switch"></label>
+    <div class="sws"><label class="sw"><span><span data-t="apT">Auto pay</span><small data-t="apS">Paid automatically on the due date</small></span><input id="f-ap" type="checkbox" role="switch"></label>
+      <label class="sw" id="w-cal"><span><span data-t="calB">Add to my calendar</span><small data-t="calS">Optional alert before the due date</small></span><input id="f-cal" type="checkbox" role="switch"></label></div>
     <p class="hint" id="f-h"></p>
     <div class="fb"><button type="button" id="f-x" data-t="cancel">Cancel</button><button class="addb" data-t="save">Save</button></div>
   </form>
@@ -460,7 +464,7 @@ bk:'Back up my data',rs:'Restore from backup',bkS:'Everything is saved only on t
 apT:'Auto pay',apS:'Paid automatically on the due date',apNote:'Paid automatically on the due date',
 wkL:'Due in 7 days',leftL:'Left to pay this month',apL:'On auto pay',chartL:'By type',total:'Total',leftS:'Left to pay',paidS:'Paid',leftW:'left',ofT:v=>`of ${v}`,
 setT:'Settings',appT:'Appearance',thD:'Dark',thL:'Light',thA:'Auto',thS:'Auto follows your phone.',langT:'Language',closeS:'Close',nx7:'Next 7 days',dueV:v=>`${v} due`,noWk:'Nothing else in the next 7 days.',aft:'After that',dl:n=>n==1?'day left':'days left',inN:n=>n<0?`${-n} day${n<-1?'s':''} late`:n==0?'Due today':n==1?'Tomorrow':`In ${n} days`,auto:'Auto',whole:'Whole month',noneD:'Nothing due on this day.',totV:v=>`${v} total`,leftP:'left to pay',paidOf:(p,v)=>`${p} paid of ${v}`,all:'All',about:v=>`About ${v} a month`,unpay:'Mark as not paid',isP:n=>`${n} is paid`,isD:n=>`${n} deleted`,chAmt:'Change amount',prevM:'Previous month',nextM:'Next month',
-calB:'Add to my calendar',calAll:'Add all payments to my calendar',calAllS:'Optional: your phone’s calendar will remind you',calT:n=>`${n} is due`,calSm:'SAMPLE: ',calD:'Reminder from Jibi. Mark it as paid in the app.',calW:'Alert me',calN:n=>n==1?'1 day before':`${n} days before`,calH:'You also get an alert on the due date. Both come at 9 in the morning.',calGo:'Add to calendar',calSv:'Or save the calendar file',calP:'The file is made on your phone and has no amounts. If you change or delete a payment, or pay it early, update your calendar too.',calNo:'No upcoming payments to add',
+calB:'Add to my calendar',calS:'Optional alert before the due date',calAll:'Add all payments to my calendar',calAllS:'Optional: your phone’s calendar will remind you',calT:n=>`${n} is due`,calSm:'SAMPLE: ',calD:'Reminder from Jibi. Mark it as paid in the app.',calW:'Alert me',calN:n=>n==1?'1 day before':`${n} days before`,calAt:'Time',calH:'You also get an alert on the due date, at the same time.',calGo:'Add to calendar',calSv:'Or save the calendar file',calP:'Your calendar asks you to confirm. Jibi can’t see or change your calendar, so if you change or delete a payment, or pay it early, update it there too. The file has no amounts. Some calendars, like Google’s, may use their own alert settings.',calNo:'No upcoming payments to add',
 tour:'Welcome tour',tourS:'The short intro from the start',tSkip:'Skip',tGo:'Let’s go',tPrev:'Previous',tNext:'Next',tw:[
 ['Never miss a payment','Cards, bills and installments in one place. *Your next payment is always on top*, with the days left. It turns red when the date is close.'],
 ['Split a bill with one photo','*Take a photo of the receipt.* Jibi reads the items, you pick who had what, and it works out who owes whom.'],
@@ -480,7 +484,7 @@ bk:'پشتیبان‌گیری از اطلاعات',rs:'بازیابی از پش�
 apT:'پرداخت خودکار',apS:'در روز سررسید خودکار پرداخت می‌شود',apNote:'در روز سررسید خودکار پرداخت می‌شود',
 wkL:'سررسید تا ۷ روز',leftL:'مانده این ماه',apL:'پرداخت خودکار',chartL:'به تفکیک نوع',total:'جمع',leftS:'مانده',paidS:'پرداخت‌شده',leftW:'مانده',ofT:v=>`از ${v}`,
 setT:'تنظیمات',appT:'ظاهر',thD:'تیره',thL:'روشن',thA:'خودکار',thS:'خودکار از تنظیم گوشی پیروی می‌کند.',langT:'زبان',closeS:'بستن',nx7:'۷ روز آینده',dueV:v=>`${v} مانده`,noWk:'تا ۷ روز آینده پرداخت دیگری ندارید.',aft:'بعد از آن',dl:()=>'روز مانده',inN:n=>n<0?`${N(-n)} روز عقب‌افتاده`:n==0?'سررسید امروز':n==1?'فردا':`${N(n)} روز دیگر`,auto:'خودکار',whole:'همه ماه',noneD:'این روز پرداختی ندارید.',totV:v=>`جمع ${v}`,leftP:'مانده برای پرداخت',paidOf:(p,v)=>`${p} از ${v} پرداخت شده`,all:'همه',about:v=>`ماهانه حدود ${v}`,unpay:'هنوز پرداخت نشده',isP:n=>`${n} پرداخت شد`,isD:n=>`${n} حذف شد`,chAmt:'تغییر مبلغ',prevM:'ماه قبل',nextM:'ماه بعد',
-calB:'افزودن به تقویم من',calAll:'افزودن همه پرداخت‌ها به تقویم',calAllS:'اختیاری: تقویم گوشی به شما یادآوری می‌کند',calT:n=>`سررسید ${n}`,calSm:'نمونه: ',calD:'یادآوری از جیبی. بعد از پرداخت، آن را در برنامه علامت بزنید.',calW:'به من خبر بده',calN:n=>`${N(n)} روز قبل`,calH:'روز سررسید هم یک هشدار می‌گیرید. هر دو ساعت ۹ صبح می‌آیند.',calGo:'افزودن به تقویم',calSv:'یا ذخیره فایل تقویم',calP:'این فایل روی گوشی شما ساخته می‌شود و مبلغ ندارد. اگر پرداختی را تغییر دادید، زودتر پرداخت کردید یا حذف کردید، تقویم را هم به‌روز کنید.',calNo:'پرداختی در پیش نیست که اضافه شود',
+calB:'افزودن به تقویم من',calS:'هشدار اختیاری قبل از سررسید',calAll:'افزودن همه پرداخت‌ها به تقویم',calAllS:'اختیاری: تقویم گوشی به شما یادآوری می‌کند',calT:n=>`سررسید ${n}`,calSm:'نمونه: ',calD:'یادآوری از جیبی. بعد از پرداخت، آن را در برنامه علامت بزنید.',calW:'به من خبر بده',calN:n=>`${N(n)} روز قبل`,calAt:'ساعت',calH:'روز سررسید هم در همین ساعت یک هشدار می‌گیرید.',calGo:'افزودن به تقویم',calSv:'یا ذخیره فایل تقویم',calP:'تقویم از شما تأیید می‌خواهد. جیبی تقویم شما را نمی‌بیند و تغییر نمی‌دهد؛ پس اگر پرداختی را تغییر دادید، حذف کردید یا زودتر پرداختید، آنجا را هم به‌روز کنید. فایل مبلغ ندارد. بعضی تقویم‌ها، مثل تقویم گوگل، ممکن است تنظیم هشدار خودشان را به کار ببرند.',calNo:'پرداختی در پیش نیست که اضافه شود',
 tour:'آشنایی با جیبی',tourS:'همان معرفی کوتاه شروع برنامه',tSkip:'رد کردن',tGo:'شروع کنیم',tPrev:'قبلی',tNext:'بعدی',tw:[
 ['هیچ پرداختی یادتان نمی‌رود','کارت و قبض و قسط، همه یک‌جا. *پرداخت بعدی همیشه بالای صفحه است* و می‌بینید چند روز وقت دارید. نزدیک سررسید هم قرمز می‌شود.'],
 ['عکس بگیرید، دنگ‌ها معلوم می‌شود','جیبی رسید را می‌خواند. شما فقط بگویید هر چیز مال کی بوده، *حساب‌وکتابش با جیبی.*'],
@@ -494,7 +498,7 @@ let today,cur;
 const setToday=()=>{const n=new Date();today=new Date(n.getFullYear(),n.getMonth(),n.getDate());cur=today.getFullYear()*12+today.getMonth()};setToday();
 let P={lang:'en',rem:3,seg:'card',th:'dark'};
 try{Object.assign(P,JSON.parse(localStorage.getItem('mp-prefs'))||{})}catch(e){}
-if(P.lang!='fa')P.lang='en';if(!['dark','light','auto'].includes(P.th))P.th='dark';if(![1,2,3,5,7].includes(P.rem))P.rem=3;if(!['card','bill','inst','once'].includes(P.seg))P.seg='card';if(typeof P.name!='string')delete P.name;
+if(P.lang!='fa')P.lang='en';if(!['dark','light','auto'].includes(P.th))P.th='dark';if(![1,2,3,5,7].includes(P.rem))P.rem=3;if(!['card','bill','inst','once'].includes(P.seg))P.seg='card';if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(P.calT))delete P.calT;if(typeof P.name!='string')delete P.name;
 let items=[],undoItem=null,undoT,view=0,cv=0,tab='home',editId=null,fType='bill',noteKey='',pf='all',calSel=null,dtl=null;
 const t_=()=>T[P.lang];
 const loc=()=>P.lang=='fa'?'fa-IR-u-ca-gregory':'en-CA';
@@ -631,7 +635,7 @@ function renderDetail(){
   $('df').innerHTML=`<div class="shh"><h3>${esc(nm(it))}</h3><button type="button" class="gear" data-xs="1" aria-label="${esc(t.closeS)}">${X_}</button></div>
     <div class="dt">${it.t=='card'&&x.i>=0?`<button type="button" data-am="${esc(it.id)}" data-i="${x.i}">${a.k=='none'?'+ '+esc(t.addAmt):`<b>${esc(money(a.v))}</b><br>${esc(t.chAmt)}`}</button>`:`<b>${esc(money(a.v))}</b>`}<span>${esc(fd(x.d,{weekday:'long',month:'long',day:'numeric'}))}</span><span>${esc(p?t.paid:t.inN(daysTo(x.d)))}</span>${more.length?`<span>${esc(more.join(cma()))}</span>`:''}${it.c&&it.t!='once'?`<span>${esc(t.of(paidN(it)+before(it),it.c+before(it)))}${cma()}${esc(t.endsOn(fd(occAt(it,it.c-1),{month:'short',year:'numeric'})))}</span>`:''}</div>
     ${x.i<0?'':auto(it,x.i)?`<p class="hint" style="margin:0;text-align:center">${esc(t.apNote)}</p>`:`<button type="button" class="go${p?' off':''}" data-pay="${esc(it.id)}" data-i="${x.i}">${esc(p?t.unpay:t.markPaid)}</button>`}
-    ${calFrom(it)<0?'':`<button type="button" class="calb" data-cal="${esc(it.id)}">${CALI}${esc(t.calB)}</button>`}
+    ${calFrom(it)<0?'':`<button type="button" class="calb tc-${it.t}" data-cal="${esc(it.id)}">${CALI}${esc(t.calB)}</button>`}
     <div class="two"><button type="button" class="lk2" data-ed="${esc(it.id)}">${esc(t.edit)}</button><button type="button" class="dl2" data-del="${esc(it.id)}">${esc(t.del)}</button></div>`;
   sh.hidden=false;
 }
@@ -675,6 +679,7 @@ function openForm(it){
   $('f-d').value=it?shownDate(it):iso(addD(today,7));
   $('f-u').innerHTML='<option value="w"></option><option value="m"></option>'; // the choices must exist before one is picked, or a weekly payment turns monthly
   $('f-e').value=it?it.e||1:1;$('f-u').value=it?it.u:'m';$('f-ap').checked=!!(it&&it.ap);
+  $('w-cal').hidden=!!it;$('f-cal').checked=false; // only for a new payment: a saved one has the button on its own page
   formType(it?it.t:P.seg);
   $('f-c').value=it&&it.c&&it.t!='once'?it.c-paidN(it):'';
   $('sheet').hidden=false;
@@ -742,7 +747,7 @@ $('f').addEventListener('submit',e=>{
     if(ap){if(!old.ap)it.ap0=iso(today);else if(old.ap0)it.ap0=old.ap0}
   }
   if(rep&&cv0!=='')it.c=same?cntFor(it,c):c;
-  P.seg=k;if(pf!='all')pf=k;closeForm();put(it);
+  P.seg=k;if(pf!='all')pf=k;closeForm();put(it);if(!old&&$('f-cal').checked)openCal([it]);
 });
 // ----- add to my calendar: a calendar file made on the phone, so the phone's own calendar gives the alerts
 const CALI='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0"/></svg>';
@@ -752,11 +757,12 @@ const icsDay=d=>iso(d).replace(/-/g,''),icsTxt=x=>String(x).replace(/\\/g,'\\\\'
 // a line longer than 75 bytes continues on the next line, after a space
 const icsFold=l=>{const e=new TextEncoder();let o='',n=0;for(const ch of l){const k=e.encode(ch).length;if(n+k>74){o+='\r\n ';n=1}o+=ch;n+=k}return o};
 const calName=it=>(PREVIEW?t_().calSm:'')+t_().calT(nm(it));
+const calTime=()=>P.calT||'09:00',calMin=()=>{const[h,m]=calTime().split(':');return h*60+ +m}; // the time of the alerts, remembered for the next payment
 function icsEvent(it,days){const i=calFrom(it);if(i<0)return[];const mon=it.t!='once'&&it.u!='w',day=it.md||pd(it.s).getDate();
   const ev=(d,id,more)=>['BEGIN:VEVENT',`UID:jibi-${it.id}${id}@djsoroush.github.io`,'DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'SEQUENCE:'+Math.floor(Date.now()/6e4),
     'DTSTART;VALUE=DATE:'+icsDay(d),'DTEND;VALUE=DATE:'+icsDay(addD(d,1)),'SUMMARY:'+icsTxt(calName(it)),'DESCRIPTION:'+icsTxt(it.ap?t_().apNote+'. '+t_().calD:t_().calD),'TRANSP:TRANSPARENT',...more,
-    // both alerts come at 9 in the morning: some days before, and on the day
-    ...[9-24*days,9].flatMap(h=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsTxt(calName(it)),`TRIGGER:${h<0?'-':''}PT${Math.abs(h)}H`,'END:VALARM']),'END:VEVENT'];
+    // both alerts come at the chosen time: some days before, and on the day
+    ...[-1440*days,0].map(m=>m+calMin()).flatMap(m=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsTxt(calName(it)),`TRIGGER:${m<0?'-':''}PT${Math.floor(Math.abs(m)/60)}H${Math.abs(m)%60?Math.abs(m)%60+'M':''}`,'END:VALARM']),'END:VEVENT'];
   // calendars skip February for a payment on the 29th or 30th, so its last day gets an event of its own (for the next 5 years)
   const short=k=>mon&&day>28&&day<31&&occAt(it,k).getDate()<day,ks=[];for(let k=i;k<cnt(it)&&k<i+(short(i)||mon&&day>28?60:200);k++)ks.push(k);
   const out=ks.filter(k=>short(k)&&!isP(it,k)).flatMap(k=>ev(occAt(it,k),'-'+icsDay(occAt(it,k)),[])),reg=ks.filter(k=>!short(k)),st=reg.findIndex(k=>!isP(it,k));
@@ -771,16 +777,21 @@ function drawCal(){const t=t_(),one=calIts.length==1?calIts[0]:null,d=one&&occAt
   $('calf').innerHTML=`<div class="shh"><h3>${esc(t.calB)}</h3><button type="button" class="gear" data-calx="1" aria-label="${esc(t.closeS)}">${X_}</button></div>
     <div class="cev"><i></i><div>${one?`<b>${esc(calName(one))}</b><small>${esc(fd(d,{weekday:'long',month:'long',day:'numeric'}))}</small><small>${esc(one.t=='once'?t.once:t.freq(one.e||1,one.u))}</small>`:`<b>${esc(t.items(calIts.length))}</b><small>${esc(calIts.map(nm).join(cma()))}</small>`}</div></div>
     <label class="ro"><span>${esc(t.calW)}</span><select id="cal-d">${[1,2,3,5,7].map(n=>`<option value="${n}"${n==calDays?' selected':''}>${esc(t.calN(n))}</option>`).join('')}</select></label>
+    <label class="ro"><span>${esc(t.calAt)}</span><input id="cal-t" type="time" required value="${calTime()}"></label>
     <p class="hint" style="margin:0">${esc(t.calH)}</p><button type="button" class="go" data-calgo="1">${esc(t.calGo)}</button><button type="button" class="lk2" data-calsave="1">${esc(t.calSv)}</button>
     <p class="hint" style="margin:0">${esc(t.calP)}</p>`;$('calsheet').hidden=false}
 function calSave(f){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
-$('calsheet').addEventListener('change',e=>{if(e.target.id=='cal-d')calDays=+e.target.value});
-$('calsheet').addEventListener('click',async e=>{const b=e.target.closest('button');if(e.target.id=='calsheet'||b&&b.dataset.calx){$('calsheet').hidden=true;return}if(!b)return;
+$('calsheet').addEventListener('change',e=>{if(e.target.id=='cal-d')calDays=+e.target.value;if(e.target.id=='cal-t'){if(e.target.value)P.calT=e.target.value;else e.target.value=calTime();savePrefs()}});
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1;
+// An iPhone shows its "Add to Calendar" screen only for a calendar file that has a web address.
+// sw.js answers that address from the phone itself, so nothing is sent anywhere. Without it, the file is opened directly.
+async function calOpen(f){const go=u=>{location.href=u},url=new URL(`${PREVIEW?'preview.html':'calendar'}/jibi-${Date.now().toString(36)}.ics`,location.href).href;
+  try{await caches.delete('jibi-calendar');await(await caches.open('jibi-calendar')).put(url,new Response(f,{headers:{'content-type':'text/calendar; charset=utf-8','content-disposition':'attachment; filename="jibi-reminders.ics"'}}));
+    const r=await fetch(url);if(r.ok&&/calendar/.test(r.headers.get('content-type'))){go(url);return}}catch(e){}
+  const b=URL.createObjectURL(f);go(b);setTimeout(()=>URL.revokeObjectURL(b),6e4)}
+$('calsheet').addEventListener('click',e=>{const b=e.target.closest('button');if(e.target.id=='calsheet'||b&&b.dataset.calx){$('calsheet').hidden=true;return}if(!b)return;
   const f=new File([icsFile(calIts,calDays)],'jibi-reminders.ics',{type:'text/calendar'});
-  if(b.dataset.calsave){calSave(f);return}
-  if(b.dataset.calgo){ // iPhone apps on the Home Screen can't open a file by themselves, so the share menu hands it to the calendar
-    if(/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1)if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(x){if(x&&x.name=='AbortError')return}}
-    calSave(f)}});
+  if(b.dataset.calgo&&IOS)calOpen(f);else if(b.dataset.calgo||b.dataset.calsave)calSave(f)});
 $('calall').onclick=()=>openCal(items);
 // welcome tour: opens once for a new person, and again from Settings
 let tk=0,tFirst=false;
@@ -888,7 +899,7 @@ shareAll:'Share with everyone',details:'Show receipts & edit',hide:'Hide details
 msgYour:n=>`${n}, your share:`,msgSub:'Subtotal',msgTotal:'Your total',msgPaid:'You paid',msgSend:(a,p)=>`👉 Please send ${a} to ${p}. Thanks!`,msgGet:(a,p)=>`👉 You get ${a} from ${p}.`,
 rcN:n=>`${n} receipt${n==1?'':'s'}`,toCollect:'to collect',allSettled:'All settled',total:'Total',newRc:'New receipt',newQ:'Where does this receipt go?',startNew:'Start a new split',addTo:n=>`Add to “${n}”`,moveTo:'Move or join…',joinT:'Join with another receipt in this split',moveT:'Move to another split',moveNew:'Move to a new split',sep:'Separate',sepT:'Make this file its own receipt',foundRc:(n,l)=>`Found ${n} receipts: ${l}. Check each one.`,learnN:'Jibi remembers your changes for next time.',pasteB:'Or paste the receipt’s text (most accurate)',pasteT:'Paste receipt text',pasteH:'On iPhone: open the receipt photo in Photos, tap the Live Text button (lines in a square), then Copy All, and paste here. Or tap the box and choose Scan Text.',pasteGo:'Read text',
 scanB:'Take photos',scanS:'Snap one receipt or several, one photo after another. A long receipt can take 2–3 photos.',pickB:'Choose photos, screenshots or PDFs',takeMore:'Take another photo',addMore:'Add from Photos or Files',moreH:'Keep adding photos: Jibi reads them while you take the next one, and sorts them into receipts by their totals.',contN:n=>`Continue with ${n} file${n==1?'':'s'}`,viewF:'View',retake:'Retake photo',chooseO:'Choose another file',delF:'Delete',rowH:'Tap a photo to see it. 📷 retakes it, 📄 picks another file, × deletes it.',filesB:n=>`Photos (${n})`,filesT:'Receipt photos and files',filesH:'Replace a photo and it’s read again in the same receipt. Delete removes the photo and its items.',phGone:'Photo deleted',noFiles:'No photos (typed in)',addPage:'Add a page to this receipt',photoN:n=>`Photo ${n}`,pasteS:'Paste text',handS:'Type it in',privS:'Receipts are read on your phone. Nothing is uploaded.',yourSplits:'Your splits',
-readingT:'Reading your receipts…',readDone:'Done reading',readingS:'This happens on your phone, so it stays private.',st_wait:'Waiting…',st_prep:'Getting the photo ready…',st_read:p=>`Reading… ${p}%`,st_fail:'Couldn’t read this one. You can type the items in.',st_warn:'Please check the prices on the next screen.',itN:n=>`${n} item${n==1?'':'s'}`,
+readingT:'Reading your receipts…',readDone:'Done reading',readingS:'This happens on your phone, so it stays private.',st_wait:'Waiting…',st_prep:'Getting the photo ready…',st_read:p=>`Reading… ${p}%`,st_fail:'Couldn’t read this one. You can type the items in.',st_net:'Reading receipts needs internet the first time. Connect, and it starts by itself.',st_warn:'Please check the prices on the next screen.',itN:n=>`${n} item${n==1?'':'s'}`,
 goesTo:'Put it in',newSplitC:'A new split',cont:'Continue',contW:'Reading…',typeIn:'Type the items in',untitled:'New split',cancel:'Cancel',
 s1:'Receipt',s2:'People',s3:'Who had what',s4:'Settle up',rcOkT:'Adds up to the receipt total',rcNoTot:'Type the receipt total to double-check',rcBadH:'Tap a price to fix it, or add an item that’s missing.',chkP:'Check this price',noItems:'No items yet',noX:'None',
 addAnother:'Scan another receipt',moreRc:'Move, join or delete',next:'Next',whoT:'Who’s splitting?',recentP:'Add again',whoPaid:'Who paid?',onRcs:'Who was at each place?',onRcsH:'Only these people share that receipt.',addOne:'Add at least one friend',
@@ -908,7 +919,7 @@ shareAll:'ارسال برای همه',details:'رسیدها و ویرایش',hid
 msgYour:n=>`${n}، سهم شما:`,msgSub:'جمع',msgTotal:'جمع سهم شما',msgPaid:'پرداختی شما',msgSend:(a,p)=>`👉 لطفاً ${a} برای ${p} بفرستید. ممنون!`,msgGet:(a,p)=>`👉 ${a} از ${p} می‌گیرید.`,
 rcN:n=>`${N(n)} رسید`,toCollect:'برای دریافت',allSettled:'همه تسویه شد',total:'جمع',newRc:'رسید جدید',newQ:'این رسید کجا برود؟',startNew:'شروع دنگ جدید',addTo:n=>`افزودن به «${n}»`,moveTo:'انتقال یا ادغام…',joinT:'ادغام با رسید دیگر همین دنگ',moveT:'انتقال به دنگ دیگر',moveNew:'انتقال به دنگ جدید',sep:'جدا کردن',sepT:'این فایل یک رسید جداگانه شود',foundRc:(n,l)=>`${N(n)} رسید پیدا شد: ${l}. هر کدام را بررسی کنید.`,learnN:'جیبی تغییرات شما را برای دفعه بعد به خاطر می‌سپارد.',pasteB:'یا متن رسید را بچسبانید (دقیق‌ترین روش)',pasteT:'چسباندن متن رسید',pasteH:'در آیفون: عکس رسید را در Photos باز کنید، دکمه Live Text (خطوط داخل مربع) را بزنید، Copy All را بزنید و اینجا بچسبانید. یا روی کادر بزنید و Scan Text را انتخاب کنید.',pasteGo:'خواندن متن',
 scanB:'عکس گرفتن',scanS:'از یک یا چند رسید، پشت سر هم عکس بگیرید. برای رسید بلند ۲ یا ۳ عکس کافی است.',pickB:'انتخاب عکس، اسکرین‌شات یا PDF',takeMore:'عکس بعدی',addMore:'افزودن از Photos یا Files',moreH:'به عکس گرفتن ادامه دهید: جیبی همزمان عکس‌ها را می‌خواند و بر اساس جمع هر رسید، آن‌ها را جدا می‌کند.',contN:n=>`ادامه با ${N(n)} فایل`,viewF:'دیدن',retake:'عکس دوباره',chooseO:'انتخاب فایل دیگر',delF:'حذف',rowH:'برای دیدن روی عکس بزنید. 📷 عکس دوباره، 📄 فایل دیگر، × حذف.',filesB:n=>`عکس‌ها (${N(n)})`,filesT:'عکس‌ها و فایل‌های رسید',filesH:'اگر عکسی را عوض کنید، دوباره در همان رسید خوانده می‌شود. حذف، عکس و اقلامش را برمی‌دارد.',phGone:'عکس حذف شده',noFiles:'بدون عکس (دستی وارد شده)',addPage:'افزودن صفحه به این رسید',photoN:n=>`عکس ${N(n)}`,pasteS:'چسباندن متن',handS:'وارد کردن دستی',privS:'رسیدها روی گوشی خودتان خوانده می‌شوند. چیزی آپلود نمی‌شود.',yourSplits:'دنگ‌های شما',
-readingT:'در حال خواندن رسیدها…',readDone:'خواندن تمام شد',readingS:'این کار روی گوشی خودتان انجام می‌شود و خصوصی می‌ماند.',st_wait:'در انتظار…',st_prep:'آماده‌سازی عکس…',st_read:p=>`در حال خواندن… ${p}٪`,st_fail:'این یکی خوانده نشد. می‌توانید اقلام را دستی وارد کنید.',st_warn:'لطفاً قیمت‌ها را در صفحه بعد بررسی کنید.',itN:n=>`${N(n)} قلم`,
+readingT:'در حال خواندن رسیدها…',readDone:'خواندن تمام شد',readingS:'این کار روی گوشی خودتان انجام می‌شود و خصوصی می‌ماند.',st_wait:'در انتظار…',st_prep:'آماده‌سازی عکس…',st_read:p=>`در حال خواندن… ${p}٪`,st_fail:'این یکی خوانده نشد. می‌توانید اقلام را دستی وارد کنید.',st_net:'خواندن رسید بار اول به اینترنت نیاز دارد. وصل شوید تا خودش شروع شود.',st_warn:'لطفاً قیمت‌ها را در صفحه بعد بررسی کنید.',itN:n=>`${N(n)} قلم`,
 goesTo:'کجا اضافه شود؟',newSplitC:'دنگ جدید',cont:'ادامه',contW:'در حال خواندن…',typeIn:'وارد کردن دستی اقلام',untitled:'دنگ جدید',cancel:'انصراف',
 s1:'رسید',s2:'افراد',s3:'سهم هر نفر',s4:'تسویه',rcOkT:'با جمع رسید برابر است',rcNoTot:'جمع رسید را وارد کنید تا بررسی شود',rcBadH:'روی قیمت بزنید تا درستش کنید، یا قلم جاافتاده را اضافه کنید.',chkP:'این قیمت را بررسی کنید',noItems:'هنوز قلمی نیست',noX:'هیچ',
 addAnother:'اسکن رسید دیگر',moreRc:'انتقال، ادغام یا حذف',next:'بعدی',whoT:'چه کسانی شریک‌اند؟',recentP:'افزودن دوباره',whoPaid:'چه کسی پرداخت کرد؟',onRcs:'چه کسانی در هر خرید بودند؟',onRcsH:'فقط همین افراد در آن رسید شریک‌اند.',addOne:'حداقل یک دوست اضافه کنید',
@@ -1191,12 +1202,19 @@ function meta(lines,more){const all=lines.concat(more||[]);let store='',date='';
   return{store,date}}
 function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 const VND=p=>new URL('vendor/'+p,location.href).href; // the reader's files are part of Jibi itself: nothing is sent anywhere
+// The reader's files are kept on the phone after their first use, so receipts can be read without internet too.
+async function kept(p){const u=VND(p),c=window.caches?await caches.open('jibi-reader-1').catch(()=>null):null;let r=c&&await c.match(u).catch(()=>null);
+  if(!r){r=await fetch(u);if(!r.ok)throw'net';if(c)await c.put(u,r.clone()).catch(()=>{})}
+  return URL.createObjectURL(await r.blob())}
+const SIMD=()=>{try{return WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,4,1,96,0,0,3,2,1,0,10,6,1,4,0,18,0,11]))}catch(e){return false}};
 let pdfP=null;
-const pdfLib=()=>pdfP||(pdfP=(async()=>{if(!window.pdfjsLib)await loadScript(VND('pdf/pdf.min.js'));pdfjsLib.GlobalWorkerOptions.workerSrc=VND('pdf/pdf.worker.min.js');return pdfjsLib})().catch(e=>{pdfP=null;throw e}));
+const pdfLib=()=>pdfP||(pdfP=(async()=>{if(!window.pdfjsLib)await loadScript(await kept('pdf/pdf.min.js'));pdfjsLib.GlobalWorkerOptions.workerSrc=await kept('pdf/pdf.worker.min.js');return pdfjsLib})().catch(()=>{pdfP=null;throw'net'}));
 let ocrP=null,ocrLog=null;
-const ocrWorker=()=>ocrP||(ocrP=(async()=>{if(!window.Tesseract)await loadScript(VND('ocr/tesseract.min.js'));
-  return Tesseract.createWorker('eng+fra',1,{workerPath:VND('ocr/worker.min.js'),corePath:VND('ocr/'),langPath:VND('ocr/lang'),cachePath:'jibi-ocr-fast',logger:m=>{if(ocrLog)ocrLog(m)}})})().catch(e=>{ocrP=null;throw e}));
-function warmReader(){if(ocrP)return;const go=()=>ocrWorker().catch(()=>{});window.requestIdleCallback?requestIdleCallback(go,{timeout:2000}):setTimeout(go,300)}
+const ocrWorker=()=>ocrP||(ocrP=(async()=>{if(!window.Tesseract)await loadScript(await kept('ocr/tesseract.min.js'));
+  const o={workerPath:await kept('ocr/worker.min.js'),corePath:await kept(`ocr/tesseract-core-${SIMD()?'simd-':''}lstm.wasm.js`)+'#.js',langPath:VND('ocr/lang'),cachePath:'jibi-ocr-fast',logger:m=>{if(ocrLog)ocrLog(m)}};
+  // when a language file can't be downloaded, createWorker never answers: errorHandler is the only sign
+  return new Promise((ok,no)=>{o.errorHandler=no;Tesseract.createWorker('eng+fra',1,o).then(ok,no)})})().catch(()=>{ocrP=null;throw'net'}));
+function warmReader(){if(ocrP)return;const go=()=>ocrWorker().then(pdfLib).catch(()=>{});window.requestIdleCallback?requestIdleCallback(go,{timeout:2000}):setTimeout(go,300)}
 let ocrQ=Promise.resolve(),ocrStop=null; // ocrStop: gives up on a photo that takes too long, so the next one can start
 function ocr(c,psm,pg){const job=ocrQ.then(async()=>{const w=await ocrWorker();ocrLog=m=>{if(m.status=='recognizing text'&&pg)pg(m.progress)};
   try{await w.setParameters({tessedit_pageseg_mode:String(psm)});const r=await Promise.race([w.recognize(c,{},{text:true,blocks:true}),new Promise((_,no)=>{ocrStop=()=>no('stopped')})]);
@@ -1351,16 +1369,18 @@ function addFiles(list,toId){
   const R=spRead;R.done=false;[...list].forEach(f=>R.files.push(mkF(f)));
   if(first){renderSplit();try{scrollTo(0,0)}catch(e){}}else drawRead();
   pump(R)}
-async function readOne(F){const tok=++F.tok;F.st='prep';drawRead();let res=null,st='fail';
+async function readOne(F){const tok=++F.tok;F.st='prep';F.net=0;drawRead();let res=null,st='fail';
   try{const to=new Promise((_,no)=>setTimeout(()=>no('timeout'),F.pdf?60000:90000));
     res=await Promise.race([readReceipt(F.f,(s,q)=>{if(F.tok!=tok)return;if(s=='read'){F.st='read';F.pct=Math.round(q*100)}else if(s=='prep')F.st='prep';drawRead()}),to]);
     st=fits(res.x)?'ok':res.x.items.length?'warn':'fail'}
-  catch(e){if(e=='timeout'&&ocrP){const w=ocrP;ocrP=null;w.then(x=>x.terminate()).catch(()=>{});if(ocrStop)ocrStop()}}
+  catch(e){if(e=='net'&&F.tok==tok)F.net=1;if(e=='timeout'&&ocrP){const w=ocrP;ocrP=null;w.then(x=>x.terminate()).catch(()=>{});if(ocrStop)ocrStop()}}
   if(F.tok==tok){F.res=res;F.st=st}}
 function pump(R){ // reads photos while you keep taking more; two at a time
   while(R.busy<RN){const F=R.files.find(x=>x.st=='wait');if(!F)break;R.busy++;
     readOne(F).then(()=>{R.busy--;if(spRead!==R)return;if(!R.files.some(x=>/wait|prep|read/.test(x.st)))R.done=true;else pump(R);drawRead()})}}
-function rdStatus(R,F){const t=s_();const line=F.st=='wait'?t.st_wait:F.st=='prep'?t.st_prep:F.st=='read'?t.st_read(N(F.pct)):F.st=='fail'?t.st_fail:
+// photos that waited for the reader's first download are read by themselves when the internet is back
+addEventListener('online',()=>{const R=spRead;if(!R)return;const w=R.files.filter(F=>F.net&&F.st=='fail');if(!w.length)return;w.forEach(F=>{F.st='wait'});R.done=false;drawRead();pump(R)});
+function rdStatus(R,F){const t=s_();const line=F.st=='wait'?t.st_wait:F.st=='prep'?t.st_prep:F.st=='read'?t.st_read(N(F.pct)):F.st=='fail'?(F.net?t.st_net:t.st_fail):
     `${F.res.meta.store?F.res.meta.store+' · ':''}${t.itN(F.res.x.items.length)}${F.res.x.total!=null?' · '+c2(F.res.x.total):''}`;
   return`<b>${esc(fName(R,F))}</b><small>${F.st=='ok'?'✓ ':F.st=='warn'?'⚠ ':''}${esc(line)}</small>${F.st=='warn'?`<small class="wn">${esc(t.st_warn)}</small>`:''}
     ${/wait|prep|read/.test(F.st)?`<span class="bar"><i style="width:${F.st=='read'?Math.max(8,F.pct):F.st=='prep'?4:0}%"></i></span>`:''}`}
@@ -1730,6 +1750,9 @@ const h=location.hash.slice(1);calSel=iso(today);tab=h=='calendar'?'cal':h=='pay
 render();
 if(PREVIEW){if(!h)openTour(true)} // the test page saves nothing, so it opens on every visit; a #home link goes past it
 else if(!P.tour){if(items.length||splits.length||groups.length){P.tour=1;savePrefs()}else openTour(true)}
+// keeps a copy of the app on the phone, so it opens without internet (see sw.js)
+if(PREVIEW){document.querySelector('link[rel=manifest]').remove();document.querySelector('meta[name=apple-mobile-web-app-title]').content='Jibi test'} // so the test page can have its own Home Screen icon
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{scope:PREVIEW?'./preview.html':'./',updateViaCache:'none'}).catch(()=>{});
 }
 </script>
 </body>
