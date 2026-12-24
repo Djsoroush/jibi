@@ -128,3 +128,16 @@ net('says so when the reader still needs internet, then reads by itself', async 
   await page.evaluate(() => dispatchEvent(new Event('online')));
   await read(page);
 });
+
+net('an iPhone gets the calendar file from an address on the phone itself, also without internet', async ({ page, site }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'userAgent', { get: () => 'iPhone' }));
+  await site.visit('#payments');
+  await site.off();
+  await page.reload();
+  await page.click('#v-pay [data-dt=a]'); await page.click('[data-cal=a]');
+  const [d] = await Promise.all([page.waitForEvent('download'), page.click('[data-calgo]')]);
+  expect(d.url()).toMatch(/\/calendar\/jibi-\w+\.ics$/);
+  expect(d.suggestedFilename()).toBe('jibi-reminders.ics');
+  expect(require('fs').readFileSync(await d.path(), 'utf8')).toContain('SUMMARY:Rent is due');
+  await expect(page.locator('#calsheet')).toBeVisible(); // Jibi stays open behind it
+});

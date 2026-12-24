@@ -56,15 +56,19 @@ test('all payments go into one file, in Persian too', async ({ open }) => {
   expect(events.map(e => e.summary)).toEqual(['سررسید Rent', 'سررسید ' + long]);
 });
 
-test('on an iPhone the file goes to the share menu', async ({ open }) => {
-  const { page } = await open({ tab: 'payments', data: { [ITEMS]: [bill()] } });
-  await page.evaluate(() => {
-    Object.defineProperty(navigator, 'userAgent', { get: () => 'iPhone' });
-    navigator.canShare = () => true; navigator.share = async x => { window.shared = [x.files[0].name, x.files[0].type]; };
-  });
+// Playwright has no real iPhone: these check that the file is offered the way an iPhone needs it.
+const iphone = page => page.addInitScript(() => {
+  Object.defineProperty(navigator, 'userAgent', { get: () => 'iPhone' });
+  navigator.canShare = () => true; navigator.share = async () => { window.shared = 1; };
+});
+
+test('on an iPhone without the offline copy, the file itself is opened, not the share menu', async ({ page, open }) => {
+  await iphone(page);
+  await open({ tab: 'payments', data: { [ITEMS]: [bill()] } });
   await one(page)();
-  await page.click('[data-calgo]');
-  expect(await page.evaluate(() => window.shared)).toEqual(['jibi-reminders.ics', 'text/calendar']);
+  const [d] = await Promise.all([page.waitForEvent('download'), page.click('[data-calgo]')]);
+  expect(d.url()).toMatch(/^blob:/);
+  expect(await page.evaluate(() => window.shared)).toBeUndefined();
 });
 
 test('events from the test page are marked as a sample', async ({ open }) => {

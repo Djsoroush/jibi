@@ -35,7 +35,9 @@ async function open(fresh, request) {
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const url = e.request.url.split(/[?#]/)[0];
-  if (e.request.mode === 'navigate') {
+  if (url.endsWith('.ics')) { // the calendar file the app has just made (see calOpen in the page)
+    e.respondWith(caches.open('jibi-calendar').then(c => c.match(url)).then(r => r || fetch(e.request)));
+  } else if (e.request.mode === 'navigate') {
     if (url !== PAGE && (test || url !== PAGE + 'index.html')) return;
     const fresh = newest();
     e.waitUntil(fresh.catch(() => {}));
