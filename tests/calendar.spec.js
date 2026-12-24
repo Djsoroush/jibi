@@ -72,3 +72,23 @@ test('events from the test page are marked as a sample', async ({ open }) => {
   const { events } = await read(page, async () => { await page.click('#v-pay [data-dt=s4]'); await page.click('[data-cal=s4]'); });
   expect(events[0].summary).toBe('SAMPLE: Bus pass is due');
 });
+
+test('a new payment can go to the calendar from the form, only when asked', async ({ open }) => {
+  const { page, saved } = await open({ tab: 'payments' });
+  const add = async (name, cal) => {
+    await page.click('#fab');
+    await expect(page.locator('#f-cal')).not.toBeChecked(); // off every time
+    await page.fill('#f-n', name); await page.fill('#f-a', '50'); await page.fill('#f-d', '2027-01-15');
+    if (cal) await page.check('#f-cal');
+    await page.click('#f .addb');
+    await expect(page.locator('#sheet')).toBeHidden();
+  };
+  await add('Water', false);
+  await expect(page.locator('#calsheet')).toBeHidden();
+  const { events } = await read(page, () => add('Power', true));
+  expect(events.map(e => e.summary)).toEqual(['Power is due']);
+  expect((await saved(ITEMS)).map(i => i.n)).toEqual(['Water', 'Power']); // saved even before the calendar is chosen
+  await page.click('[data-calx]');
+  await page.locator('#v-pay [data-dt]').first().click(); await page.click('[data-ed]');
+  await expect(page.locator('#w-cal')).toBeHidden(); // a saved payment has the button on its own page
+});

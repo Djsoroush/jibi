@@ -333,7 +333,8 @@ input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;max-width:1
 .sw input:checked{background:var(--grn)}
 .sw input:checked::after{transform:translateX(20px)}
 :root[dir=rtl] .sw input:checked::after{transform:translateX(-20px)}
-.calb{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px}.calb svg.i{width:20px;height:20px}
+.sws{background:var(--card);border-radius:14px}.sws .sw{background:none}.sws .sw+.sw{border-top:1px solid var(--line);border-radius:0}
+.calb{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px}.calb svg.i{width:20px;height:20px;color:var(--tc)}
 .cev{display:grid;grid-template-columns:4px 1fr;gap:12px;background:var(--card);border-radius:14px;padding:14px}.cev>i{background:var(--yel);border-radius:4px}.cev b{display:block;font-size:17px}.cev small{display:block;font-size:14px;color:var(--mute);font-weight:600}
 .hint{font-size:13px;color:var(--mute);margin:-4px 0 0}
 .fb{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:4px}
@@ -351,7 +352,8 @@ input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;max-width:1
     </div>
     <div id="w-rep" class="rep"><span data-t="every">Repeats every</span><input id="f-e" type="number" inputmode="numeric" min="1" max="52" aria-label="Interval"><select id="f-u" aria-label="Unit"></select></div>
     <label id="w-c"><span id="f-cl">Payments left</span><input id="f-c" type="number" inputmode="numeric" min="1" max="520"></label>
-    <label class="sw"><span><span data-t="apT">Auto pay</span><small data-t="apS">Paid automatically on the due date</small></span><input id="f-ap" type="checkbox" role="switch"></label>
+    <div class="sws"><label class="sw"><span><span data-t="apT">Auto pay</span><small data-t="apS">Paid automatically on the due date</small></span><input id="f-ap" type="checkbox" role="switch"></label>
+      <label class="sw" id="w-cal"><span><span data-t="calB">Add to my calendar</span><small data-t="calS">Optional alert before the due date</small></span><input id="f-cal" type="checkbox" role="switch"></label></div>
     <p class="hint" id="f-h"></p>
     <div class="fb"><button type="button" id="f-x" data-t="cancel">Cancel</button><button class="addb" data-t="save">Save</button></div>
   </form>
@@ -462,7 +464,7 @@ bk:'Back up my data',rs:'Restore from backup',bkS:'Everything is saved only on t
 apT:'Auto pay',apS:'Paid automatically on the due date',apNote:'Paid automatically on the due date',
 wkL:'Due in 7 days',leftL:'Left to pay this month',apL:'On auto pay',chartL:'By type',total:'Total',leftS:'Left to pay',paidS:'Paid',leftW:'left',ofT:v=>`of ${v}`,
 setT:'Settings',appT:'Appearance',thD:'Dark',thL:'Light',thA:'Auto',thS:'Auto follows your phone.',langT:'Language',closeS:'Close',nx7:'Next 7 days',dueV:v=>`${v} due`,noWk:'Nothing else in the next 7 days.',aft:'After that',dl:n=>n==1?'day left':'days left',inN:n=>n<0?`${-n} day${n<-1?'s':''} late`:n==0?'Due today':n==1?'Tomorrow':`In ${n} days`,auto:'Auto',whole:'Whole month',noneD:'Nothing due on this day.',totV:v=>`${v} total`,leftP:'left to pay',paidOf:(p,v)=>`${p} paid of ${v}`,all:'All',about:v=>`About ${v} a month`,unpay:'Mark as not paid',isP:n=>`${n} is paid`,isD:n=>`${n} deleted`,chAmt:'Change amount',prevM:'Previous month',nextM:'Next month',
-calB:'Add to my calendar',calAll:'Add all payments to my calendar',calAllS:'Optional: your phone’s calendar will remind you',calT:n=>`${n} is due`,calSm:'SAMPLE: ',calD:'Reminder from Jibi. Mark it as paid in the app.',calW:'Alert me',calN:n=>n==1?'1 day before':`${n} days before`,calH:'You also get an alert on the due date. Both come at 9 in the morning.',calGo:'Add to calendar',calSv:'Or save the calendar file',calP:'The file is made on your phone and has no amounts. If you change or delete a payment, or pay it early, update your calendar too.',calNo:'No upcoming payments to add',
+calB:'Add to my calendar',calS:'Optional alert before the due date',calAll:'Add all payments to my calendar',calAllS:'Optional: your phone’s calendar will remind you',calT:n=>`${n} is due`,calSm:'SAMPLE: ',calD:'Reminder from Jibi. Mark it as paid in the app.',calW:'Alert me',calN:n=>n==1?'1 day before':`${n} days before`,calH:'You also get an alert on the due date. Both come at 9 in the morning.',calGo:'Add to calendar',calSv:'Or save the calendar file',calP:'The file is made on your phone and has no amounts. If you change or delete a payment, or pay it early, update your calendar too.',calNo:'No upcoming payments to add',
 tour:'Welcome tour',tourS:'The short intro from the start',tSkip:'Skip',tGo:'Let’s go',tPrev:'Previous',tNext:'Next',tw:[
 ['Never miss a payment','Cards, bills and installments in one place. *Your next payment is always on top*, with the days left. It turns red when the date is close.'],
 ['Split a bill with one photo','*Take a photo of the receipt.* Jibi reads the items, you pick who had what, and it works out who owes whom.'],
@@ -482,7 +484,7 @@ bk:'پشتیبان‌گیری از اطلاعات',rs:'بازیابی از پش�
 apT:'پرداخت خودکار',apS:'در روز سررسید خودکار پرداخت می‌شود',apNote:'در روز سررسید خودکار پرداخت می‌شود',
 wkL:'سررسید تا ۷ روز',leftL:'مانده این ماه',apL:'پرداخت خودکار',chartL:'به تفکیک نوع',total:'جمع',leftS:'مانده',paidS:'پرداخت‌شده',leftW:'مانده',ofT:v=>`از ${v}`,
 setT:'تنظیمات',appT:'ظاهر',thD:'تیره',thL:'روشن',thA:'خودکار',thS:'خودکار از تنظیم گوشی پیروی می‌کند.',langT:'زبان',closeS:'بستن',nx7:'۷ روز آینده',dueV:v=>`${v} مانده`,noWk:'تا ۷ روز آینده پرداخت دیگری ندارید.',aft:'بعد از آن',dl:()=>'روز مانده',inN:n=>n<0?`${N(-n)} روز عقب‌افتاده`:n==0?'سررسید امروز':n==1?'فردا':`${N(n)} روز دیگر`,auto:'خودکار',whole:'همه ماه',noneD:'این روز پرداختی ندارید.',totV:v=>`جمع ${v}`,leftP:'مانده برای پرداخت',paidOf:(p,v)=>`${p} از ${v} پرداخت شده`,all:'همه',about:v=>`ماهانه حدود ${v}`,unpay:'هنوز پرداخت نشده',isP:n=>`${n} پرداخت شد`,isD:n=>`${n} حذف شد`,chAmt:'تغییر مبلغ',prevM:'ماه قبل',nextM:'ماه بعد',
-calB:'افزودن به تقویم من',calAll:'افزودن همه پرداخت‌ها به تقویم',calAllS:'اختیاری: تقویم گوشی به شما یادآوری می‌کند',calT:n=>`سررسید ${n}`,calSm:'نمونه: ',calD:'یادآوری از جیبی. بعد از پرداخت، آن را در برنامه علامت بزنید.',calW:'به من خبر بده',calN:n=>`${N(n)} روز قبل`,calH:'روز سررسید هم یک هشدار می‌گیرید. هر دو ساعت ۹ صبح می‌آیند.',calGo:'افزودن به تقویم',calSv:'یا ذخیره فایل تقویم',calP:'این فایل روی گوشی شما ساخته می‌شود و مبلغ ندارد. اگر پرداختی را تغییر دادید، زودتر پرداخت کردید یا حذف کردید، تقویم را هم به‌روز کنید.',calNo:'پرداختی در پیش نیست که اضافه شود',
+calB:'افزودن به تقویم من',calS:'هشدار اختیاری قبل از سررسید',calAll:'افزودن همه پرداخت‌ها به تقویم',calAllS:'اختیاری: تقویم گوشی به شما یادآوری می‌کند',calT:n=>`سررسید ${n}`,calSm:'نمونه: ',calD:'یادآوری از جیبی. بعد از پرداخت، آن را در برنامه علامت بزنید.',calW:'به من خبر بده',calN:n=>`${N(n)} روز قبل`,calH:'روز سررسید هم یک هشدار می‌گیرید. هر دو ساعت ۹ صبح می‌آیند.',calGo:'افزودن به تقویم',calSv:'یا ذخیره فایل تقویم',calP:'این فایل روی گوشی شما ساخته می‌شود و مبلغ ندارد. اگر پرداختی را تغییر دادید، زودتر پرداخت کردید یا حذف کردید، تقویم را هم به‌روز کنید.',calNo:'پرداختی در پیش نیست که اضافه شود',
 tour:'آشنایی با جیبی',tourS:'همان معرفی کوتاه شروع برنامه',tSkip:'رد کردن',tGo:'شروع کنیم',tPrev:'قبلی',tNext:'بعدی',tw:[
 ['هیچ پرداختی یادتان نمی‌رود','کارت و قبض و قسط، همه یک‌جا. *پرداخت بعدی همیشه بالای صفحه است* و می‌بینید چند روز وقت دارید. نزدیک سررسید هم قرمز می‌شود.'],
 ['عکس بگیرید، دنگ‌ها معلوم می‌شود','جیبی رسید را می‌خواند. شما فقط بگویید هر چیز مال کی بوده، *حساب‌وکتابش با جیبی.*'],
@@ -633,7 +635,7 @@ function renderDetail(){
   $('df').innerHTML=`<div class="shh"><h3>${esc(nm(it))}</h3><button type="button" class="gear" data-xs="1" aria-label="${esc(t.closeS)}">${X_}</button></div>
     <div class="dt">${it.t=='card'&&x.i>=0?`<button type="button" data-am="${esc(it.id)}" data-i="${x.i}">${a.k=='none'?'+ '+esc(t.addAmt):`<b>${esc(money(a.v))}</b><br>${esc(t.chAmt)}`}</button>`:`<b>${esc(money(a.v))}</b>`}<span>${esc(fd(x.d,{weekday:'long',month:'long',day:'numeric'}))}</span><span>${esc(p?t.paid:t.inN(daysTo(x.d)))}</span>${more.length?`<span>${esc(more.join(cma()))}</span>`:''}${it.c&&it.t!='once'?`<span>${esc(t.of(paidN(it)+before(it),it.c+before(it)))}${cma()}${esc(t.endsOn(fd(occAt(it,it.c-1),{month:'short',year:'numeric'})))}</span>`:''}</div>
     ${x.i<0?'':auto(it,x.i)?`<p class="hint" style="margin:0;text-align:center">${esc(t.apNote)}</p>`:`<button type="button" class="go${p?' off':''}" data-pay="${esc(it.id)}" data-i="${x.i}">${esc(p?t.unpay:t.markPaid)}</button>`}
-    ${calFrom(it)<0?'':`<button type="button" class="calb" data-cal="${esc(it.id)}">${CALI}${esc(t.calB)}</button>`}
+    ${calFrom(it)<0?'':`<button type="button" class="calb tc-${it.t}" data-cal="${esc(it.id)}">${CALI}${esc(t.calB)}</button>`}
     <div class="two"><button type="button" class="lk2" data-ed="${esc(it.id)}">${esc(t.edit)}</button><button type="button" class="dl2" data-del="${esc(it.id)}">${esc(t.del)}</button></div>`;
   sh.hidden=false;
 }
@@ -677,6 +679,7 @@ function openForm(it){
   $('f-d').value=it?shownDate(it):iso(addD(today,7));
   $('f-u').innerHTML='<option value="w"></option><option value="m"></option>'; // the choices must exist before one is picked, or a weekly payment turns monthly
   $('f-e').value=it?it.e||1:1;$('f-u').value=it?it.u:'m';$('f-ap').checked=!!(it&&it.ap);
+  $('w-cal').hidden=!!it;$('f-cal').checked=false; // only for a new payment: a saved one has the button on its own page
   formType(it?it.t:P.seg);
   $('f-c').value=it&&it.c&&it.t!='once'?it.c-paidN(it):'';
   $('sheet').hidden=false;
@@ -744,7 +747,7 @@ $('f').addEventListener('submit',e=>{
     if(ap){if(!old.ap)it.ap0=iso(today);else if(old.ap0)it.ap0=old.ap0}
   }
   if(rep&&cv0!=='')it.c=same?cntFor(it,c):c;
-  P.seg=k;if(pf!='all')pf=k;closeForm();put(it);
+  P.seg=k;if(pf!='all')pf=k;closeForm();put(it);if(!old&&$('f-cal').checked)openCal([it]);
 });
 // ----- add to my calendar: a calendar file made on the phone, so the phone's own calendar gives the alerts
 const CALI='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0"/></svg>';
