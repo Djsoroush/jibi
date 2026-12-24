@@ -17,6 +17,21 @@ const CSS = `*{box-sizing:border-box;margin:0}body{background:#ffd84a;color:#101
 b.bl{color:#3d7bff;font-weight:800}`;
 const phone = (s, w, st = '') => `<div class="ph" style="--w:${w}px;--top:${s.top};${st}"><div><img src="${s.src}"></div><i></i></div>`;
 
+const RECEIPT = `        EPICERIE EXEMPLE
+
+LAIT 2L               4.59
+FROMAGE CHEDDAR       7.99
+RABAIS                2.00-
+EAU GAZEUSE           3.49 FP
+CONSIGNE              0.10
+PAIN CROUTE           3.29
+
+SOUS-TOTAL           17.46
+TPS 5%                0.17
+TVQ 9.975%            0.35
+TOTAL                17.98
+2026-12-20 14:22`;
+
 (async () => {
   const server = spawn(process.execPath, [path.join(root, 'tests/server.js')], { stdio: 'ignore' });
   const browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM } : {});
@@ -53,6 +68,23 @@ const phone = (s, w, st = '') => `<div class="ph" style="--w:${w}px;--top:${s.to
       [await screen(23, { tab: 'split' }, p => p.click('[data-sp-open]')), 'Settle up']], 378, 30));
     await make('more.jpg', 1800, 1042, row([[await screen(23, { tab: 'tour' }, p => p.clock.runFor(5600)), 'Welcome tour'], [await screen(23, {}, p => p.click('#fab')), 'Add a payment'],
       [await screen(23, { lang: 'fa' }), 'فارسی'], [await screen(23, { theme: 'light' }), 'Light mode']], 380, 30));
+
+    // One invented French receipt, from the photo to who pays whom
+    const rp = await browser.newPage({ viewport: { width: 390, height: 825 }, deviceScaleFactor: 2 });
+    await rp.setContent(`<body style="margin:0;background:#4b4f55"><pre style="margin:92px 14px;padding:26px 16px;background:#fdfdfb;font:15.5px/1.75 monospace;transform:rotate(-1deg)">${RECEIPT}</pre>`);
+    const buffer = await rp.screenshot(); await rp.close();
+    const read = async (p, to) => {
+      await p.clock.resume(); await p.setInputFiles('#sp-file', { name: 'receipt.png', mimeType: 'image/png', buffer });
+      await p.click('#sp-rgo:not([disabled])', { timeout: 60000 }); await p.click('[data-xtog]');
+      if (to === 'read') return;
+      await p.click('[data-rcnext]'); await p.click('[data-grp="0"]'); await p.click('[data-mode=it]');
+      for (const [who, what] of [['You', 'LAIT'], ['Ali', 'EAU'], ['Sara', 'PAIN']]) { await p.locator('[data-brush]', { hasText: who }).click(); await p.locator('[data-tap]', { hasText: what }).click(); }
+      await p.click('[data-eqrest]');
+      if (to === 'settle') await p.click('#v-split [data-step=sum]');
+    };
+    const S = to => screen(23, { tab: 'split' }, p => read(p, to));
+    await make('split.jpg', 1800, 1042, row([[{ src: 'data:image/png;base64,' + buffer.toString('base64'), top: '#4b4f55' }, '1. Take a photo'], [await S('read'), '2. Jibi reads it'],
+      [await S('who'), '3. Tap who had what'], [await S('settle'), '4. Settle up']], 380, 30));
 
     await make('banner.jpg', 1600, 760, `<div style="position:absolute;left:96px;top:150px"><div class="lg" style="font-size:56px"><img src="${ICON}" width="92" style="border-radius:24px">Jibi <small style="font-size:42px">جیبی</small></div>
       <h1 style="font-size:98px;line-height:1.08;letter-spacing:-3px;font-weight:800;margin-top:40px">Never miss<br>a <b class="bl">payment.</b></h1><p style="font-size:29px;line-height:1.45;font-weight:600;opacity:.75;margin-top:28px">Reminders for cards, bills and installments.<br>Easy bill splitting with friends.</p>

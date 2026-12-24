@@ -1,0 +1,34 @@
+# Changelog
+
+**2026-12-24**
+- Split: a corrected item name is remembered however you leave the item, not only with **Done**.
+- Jibi opens without internet, and reads receipts without it too.
+- New, optional: add payments to your phone's calendar and get alerts at the time you choose, also while adding a payment.
+- On an iPhone, "Add to calendar" opens the calendar instead of the share menu.
+- The fonts are part of Jibi, so it no longer contacts Google.
+- On an iPhone, the date, time and menu boxes line up with the other fields.
+- The countdown moves on by itself when the app stays open for days.
+- Editing a payment keeps its paid history, and a payment due on the 31st stays on the 31st.
+- Turning on auto pay no longer marks late payments as paid.
+- Split: a "Paid back" tick only covers the amount it was given for, and moving a receipt keeps the person who paid.
+- Backup files are checked before they're used, and Jibi warns you if the phone's storage is full.
+- A receipt photo that gets stuck no longer blocks the next one.
+- Automatic tests, and clearly invented sample data everywhere.
+
+**2026-12-22**
+- Welcome tour in English and Persian, also in Settings.
+- New icon and logo: a paid receipt with a blue check mark on yellow.
+- New design for every screen, dark by default, with a Settings sheet.
+- Split: read receipts on the phone, share costs, save groups.
+- Backup includes splits and groups; old receipt photos can be deleted.
+- Fixed: editing a payment that repeats every N weeks no longer changes it to months.
+
+**2026-12-19**
+- Credit card amounts now count only for their own due date (no carry-over estimates); first README pictures.
+- Chart: month switcher (‹ ›) and paid vs. left to pay (center amount, faded paid parts, progress bar).
+- Auto pay switch for each payment.
+- Credit cards: amount entered per statement, with ≈ estimates from the last amount.
+- A color for each payment type everywhere.
+- New Home screen: next-payment card, quick totals, "By type" chart, one "Coming up" entry per payment.
+- Logo and name in the header; red Home icon; zoom disabled on phones.
+- First version: cards, bills, installments and one-time payments; repeat every N weeks or months; calendar; sticky closest-deadline bar; English/Persian; backup and restore; pocket app icon.

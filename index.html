@@ -1607,9 +1607,10 @@ function startNew(){const g={id:uid(),name:'',mode:'eq',people:newPeople(),recei
 function gUpd(fn){const g=cur_();if(!g)return;fn(g,rc_());saveSplits();renderSplit()}
 function newReceipt(g,like){const r={id:uid(),store:'',date:like?like.date:iso(today),payer:like?like.payer:'me',ppl:like?like.ppl.slice():g.people.map(p=>p.id),items:[],extras:[],files:[],total:null};g.receipts.push(r);return r}
 
-function dropEmpty(){const r=rc_();if(r&&spEd){r.items=r.items.filter(i=>i.id!=spEd||i.n.trim()||i.p);saveSplits()}}
-function closeEd(){const r=rc_(),it=r&&r.items.find(i=>i.id==spEd);if(it){if(it.check&&it.p){delete it.check;delete it.why;delete it.was;delete it.wn}
-    if(it.n0&&it.n.trim()&&it.n!=it.n0){teach(it.n0,'nm',it.n.trim());it.n0=it.n}} // a corrected name is remembered for the next receipt
+// every way out of an item goes through here: a corrected name is remembered for the next receipt, and an empty item goes away
+function dropEmpty(){const r=rc_();if(r&&spEd){const it=r.items.find(i=>i.id==spEd);if(it&&it.n0&&it.n.trim()&&it.n!=it.n0){teach(it.n0,'nm',it.n.trim());it.n0=it.n}
+  r.items=r.items.filter(i=>i.id!=spEd||i.n.trim()||i.p);saveSplits()}}
+function closeEd(){const r=rc_(),it=r&&r.items.find(i=>i.id==spEd);if(it){if(it.check&&it.p){delete it.check;delete it.why;delete it.was;delete it.wn}}
   dropEmpty();spEd=null;saveSplits();renderSplit()}
 function removePerson(g,id){g.people=g.people.filter(p=>p.id!=id);g.receipts.forEach(r=>{r.ppl=r.ppl.filter(x=>x!=id);if(!r.ppl.length)r.ppl=['me'];r.items.forEach(i=>{if(i.w)delete i.w[id]});if(r.payer==id)r.payer='me'});g.settled={};if(g.people.length<2&&spStep=='sum')spStep='as'}
 function leaveSplit(){const g=cur_();dropEmpty();spEd=null;spSheet=null;if(g&&!g.receipts.some(x=>x.items.length||x.extras.length)){splits=splits.filter(s=>s!==g);saveSplits()}spId=null;rcId=null;spMsg='';renderSplit();try{scrollTo(0,0)}catch(e){}}
