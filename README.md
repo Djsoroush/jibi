@@ -82,7 +82,7 @@ Always open Jibi from the Home Screen icon: that copy is where your list is save
 
 **Mark as paid:** tap **Mark as paid** on any payment you pay by hand. Tap again to undo.
 
-**Get an alert (optional):** turn on **Add to my calendar** while adding a payment, tap the same button on a saved one, or add all of them in **Settings**. Choose the time and how many days before (1 to 7); a second alert comes on the due date. Your calendar asks you to confirm. Some calendars, like Google's, may use their own alert settings. The calendar doesn't follow Jibi, so if you change or delete a payment, or pay it early, update it there too.
+**Get an alert (optional):** turn on **Add to my calendar** while adding a payment, tap the same button on a saved one, or add all of them in **Settings**. Choose how many days before (1 to 7); a second alert comes on the due date. Alerts come at 09:00 unless you tap **Change**. An iPhone shows the event and asks you to confirm; on a computer or an Android phone, open the downloaded file to add it. Some calendars, like Google's, may use their own alert settings. The calendar doesn't follow Jibi, so if you change or delete a payment, or pay it early, update it there too.
 
 **Edit or delete:** tap a payment, then **Edit** or **Delete** (a 6-second **Undo** appears after deleting). Editing keeps your paid history.
 
@@ -189,6 +189,7 @@ jibi/
 - New, optional: add payments to your phone's calendar and get alerts at the time you choose, also while adding a payment.
 - On an iPhone, "Add to calendar" opens the calendar instead of the share menu.
 - The fonts are part of Jibi, so it no longer contacts Google.
+- On an iPhone, the date, time and menu boxes line up with the other fields.
 - The countdown moves on by itself when the app stays open for days.
 - Editing a payment keeps its paid history, and a payment due on the 31st stays on the 31st.
 - Turning on auto pay no longer marks late payments as paid.

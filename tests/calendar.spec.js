@@ -5,7 +5,7 @@ const { test, expect, ITEMS, bill } = require('./helpers');
 const read = async (page, open) => {
   const ICAL = (await import('ical.js')).default;
   await open();
-  const [d] = await Promise.all([page.waitForEvent('download'), page.click('[data-calsave]')]);
+  const [d] = await Promise.all([page.waitForEvent('download'), page.click('[data-calgo]')]);
   const text = fs.readFileSync(await d.path(), 'utf8');
   for (const l of text.split('\r\n')) expect(Buffer.byteLength(l)).toBeLessThanOrEqual(75);
   expect(text.replace(/\r\n/g, '')).not.toMatch(/[\r\n]/);
@@ -101,13 +101,17 @@ test('the alerts come at the chosen time, which is remembered', async ({ open })
   const { page, saved } = await open({ tab: 'payments', data: { [ITEMS]: [bill()] } });
   const triggers = async () => (await read(page, async () => {})).text.match(/TRIGGER:.*/g).slice(0, 2).map(x => x.trim());
   await one(page)();
+  await expect(page.locator('#cal-q')).toContainText('Alerts at 09:00');
+  await expect(page.locator('#cal-t')).toBeHidden();
+  await page.click('[data-calt]');
   await expect(page.locator('#cal-t')).toHaveValue('09:00');
   await page.fill('#cal-t', '20:30'); await page.locator('#cal-t').blur();
   expect(await triggers()).toEqual(['TRIGGER:-PT51H30M', 'TRIGGER:PT20H30M']); // 3 days before, and on the day
   await page.fill('#cal-t', ''); await page.locator('#cal-t').blur();
   await expect(page.locator('#cal-t')).toHaveValue('20:30'); // an empty time is not accepted
   await page.reload(); await one(page)();
-  await expect(page.locator('#cal-t')).toHaveValue('20:30');
+  await expect(page.locator('#cal-q')).toContainText('Alerts at 20:30');
+  await page.click('[data-calt]');
   await page.fill('#cal-t', '00:00'); await page.locator('#cal-t').blur();
   expect(await triggers()).toEqual(['TRIGGER:-PT72H', 'TRIGGER:PT0H']);
   expect((await saved('mp-prefs')).calT).toBe('00:00');
@@ -117,4 +121,13 @@ test('a damaged saved time falls back to 9 in the morning', async ({ open }) => 
   const { page } = await open({ tab: 'payments', data: { [ITEMS]: [bill()], 'mp-prefs': { tour: 1, calT: '"><img src=x>' } } });
   await one(page)();
   await expect(page.locator('#cal-t')).toHaveValue('09:00');
+});
+
+test('only computers and Android phones are told to open the downloaded file', async ({ page, open }) => {
+  await open({ tab: 'payments', data: { [ITEMS]: [bill()] } });
+  await one(page)();
+  await expect(page.locator('#calsheet')).toContainText('Open the downloaded file');
+  await iphone(page); await page.reload(); await one(page)();
+  await expect(page.locator('#calsheet')).not.toContainText('Open the downloaded file');
+  await expect(page.locator('[data-calsave]')).toBeVisible();
 });
