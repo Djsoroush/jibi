@@ -7,6 +7,7 @@
     "pictures": "node tools/pictures.js"
   },
   "devDependencies": {
-    "@playwright/test": "^1.56.0"
+    "@playwright/test": "^1.56.0",
+    "ical.js": "^2.2.1"
   }
 }

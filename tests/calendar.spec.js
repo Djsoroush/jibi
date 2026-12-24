@@ -1,0 +1,74 @@
+const fs = require('fs');
+const { test, expect, ITEMS, bill } = require('./helpers');
+
+// Opens the calendar sheet, saves the file and reads it back with a real calendar library.
+const read = async (page, open) => {
+  const ICAL = (await import('ical.js')).default;
+  await open();
+  const [d] = await Promise.all([page.waitForEvent('download'), page.click('[data-calsave]')]);
+  const text = fs.readFileSync(await d.path(), 'utf8');
+  for (const l of text.split('\r\n')) expect(Buffer.byteLength(l)).toBeLessThanOrEqual(75);
+  expect(text.replace(/\r\n/g, '')).not.toMatch(/[\r\n]/);
+  const events = new ICAL.Component(ICAL.parse(text)).getAllSubcomponents('vevent').map(v => new ICAL.Event(v));
+  return { text, events, dates: (e, n) => {
+    if (!e.isRecurring()) return [e.startDate.toString()];
+    const it = e.iterator(), out = [];
+    for (let x; out.length < n && (x = it.next());) out.push(x.toString());
+    return out;
+  } };
+};
+const one = page => async () => { await page.click('#v-pay [data-dt=a]'); await page.click('[data-cal=a]'); };
+
+test('a monthly bill repeats, with two alerts at 9 in the morning, and shows no amount', async ({ open }) => {
+  const { page } = await open({ tab: 'payments', data: { [ITEMS]: [bill()] } });
+  const { text, events, dates } = await read(page, async () => { await one(page)(); await page.selectOption('#cal-d', '2'); });
+  expect(events[0].summary).toBe('Rent is due');
+  expect(dates(events[0], 3)).toEqual(['2026-12-29', '2027-01-29', '2027-03-29']); // February has its own event
+  expect(text.match(/TRIGGER:.*/g).slice(0, 2).map(x => x.trim())).toEqual(['TRIGGER:-PT39H', 'TRIGGER:PT9H']); // 2 days before at 9:00, and on the day at 9:00
+  expect(text).not.toContain('1000');
+});
+
+// The calendar must show the same dates as Jibi, also for short months, paid-ahead months and the last payment.
+const cases = {
+  'the 31st': [{ s: '2026-12-31' }, ['2026-12-31', '2027-01-31', '2027-02-28', '2027-03-31', '2027-04-30']],
+  'the 30th': [{ s: '2026-12-30' }, ['2026-12-30', '2027-01-30', '2027-02-28', '2027-03-30', '2027-04-30']],
+  '3 installments across February': [{ t: 'inst', s: '2027-01-30', c: 3 }, ['2027-01-30', '2027-02-28', '2027-03-30']],
+  'starting in a short February': [{ s: '2026-12-30', p: [0, 1] }, ['2027-02-28', '2027-03-30', '2027-04-30']],
+  'every 2 weeks': [{ s: '2026-12-11', e: 2, u: 'w' }, ['2026-12-25', '2027-01-08', '2027-01-22']],
+  'the last 2 installments': [{ t: 'inst', s: '2026-10-15', c: 5, p: [0, 1, 2] }, ['2027-01-15', '2027-02-15']],
+  'a month paid ahead': [{ s: '2026-12-28', p: [1] }, ['2026-12-28', '2027-02-28', '2027-03-28']],
+  'one time': [{ t: 'once', s: '2027-01-05' }, ['2027-01-05']],
+};
+for (const name in cases)
+  test(`calendar dates: ${name}`, async ({ open }) => {
+    const [o, want] = cases[name], { page } = await open({ tab: 'payments', data: { [ITEMS]: [bill(o)] } });
+    const { events, dates } = await read(page, one(page));
+    const all = /^3 inst|last 2|one time/.test(name);
+    const got = events.flatMap(e => dates(e, all ? 99 : want.length)).sort();
+    expect(all ? got : got.slice(0, want.length)).toEqual(want);
+  });
+
+test('all payments go into one file, in Persian too', async ({ open }) => {
+  const long = 'قبض برق, گاز; و اینترنت خانه با یک نام خیلی طولانی';
+  const { page } = await open({ data: { [ITEMS]: [bill({ s: '2026-12-27' }), bill({ id: 'b', s: '2026-12-28', n: long }), bill({ id: 'c', t: 'once', s: '2026-12-01', p: [0] })] } });
+  await page.click('#gear'); await page.click('#b-fa');
+  const { events } = await read(page, () => page.click('#calall'));
+  expect(events.map(e => e.summary)).toEqual(['سررسید Rent', 'سررسید ' + long]);
+});
+
+test('on an iPhone the file goes to the share menu', async ({ open }) => {
+  const { page } = await open({ tab: 'payments', data: { [ITEMS]: [bill()] } });
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'userAgent', { get: () => 'iPhone' });
+    navigator.canShare = () => true; navigator.share = async x => { window.shared = [x.files[0].name, x.files[0].type]; };
+  });
+  await one(page)();
+  await page.click('[data-calgo]');
+  expect(await page.evaluate(() => window.shared)).toEqual(['jibi-reminders.ics', 'text/calendar']);
+});
+
+test('events from the test page are marked as a sample', async ({ open }) => {
+  const { page } = await open({ file: 'preview.html', tab: 'payments' });
+  const { events } = await read(page, async () => { await page.click('#v-pay [data-dt=s4]'); await page.click('[data-cal=s4]'); });
+  expect(events[0].summary).toBe('SAMPLE: Bus pass is due');
+});

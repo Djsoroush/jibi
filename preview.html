@@ -331,6 +331,8 @@ input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;max-width:1
 .sw input:checked{background:var(--grn)}
 .sw input:checked::after{transform:translateX(20px)}
 :root[dir=rtl] .sw input:checked::after{transform:translateX(-20px)}
+.calb{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px}.calb svg.i{width:20px;height:20px}
+.cev{display:grid;grid-template-columns:4px 1fr;gap:12px;background:var(--card);border-radius:14px;padding:14px}.cev>i{background:var(--yel);border-radius:4px}.cev b{display:block;font-size:17px}.cev small{display:block;font-size:14px;color:var(--mute);font-weight:600}
 .hint{font-size:13px;color:var(--mute);margin:-4px 0 0}
 .fb{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:4px}
 .toast{position:fixed;bottom:calc(96px + env(safe-area-inset-bottom));inset-inline:0;margin:auto;width:max-content;max-width:92vw;background:var(--ink);color:var(--bg);border-radius:14px;padding:6px 6px 6px 16px;display:flex;gap:12px;align-items:center;z-index:10}
@@ -360,11 +362,13 @@ input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;max-width:1
   <label class="ro"><span data-t="redL">Show in red when due within</span><select id="rem"></select></label>
   <div class="ro"><button type="button" id="bk" data-t="bk">Back up my data</button></div>
   <div class="ro" style="min-height:0"><label class="rsb"><span data-t="rs">Restore from backup</span><input id="rs" type="file" accept="application/json,.json"></label></div>
+  <div class="ro"><button type="button" id="calall" style="text-align:start"><span data-t="calAll">Add all payments to my calendar</span><small data-t="calAllS"></small></button></div>
   <div class="ro"><button type="button" id="tshow" style="text-align:start"><span data-t="tour">Welcome tour</span><small data-t="tourS"></small></button></div>
   <div class="ro"><button type="button" id="cl" style="text-align:start"><span data-t="clT">Delete old receipt photos</span><small id="cl-s"></small></button></div></div>
   <p class="hint" style="margin:0"><span data-t="bkS"></span> <span data-t="foot"></span></p>
 </form></div>
 <div class="sheet" id="clsheet" hidden><form id="clf" role="dialog" aria-modal="true" onsubmit="return false"></form></div>
+<div class="sheet" id="calsheet" hidden><form id="calf" role="dialog" aria-modal="true" onsubmit="return false"></form></div>
 <div class="sheet" id="asheet" hidden>
   <form id="af" novalidate>
     <h3 data-t="stmtT">Statement amount</h3>
@@ -456,6 +460,7 @@ bk:'Back up my data',rs:'Restore from backup',bkS:'Everything is saved only on t
 apT:'Auto pay',apS:'Paid automatically on the due date',apNote:'Paid automatically on the due date',
 wkL:'Due in 7 days',leftL:'Left to pay this month',apL:'On auto pay',chartL:'By type',total:'Total',leftS:'Left to pay',paidS:'Paid',leftW:'left',ofT:v=>`of ${v}`,
 setT:'Settings',appT:'Appearance',thD:'Dark',thL:'Light',thA:'Auto',thS:'Auto follows your phone.',langT:'Language',closeS:'Close',nx7:'Next 7 days',dueV:v=>`${v} due`,noWk:'Nothing else in the next 7 days.',aft:'After that',dl:n=>n==1?'day left':'days left',inN:n=>n<0?`${-n} day${n<-1?'s':''} late`:n==0?'Due today':n==1?'Tomorrow':`In ${n} days`,auto:'Auto',whole:'Whole month',noneD:'Nothing due on this day.',totV:v=>`${v} total`,leftP:'left to pay',paidOf:(p,v)=>`${p} paid of ${v}`,all:'All',about:v=>`About ${v} a month`,unpay:'Mark as not paid',isP:n=>`${n} is paid`,isD:n=>`${n} deleted`,chAmt:'Change amount',prevM:'Previous month',nextM:'Next month',
+calB:'Add to my calendar',calAll:'Add all payments to my calendar',calAllS:'Your phone’s calendar will remind you',calT:n=>`${n} is due`,calSm:'SAMPLE: ',calD:'Reminder from Jibi. Mark it as paid in the app.',calW:'Alert me',calN:n=>n==1?'1 day before':`${n} days before`,calH:'You also get an alert on the due date. Both come at 9 in the morning.',calGo:'Add to calendar',calSv:'Or save the calendar file',calP:'The file is made on your phone and has no amounts. If you change or delete a payment, or pay it early, update your calendar too.',calNo:'No upcoming payments to add',
 tour:'Welcome tour',tourS:'The short intro from the start',tSkip:'Skip',tGo:'Let’s go',tPrev:'Previous',tNext:'Next',tw:[
 ['Never miss a payment','Cards, bills and installments in one place. *Your next payment is always on top*, with the days left. It turns red when the date is close.'],
 ['Split a bill with one photo','*Take a photo of the receipt.* Jibi reads the items, you pick who had what, and it works out who owes whom.'],
@@ -475,6 +480,7 @@ bk:'پشتیبان‌گیری از اطلاعات',rs:'بازیابی از پش�
 apT:'پرداخت خودکار',apS:'در روز سررسید خودکار پرداخت می‌شود',apNote:'در روز سررسید خودکار پرداخت می‌شود',
 wkL:'سررسید تا ۷ روز',leftL:'مانده این ماه',apL:'پرداخت خودکار',chartL:'به تفکیک نوع',total:'جمع',leftS:'مانده',paidS:'پرداخت‌شده',leftW:'مانده',ofT:v=>`از ${v}`,
 setT:'تنظیمات',appT:'ظاهر',thD:'تیره',thL:'روشن',thA:'خودکار',thS:'خودکار از تنظیم گوشی پیروی می‌کند.',langT:'زبان',closeS:'بستن',nx7:'۷ روز آینده',dueV:v=>`${v} مانده`,noWk:'تا ۷ روز آینده پرداخت دیگری ندارید.',aft:'بعد از آن',dl:()=>'روز مانده',inN:n=>n<0?`${N(-n)} روز عقب‌افتاده`:n==0?'سررسید امروز':n==1?'فردا':`${N(n)} روز دیگر`,auto:'خودکار',whole:'همه ماه',noneD:'این روز پرداختی ندارید.',totV:v=>`جمع ${v}`,leftP:'مانده برای پرداخت',paidOf:(p,v)=>`${p} از ${v} پرداخت شده`,all:'همه',about:v=>`ماهانه حدود ${v}`,unpay:'هنوز پرداخت نشده',isP:n=>`${n} پرداخت شد`,isD:n=>`${n} حذف شد`,chAmt:'تغییر مبلغ',prevM:'ماه قبل',nextM:'ماه بعد',
+calB:'افزودن به تقویم من',calAll:'افزودن همه پرداخت‌ها به تقویم',calAllS:'تقویم گوشی به شما یادآوری می‌کند',calT:n=>`سررسید ${n}`,calSm:'نمونه: ',calD:'یادآوری از جیبی. بعد از پرداخت، آن را در برنامه علامت بزنید.',calW:'به من خبر بده',calN:n=>`${N(n)} روز قبل`,calH:'روز سررسید هم یک هشدار می‌گیرید. هر دو ساعت ۹ صبح می‌آیند.',calGo:'افزودن به تقویم',calSv:'یا ذخیره فایل تقویم',calP:'این فایل روی گوشی شما ساخته می‌شود و مبلغ ندارد. اگر پرداختی را تغییر دادید، زودتر پرداخت کردید یا حذف کردید، تقویم را هم به‌روز کنید.',calNo:'پرداختی در پیش نیست که اضافه شود',
 tour:'آشنایی با جیبی',tourS:'همان معرفی کوتاه شروع برنامه',tSkip:'رد کردن',tGo:'شروع کنیم',tPrev:'قبلی',tNext:'بعدی',tw:[
 ['هیچ پرداختی یادتان نمی‌رود','کارت و قبض و قسط، همه یک‌جا. *پرداخت بعدی همیشه بالای صفحه است* و می‌بینید چند روز وقت دارید. نزدیک سررسید هم قرمز می‌شود.'],
 ['عکس بگیرید، دنگ‌ها معلوم می‌شود','جیبی رسید را می‌خواند. شما فقط بگویید هر چیز مال کی بوده، *حساب‌وکتابش با جیبی.*'],
@@ -625,6 +631,7 @@ function renderDetail(){
   $('df').innerHTML=`<div class="shh"><h3>${esc(nm(it))}</h3><button type="button" class="gear" data-xs="1" aria-label="${esc(t.closeS)}">${X_}</button></div>
     <div class="dt">${it.t=='card'&&x.i>=0?`<button type="button" data-am="${esc(it.id)}" data-i="${x.i}">${a.k=='none'?'+ '+esc(t.addAmt):`<b>${esc(money(a.v))}</b><br>${esc(t.chAmt)}`}</button>`:`<b>${esc(money(a.v))}</b>`}<span>${esc(fd(x.d,{weekday:'long',month:'long',day:'numeric'}))}</span><span>${esc(p?t.paid:t.inN(daysTo(x.d)))}</span>${more.length?`<span>${esc(more.join(cma()))}</span>`:''}${it.c&&it.t!='once'?`<span>${esc(t.of(paidN(it)+before(it),it.c+before(it)))}${cma()}${esc(t.endsOn(fd(occAt(it,it.c-1),{month:'short',year:'numeric'})))}</span>`:''}</div>
     ${x.i<0?'':auto(it,x.i)?`<p class="hint" style="margin:0;text-align:center">${esc(t.apNote)}</p>`:`<button type="button" class="go${p?' off':''}" data-pay="${esc(it.id)}" data-i="${x.i}">${esc(p?t.unpay:t.markPaid)}</button>`}
+    ${calFrom(it)<0?'':`<button type="button" class="calb" data-cal="${esc(it.id)}">${CALI}${esc(t.calB)}</button>`}
     <div class="two"><button type="button" class="lk2" data-ed="${esc(it.id)}">${esc(t.edit)}</button><button type="button" class="dl2" data-del="${esc(it.id)}">${esc(t.del)}</button></div>`;
   sh.hidden=false;
 }
@@ -692,6 +699,7 @@ document.body.addEventListener('click',e=>{
   else if(b.dataset.th){P.th=b.dataset.th;applyTheme();savePrefs()}
   else if(b.dataset.am){const it=items.find(x=>x.id==b.dataset.am),i=+b.dataset.i;if(!it)return;amTarget={id:it.id,i};const a=amtOf(it,i);
     $('as').textContent=t_().stmtS(nm(it),fd(occAt(it,i),{month:'long',day:'numeric'}));$('a-v').value=a.k=='set'?a.v:'';$('a-v').placeholder='';$('asheet').hidden=false;setTimeout(()=>$('a-v').focus(),50)}
+  else if(b.dataset.cal){const it=items.find(x=>x.id==b.dataset.cal);if(it)openCal([it])}
   else if(b.dataset.add)openForm(null);
   else if(b.dataset.seg){pf=b.dataset.seg;if(pf!='all')P.seg=pf;render()}
   else if(b.dataset.ft)formType(b.dataset.ft);
@@ -707,7 +715,7 @@ $('af').addEventListener('submit',e=>{e.preventDefault();const v=+$('a-v').value
   const it=items.find(x=>x.id==amTarget.id);if(!it)return;const am={...(it.am||{})};am[amTarget.i]=v;$('asheet').hidden=true;put({...it,am})});
 $('sheet').addEventListener('click',e=>{if(e.target.id=='sheet')closeForm()});
 for(const k of['dsheet','setsheet'])$(k).addEventListener('click',e=>{if(e.target.id==k){dtl=null;$(k).hidden=true}});
-addEventListener('keydown',e=>{if(e.key=='Escape'){closeForm();dtl=null;$('dsheet').hidden=$('setsheet').hidden=$('clsheet').hidden=$('asheet').hidden=true}});
+addEventListener('keydown',e=>{if(e.key=='Escape'){closeForm();dtl=null;$('dsheet').hidden=$('setsheet').hidden=$('clsheet').hidden=$('asheet').hidden=$('calsheet').hidden=true}});
 $('f-e').oninput=()=>formType(fType);
 $('f').addEventListener('submit',e=>{
   e.preventDefault();
@@ -736,6 +744,44 @@ $('f').addEventListener('submit',e=>{
   if(rep&&cv0!=='')it.c=same?cntFor(it,c):c;
   P.seg=k;if(pf!='all')pf=k;closeForm();put(it);
 });
+// ----- add to my calendar: a calendar file made on the phone, so the phone's own calendar gives the alerts
+const CALI='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0"/></svg>';
+// the first unpaid due date from today on, or -1
+const calFrom=it=>{for(let i=0;i<cnt(it)&&i<600;i++)if(!isP(it,i)&&occAt(it,i)>=today)return i;return-1};
+const icsDay=d=>iso(d).replace(/-/g,''),icsTxt=x=>String(x).replace(/\\/g,'\\\\').replace(/([;,])/g,'\\$1').replace(/\s+/g,' ');
+// a line longer than 75 bytes continues on the next line, after a space
+const icsFold=l=>{const e=new TextEncoder();let o='',n=0;for(const ch of l){const k=e.encode(ch).length;if(n+k>74){o+='\r\n ';n=1}o+=ch;n+=k}return o};
+const calName=it=>(PREVIEW?t_().calSm:'')+t_().calT(nm(it));
+function icsEvent(it,days){const i=calFrom(it);if(i<0)return[];const mon=it.t!='once'&&it.u!='w',day=it.md||pd(it.s).getDate();
+  const ev=(d,id,more)=>['BEGIN:VEVENT',`UID:jibi-${it.id}${id}@djsoroush.github.io`,'DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'SEQUENCE:'+Math.floor(Date.now()/6e4),
+    'DTSTART;VALUE=DATE:'+icsDay(d),'DTEND;VALUE=DATE:'+icsDay(addD(d,1)),'SUMMARY:'+icsTxt(calName(it)),'DESCRIPTION:'+icsTxt(it.ap?t_().apNote+'. '+t_().calD:t_().calD),'TRANSP:TRANSPARENT',...more,
+    // both alerts come at 9 in the morning: some days before, and on the day
+    ...[9-24*days,9].flatMap(h=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsTxt(calName(it)),`TRIGGER:${h<0?'-':''}PT${Math.abs(h)}H`,'END:VALARM']),'END:VEVENT'];
+  // calendars skip February for a payment on the 29th or 30th, so its last day gets an event of its own (for the next 5 years)
+  const short=k=>mon&&day>28&&day<31&&occAt(it,k).getDate()<day,ks=[];for(let k=i;k<cnt(it)&&k<i+(short(i)||mon&&day>28?60:200);k++)ks.push(k);
+  const out=ks.filter(k=>short(k)&&!isP(it,k)).flatMap(k=>ev(occAt(it,k),'-'+icsDay(occAt(it,k)),[])),reg=ks.filter(k=>!short(k)),st=reg.findIndex(k=>!isP(it,k));
+  if(st<0)return out;const f=reg.slice(st),more=[];
+  if(cnt(it)-f[0]>1){more.push(`RRULE:FREQ=${it.u=='w'?'WEEKLY':'MONTHLY'};INTERVAL=${it.e||1}`+(mon&&day==31?';BYMONTHDAY=-1':'')+(cnt(it)<Infinity?';COUNT='+(cnt(it)-f[0]-Array.from({length:cnt(it)-f[0]},(_,k)=>k+f[0]).filter(short).length):''));
+    const ex=f.filter(k=>isP(it,k)).map(k=>icsDay(occAt(it,k)));if(ex.length)more.push('EXDATE;VALUE=DATE:'+ex.join())} // already paid ahead
+  return ev(occAt(it,f[0]),'',more).concat(out)}
+const icsFile=(its,days)=>['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Jibi//Jibi//EN','CALSCALE:GREGORIAN',...its.flatMap(it=>icsEvent(it,days)),'END:VCALENDAR'].map(icsFold).join('\r\n')+'\r\n';
+let calIts=[],calDays=3;
+function openCal(its){calIts=its.filter(it=>calFrom(it)>=0);calDays=P.rem;dtl=null;$('dsheet').hidden=$('setsheet').hidden=true;if(!calIts.length){say(t_().calNo);return}drawCal()}
+function drawCal(){const t=t_(),one=calIts.length==1?calIts[0]:null,d=one&&occAt(one,calFrom(one));
+  $('calf').innerHTML=`<div class="shh"><h3>${esc(t.calB)}</h3><button type="button" class="gear" data-calx="1" aria-label="${esc(t.closeS)}">${X_}</button></div>
+    <div class="cev"><i></i><div>${one?`<b>${esc(calName(one))}</b><small>${esc(fd(d,{weekday:'long',month:'long',day:'numeric'}))}</small><small>${esc(one.t=='once'?t.once:t.freq(one.e||1,one.u))}</small>`:`<b>${esc(t.items(calIts.length))}</b><small>${esc(calIts.map(nm).join(cma()))}</small>`}</div></div>
+    <label class="ro"><span>${esc(t.calW)}</span><select id="cal-d">${[1,2,3,5,7].map(n=>`<option value="${n}"${n==calDays?' selected':''}>${esc(t.calN(n))}</option>`).join('')}</select></label>
+    <p class="hint" style="margin:0">${esc(t.calH)}</p><button type="button" class="go" data-calgo="1">${esc(t.calGo)}</button><button type="button" class="lk2" data-calsave="1">${esc(t.calSv)}</button>
+    <p class="hint" style="margin:0">${esc(t.calP)}</p>`;$('calsheet').hidden=false}
+function calSave(f){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
+$('calsheet').addEventListener('change',e=>{if(e.target.id=='cal-d')calDays=+e.target.value});
+$('calsheet').addEventListener('click',async e=>{const b=e.target.closest('button');if(e.target.id=='calsheet'||b&&b.dataset.calx){$('calsheet').hidden=true;return}if(!b)return;
+  const f=new File([icsFile(calIts,calDays)],'jibi-reminders.ics',{type:'text/calendar'});
+  if(b.dataset.calsave){calSave(f);return}
+  if(b.dataset.calgo){ // iPhone apps on the Home Screen can't open a file by themselves, so the share menu hands it to the calendar
+    if(/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1)if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(x){if(x&&x.name=='AbortError')return}}
+    calSave(f)}});
+$('calall').onclick=()=>openCal(items);
 // welcome tour: opens once for a new person, and again from Settings
 let tk=0,tFirst=false;
 $('w4').innerHTML='<circle class="w4o" cx="135" cy="135" r="38" fill="none" stroke="#ffd84a" stroke-width="5"/>'+[['card',62,72],['bill',160,72],['inst',62,150],['once',160,150]].map(([k,x,y])=>`<g class="w4t tc-${k}" style="--x:${111-x}px;--y:${111-y}px"><rect x="${x}" y="${y}" width="48" height="48" rx="15" fill="var(--tc)"/><g transform="translate(${x+11} ${y+11}) scale(1.08)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</g></g>`).join('')+'<g class="w4b"><circle cx="135" cy="135" r="38" fill="#ffd84a" stroke="#1d242b" stroke-width="7"/><path d="M135 119v32M119 135h32" stroke="#101418" stroke-width="7" stroke-linecap="round"/></g>';
