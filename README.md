@@ -34,6 +34,7 @@ Jibi (جیبی, "pocket" in Persian) keeps every payment date in one place. Open
 - **Red alert:** a payment turns red 1, 2, 3, 5 or 7 days before it's due; you choose
 - **Calendar:** colored dots on due days; tap a day to see its payments
 - **Payments:** what's left to pay this month, by type, and your full list
+- **Calendar reminders (optional):** add one payment or all of them to your phone's own calendar, with an alert some days before and on the due date
 
 **Four kinds of payment**
 
@@ -80,6 +81,8 @@ Always open Jibi from the Home Screen icon: that copy is where your list is save
 
 **Mark as paid:** tap **Mark as paid** on any payment you pay by hand. Tap again to undo.
 
+**Get an alert (optional):** tap a payment, then **Add to my calendar**, or add all of them in **Settings**. Your phone's calendar alerts you at 9 in the morning, 1 to 7 days before (you choose) and on the due date. The calendar doesn't follow Jibi, so if you change or delete a payment, or pay it early, update it there too.
+
 **Edit or delete:** tap a payment, then **Edit** or **Delete** (a 6-second **Undo** appears after deleting). Editing keeps your paid history.
 
 ## 💾 Backup and restore
@@ -93,6 +96,7 @@ Your list lives only on your phone, so back it up now and then:
 ## 🔒 Privacy and safety
 
 - **Your data never leaves your phone.** Payments are saved in the browser storage of the device you use (the Home Screen app). Nothing is sent to GitHub, a server or anyone else.
+- **Calendar reminders are your choice.** The calendar file is made on your phone and has no amounts. If your calendar syncs with iCloud or Google, the payment's name goes there too.
 - **This repository holds only the empty app code.** Anyone who opens the link sees a blank app, never your list.
 - **No accounts, no tracking, no analytics, no cookies.**
 - **HTTPS** is enforced by GitHub Pages, so the app can't be changed on its way to your phone.
@@ -176,6 +180,7 @@ jibi/
 ## 📝 Changelog
 
 **2026-12-24**
+- New, optional: add payments to your phone's calendar and get alerts.
 - The countdown moves on by itself when the app stays open for days.
 - Editing a payment keeps its paid history, and a payment due on the 31st stays on the 31st.
 - Turning on auto pay no longer marks late payments as paid.
