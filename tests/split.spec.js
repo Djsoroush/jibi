@@ -67,39 +67,65 @@ const MONA = { id: 'mona', n: 'Mona' }, HAMID = { id: 'h', n: 'Hamid' };
 const dinner = (o = {}, r = {}) => split({ mode: 'it', people: [ME, MONA, HAMID], receipts: [{ ...receipt('r', 'Dinner', 'me', ['me', 'mona', 'h'],
   [{ ...item('i', 'Cake', 2499), w: { me: 1, mona: 1, h: 1 } }, { ...item('j', 'Drinks', 1695), w: { me: 1, mona: 1, h: 1 } }]), ...r }], ...o });
 
-test('two people can pay for different items of one receipt', async ({ open }) => {
+test('tap a person, then what they paid for; each pair settles on its own', async ({ open }) => {
   const { page, saved } = await open({ tab: 'split', data: { [SPLITS]: [dinner()] } });
   await page.click('[data-sp-open=g]');
-  await page.click('[data-sep=r]');
-  await page.selectOption('[data-by="r|j"]', 'mona');
-  await expect(page.locator('.rs1')).toHaveText([/Hamid pays you\s*\$11\.01/, /Hamid pays Mona\s*\$2\.97/]);
+  await expect(page.locator('.rs1')).toHaveText([/Mona pays you\s*\$13\.98/, /Hamid pays you\s*\$13\.98/]);
+  await page.click('[data-payi="r|i"]'); await page.click('[data-pay=mona]'); await page.click('[data-payi="r|j"]');
+  const three = [/Hamid pays you\s*\$8\.33/, /Hamid pays Mona\s*\$5\.65/, /Mona pays you\s*\$2\.68/];
+  await expect(page.locator('.rs1')).toHaveText(three);
   await expect(page.locator('.own')).toHaveText([/Your own share\s*Paid \$24\.99, to get back \$11\.01\s*\$13\.98/, /Mona’s own share\s*Paid \$16\.95, to get back \$2\.97\s*\$13\.98/]);
-  await page.locator('.rb1').first().click();
-  await expect(page.locator('.rs1 .prl')).toContainText(/Goes to Mona\s*−\$2\.97/);
-  expect((await saved(SPLITS))[0].receipts[0].items.map(i => i.by)).toEqual([undefined, 'mona']);
+  await page.click('[data-pop="mona>me"]');
+  await expect(page.locator('.rs1 .prl')).toHaveText(/Cake 1\/3\s*\$8\.33\s*Minus what Mona paid for you\s*Drinks 1\/3\s*−\$5\.65/);
+  await page.locator('.stk').first().click(); // Hamid pays right away; nothing else moves
+  await expect(page.locator('.rs1').first()).toHaveClass(/st/);
+  await expect(page.locator('.rs1 b')).toHaveText(['$8.33', '$5.65', '$2.68']);
+  expect((await saved(SPLITS))[0].receipts[0].items.map(i => i.by)).toEqual(['me', 'mona']);
   await page.reload();
   await page.click('[data-sp-open=g]');
-  await expect(page.locator('[data-by="r|j"]')).toHaveValue('mona');
-  await page.click('[data-pay="r|mona"]'); // back to one person for everything
-  await expect(page.locator('[data-by]')).toHaveCount(0);
+  await expect(page.locator('.rs1 b')).toHaveText(['$8.33', '$5.65', '$2.68']);
+  await expect(page.locator('.rs1').first()).toHaveClass(/st/);
+});
+
+test('one person paid for everything: one tap', async ({ open }) => {
+  const { page } = await open({ tab: 'split', data: { [SPLITS]: [dinner()] } });
+  await page.click('[data-sp-open=g]'); await page.click('[data-pay=mona]');
   await expect(page.locator('.rs1')).toHaveText([/You pay Mona\s*\$13\.98/, /Hamid pays Mona\s*\$13\.98/]);
 });
 
-test('tax and tip follow the items each person paid for, to the cent', async ({ open }) => {
-  const s = dinner({ mode: 'eq' }, { sep: 1, extras: [{ id: 'x', n: 'Tax', c: 629, m: 'prop' }, { id: 'y', n: 'Tip', c: 701, m: 'equal' }], total: 5524 });
-  s.receipts[0].items[1].by = 'mona';
+test('what nobody tapped belongs to the selected person', async ({ open }) => {
+  const { page } = await open({ tab: 'split', data: { [SPLITS]: [dinner({ mode: 'eq' })] } });
+  await page.click('[data-sp-open=g]'); await page.click('[data-payi="r|i"]'); await page.click('[data-pay=mona]');
+  await expect(page.locator('.rs1 b')).toHaveText(['$8.33', '$5.65', '$2.68']);
+});
+
+test('with several receipts, tap a person and then a receipt or one of its items', async ({ open }) => {
+  const s = split({ people: [ME, ALI, SARA], receipts: [receipt('r1', 'Market', 'me', ['me', 'ali', 'sara'], [item('i', 'Food', 3000), item('k', 'Soap', 600)]), receipt('r2', 'Shop', 'me', ['me', 'ali', 'sara'], [item('j', 'Gift', 900)])] });
   const { page } = await open({ tab: 'split', data: { [SPLITS]: [s] } });
   await page.click('[data-sp-open=g]');
-  const cents = s => Math.round(s.match(/Paid \$([\d.]+)/)[1] * 100);
-  const paid = (await page.locator('.ownb').allTextContents()).map(cents);
-  expect(paid.reduce((a, b) => a + b)).toBe(5524);
-  const owed = (await page.locator('.rs1 b').allTextContents()).map(x => Math.round(x.replace('$', '') * 100));
-  expect(owed.reduce((a, b) => a + b)).toBeGreaterThanOrEqual(1841);
-  expect(owed.reduce((a, b) => a + b)).toBeLessThanOrEqual(1842);
+  await page.click('[data-pay=ali]'); await page.click('[data-payr=r2]');
+  await expect(page.locator('.rs1')).toHaveText([/Sara pays you\s*\$12\.00/, /Ali pays you\s*\$9\.00/, /Sara pays Ali\s*\$3\.00/]);
+  await page.click('[data-pop=rr1]'); await page.click('[data-payi="r1|k"]');
+  await expect(page.locator('.rs1')).toHaveText([/Sara pays you\s*\$10\.00/, /Ali pays you\s*\$5\.00/, /Sara pays Ali\s*\$5\.00/]);
+});
+
+test('tax and tip follow the items, and every cent has an owner', async ({ open }) => {
+  for (const mode of ['eq', 'it']) {
+    const s = dinner({ mode }, { extras: [{ id: 'x', n: 'Tax', c: 629, m: 'prop' }, { id: 'y', n: 'Tip', c: 701, m: 'equal' }, { id: 'z', n: 'Coupon', c: -101, m: 'prop' }], total: 5423 });
+    s.receipts[0].items[0].by = 'me'; s.receipts[0].items[1].by = 'mona';
+    const { page } = await open({ tab: 'split', data: { [SPLITS]: [s] } });
+    const g = await page.evaluate(s => { const G = gcompute(s); return { ...G, rs: G.rs.map(r => r.owed) }; }, s);
+    expect(g.paid.me + g.paid.mona).toBe(5423);
+    expect(g.share.me + g.share.mona + g.share.h).toBe(5423);
+    for (const p of ['me', 'mona', 'h']) // the payments give everyone exactly what they are owed
+      expect(g.tr.reduce((a, x) => a + (x.t === p ? x.a : x.f === p ? -x.a : 0), 0)).toBe(g.net[p]);
+    for (const x of g.tr) // the lines on a card add up to its amount
+      expect(g.rs[0].reduce((a, o) => a + (o.id === x.f && o.by === x.t ? o.c : o.id === x.t && o.by === x.f ? -o.c : 0), 0)).toBe(x.a);
+  }
 });
 
 test('removing the person who paid for an item gives it back to the main payer', async ({ open }) => {
-  const s = dinner({}, { sep: 1 }); s.receipts[0].items[1].by = 'mona';
+  const s = dinner(); s.receipts[0].items[1].by = 'mona';
   const { page, saved } = await open({ tab: 'split', data: { [SPLITS]: [s] } });
   await page.click('[data-sp-open=g]'); await page.click('[data-fback]');
   await page.click('[data-rmq=mona]');
@@ -117,16 +143,4 @@ test('joining two receipts keeps who paid for each', async ({ open }) => {
   await page.click('[data-rc=r2]'); await page.click('[data-menu]'); await page.click('[data-mmv]'); await page.click('[data-join=r1]');
   await page.click('[data-rcnext]'); await page.click('[data-step=sum]');
   await expect(page.locator('.rs1')).toHaveText([/Ali pays you\s*\$10\.00/]);
-});
-
-test('with one item, "Different people" explains what to do', async ({ open }) => {
-  const { page } = await open({ tab: 'split', data: { [SPLITS]: [split()] } });
-  await page.click('[data-sp-open=g]');
-  await page.click('[data-sep=r]');
-  await expect(page.locator('.hnt')).toContainText('only one item');
-  await page.click('[data-sepadd=r]');
-  await expect(page.locator('[data-additem]')).toBeVisible();
-  await page.click('[data-additem]'); await page.fill('#ie-n', 'Wine'); await page.fill('#ie-p', '60');
-  await page.click('[data-eok]'); await page.click('[data-rcnext]'); await page.click('[data-step=sum]');
-  await expect(page.locator('[data-by]')).toHaveCount(2);
 });
