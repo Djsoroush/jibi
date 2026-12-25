@@ -45,7 +45,7 @@ Turn on **Auto pay** for payments taken automatically: they're marked paid on th
 1. In **Split**, take a photo, or choose photos, screenshots or a PDF. You can add several receipts to one split.
 2. Check the list. Tap an item to fix it: Jibi remembers a corrected name, and whether an item is taxed, for your next receipts.
 3. Choose who is splitting, then share equally or tap who had what.
-4. **Settle up** shows who pays whom. Share the result as a message.
+4. **Settle up**: tap a person, then tap what they paid for. Jibi shows who pays whom, with the fewest payments or person to person. Share the result as a picture and choose what it shows.
 
 ## Backup and restore
 

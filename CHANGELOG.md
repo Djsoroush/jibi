@@ -1,5 +1,11 @@
 # Changelog
 
+**2026-12-25**
+- Split: tap a person, then tap what they paid for, so different people can pay for different items or receipts.
+- Split: settle with the fewest payments, or person to person. Payments you ticked stay, and only the rest is worked out again.
+- Split: share a picture instead of a long message, and choose what it shows: items, who paid, total and shares, date.
+- Fixed: joining two receipts keeps who paid for each.
+
 **2026-12-24**
 - Split: a corrected item name is remembered however you leave the item, not only with **Done**.
 - Jibi opens without internet, and reads receipts without it too.
