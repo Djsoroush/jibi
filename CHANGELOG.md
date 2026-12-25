@@ -10,6 +10,9 @@
 - Split: settle with the fewest payments, or person to person. Payments you ticked stay, and only the rest is worked out again.
 - Split: share a receipt picture instead of a long message, and choose what it shows: items, who paid, total and shares, date. One friend gets the same receipt with only their part.
 - Fixed: joining two receipts keeps who paid for each.
+- Split: a simpler page after the photos. Each photo is one row with the store, items and price, and old splits are in a list with search.
+- Split: a corrected store name is remembered, and a misread "dépanneur" is repaired.
+- Fixed: the + button on that page replaced the first photo. It now adds a new one.
 
 **2026-12-24**
 - Split: a corrected item name is remembered however you leave the item, not only with **Done**.

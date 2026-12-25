@@ -230,6 +230,9 @@ button.pc.on{background:var(--pc);border-color:var(--pc);color:#fff}button.pc.on
 .scanb svg.i{width:46px;height:46px;color:#101418}.scanb span{display:grid;gap:2px}.scanb b{font-size:22px;font-weight:800;line-height:1.2}.scanb small{color:#3a3f45;font-weight:600;font-size:14px;line-height:1.35}
 .scanb input,.upl2 input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
 .scan .two button{background:var(--bg)}
+.rdb{width:100%;border:0;text-align:start;font-weight:400;grid-template-columns:56px minmax(0,1fr) 18px}.rdb .rdt{grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}.rdb .rdt>span{display:grid;gap:3px;min-width:0}.rdb .rdt b{font-size:16px}[dir=rtl] .rdb b[dir],[dir=rtl] #ro-l b[dir]{text-align:right}.rdb .rdt .rdm{font-size:17px}.rdb>svg.i{width:18px;height:18px;color:var(--mute)}
+.rtl{display:block;margin:10px auto 0;min-height:44px}.rto{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;padding:4px 14px;border-radius:14px;background:var(--card);font-size:14px}.rto span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rto .lk{min-height:44px}
+.rdbig{padding:0;border:0;border-radius:16px;background:var(--card);overflow:hidden;display:grid;place-items:center;min-height:90px}.rdbig img{display:block;width:100%;height:auto;max-height:48vh;object-fit:contain}
 .rdl{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
 .rd{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border-radius:16px;padding:8px}
 .rdv{padding:0;border:0;background:none;min-height:56px;border-radius:10px;overflow:hidden}.rda{display:flex;gap:4px}
@@ -778,7 +781,7 @@ function need(el){el.setCustomValidity(t_().need);el.reportValidity();el.focus()
 
 $('b-en').onclick=()=>{P.lang='en';render();photoNote()};
 $('b-fa').onclick=()=>{P.lang='fa';render();photoNote()};
-$('fab').onclick=()=>{if(tab=='split'){const f=document.querySelector('#v-split input[capture]')||document.querySelector('#v-split input[data-files]');if(f)f.click()}else openForm(null)};
+$('fab').onclick=()=>{if(tab=='split'){const f=document.querySelector('#v-split input[data-files]');if(f)f.click()}else openForm(null)};
 $('gear').onclick=()=>{$('setsheet').hidden=false;photoNote()};
 $('rem').onchange=()=>{P.rem=+$('rem').value;render()};
 document.body.addEventListener('click',e=>{
@@ -996,9 +999,9 @@ settleT:'Settle up',pays:(a,b)=>`${a} → ${b}`,nothing:'Nobody owes anything',s
 shareAll:'Share with everyone',details:'Show receipts & edit',hide:'Hide details',
 
 rcN:n=>`${n} receipt${n==1?'':'s'}`,toCollect:'to collect',allSettled:'All settled',total:'Total',newRc:'New receipt',newQ:'Where does this receipt go?',startNew:'Start a new split',addTo:n=>`Add to “${n}”`,moveTo:'Move or join…',joinT:'Join with another receipt in this split',moveT:'Move to another split',moveNew:'Move to a new split',sep:'Separate',sepT:'Make this file its own receipt',foundRc:(n,l)=>`Found ${n} receipts: ${l}. Check each one.`,learnN:'Jibi remembers your changes for next time.',pasteB:'Or paste the receipt’s text (most accurate)',pasteT:'Paste receipt text',pasteH:'On iPhone: open the receipt photo in Photos, tap the Live Text button (lines in a square), then Copy All, and paste here. Or tap the box and choose Scan Text.',pasteGo:'Read text',
-scanB:'Take photos',scanS:'Snap one receipt or several, one photo after another. A long receipt can take 2–3 photos.',pickB:'Choose photos, screenshots or PDFs',takeMore:'Take another photo',addMore:'Add from Photos or Files',moreH:'Keep adding photos: Jibi reads them while you take the next one, and sorts them into receipts by their totals.',contN:n=>`Continue with ${n} file${n==1?'':'s'}`,viewF:'View',retake:'Retake photo',chooseO:'Choose another file',delF:'Delete',rowH:'Tap a photo to see it. 📷 retakes it, 📄 picks another file, × deletes it.',filesB:n=>`Photos (${n})`,filesT:'Receipt photos and files',filesH:'Replace a photo and it’s read again in the same receipt. Delete removes the photo and its items.',phGone:'Photo deleted',noFiles:'No photos (typed in)',addPage:'Add a page to this receipt',photoN:n=>`Photo ${n}`,pasteS:'Paste text',handS:'Type it in',privS:'Receipts are read on your phone. Nothing is uploaded.',yourSplits:'Your splits',
+scanB:'Take photos',scanS:'Snap one receipt or several, one photo after another. A long receipt can take 2–3 photos.',pickB:'Choose photos, screenshots or PDFs',viewF:'View',retake:'Retake photo',chooseO:'Choose another file',delF:'Delete',filesB:n=>`Photos (${n})`,filesT:'Receipt photos and files',filesH:'Replace a photo and it’s read again in the same receipt. Delete removes the photo and its items.',phGone:'Photo deleted',noFiles:'No photos (typed in)',addPage:'Add a page to this receipt',photoN:n=>`Photo ${n}`,pasteS:'Paste text',handS:'Type it in',privS:'Receipts are read on your phone. Nothing is uploaded.',yourSplits:'Your splits',
 readingT:'Reading your receipts…',readDone:'Done reading',readingS:'This happens on your phone, so it stays private.',st_wait:'Waiting…',st_prep:'Getting the photo ready…',st_read:p=>`Reading… ${p}%`,st_fail:'Couldn’t read this one. You can type the items in.',st_net:'Reading receipts needs internet the first time. Connect, and it starts by itself.',st_warn:'Please check the prices on the next screen.',itN:n=>`${n} item${n==1?'':'s'}`,
-goesTo:'Put it in',newSplitC:'A new split',cont:'Continue',contW:'Reading…',typeIn:'Type the items in',untitled:'New split',cancel:'Cancel',
+cont:'Continue',contW:'Reading…',typeIn:'Type the items in',untitled:'New split',addPh:'Add a photo or file',chkAll:'Check the prices',toOld:'Add to an old split',goesIn:n=>`Goes in “${n}”`,chg:'Change',findS:'Find by store or person',noneF:'Nothing found',newInst:'Start a new split instead',repl:'Replace',cancel:'Cancel',
 s1:'Receipt',s2:'People',s3:'Who had what',s4:'Settle up',rcOkT:'Adds up to the receipt total',rcNoTot:'Type the receipt total to double-check',rcBadH:'Tap a price to fix it, or add an item that’s missing.',chkP:'Check this price',noItems:'No items yet',noX:'None',
 addAnother:'Scan another receipt',moreRc:'Move, join or delete',next:'Next',whoT:'Who’s splitting?',recentP:'Add again',whoPaid:'Who paid?',onRcs:'Who was at each place?',onRcsH:'Only these people share that receipt.',addOne:'Add at least one friend',
 asT:'Who had what?',asH:'Pick a person, then tap their items. Tap again to undo. Tap ⋯ for uneven shares.',eqAll:'Split everything equally',eqRest:'Split the rest equally',left:n=>`${n} item${n==1?'':'s'} left`,allAs:'Everything is assigned',shares:'Shares',xAuto:'Taxes, fees and tips are shared automatically. Tap one to change how.',nextRc:n=>`Next: ${n}`,seeRes:'See who owes what',goAs:'Tap to finish assigning items.',
@@ -1016,9 +1019,9 @@ settleT:'تسویه',pays:(a,b)=>`${a} ← ${b}`,nothing:'کسی بدهکار ن
 shareAll:'ارسال برای همه',details:'رسیدها و ویرایش',hide:'بستن جزئیات',
 
 rcN:n=>`${N(n)} رسید`,toCollect:'برای دریافت',allSettled:'همه تسویه شد',total:'جمع',newRc:'رسید جدید',newQ:'این رسید کجا برود؟',startNew:'شروع دنگ جدید',addTo:n=>`افزودن به «${n}»`,moveTo:'انتقال یا ادغام…',joinT:'ادغام با رسید دیگر همین دنگ',moveT:'انتقال به دنگ دیگر',moveNew:'انتقال به دنگ جدید',sep:'جدا کردن',sepT:'این فایل یک رسید جداگانه شود',foundRc:(n,l)=>`${N(n)} رسید پیدا شد: ${l}. هر کدام را بررسی کنید.`,learnN:'جیبی تغییرات شما را برای دفعه بعد به خاطر می‌سپارد.',pasteB:'یا متن رسید را بچسبانید (دقیق‌ترین روش)',pasteT:'چسباندن متن رسید',pasteH:'در آیفون: عکس رسید را در Photos باز کنید، دکمه Live Text (خطوط داخل مربع) را بزنید، Copy All را بزنید و اینجا بچسبانید. یا روی کادر بزنید و Scan Text را انتخاب کنید.',pasteGo:'خواندن متن',
-scanB:'عکس گرفتن',scanS:'از یک یا چند رسید، پشت سر هم عکس بگیرید. برای رسید بلند ۲ یا ۳ عکس کافی است.',pickB:'انتخاب عکس، اسکرین‌شات یا PDF',takeMore:'عکس بعدی',addMore:'افزودن از Photos یا Files',moreH:'به عکس گرفتن ادامه دهید: جیبی همزمان عکس‌ها را می‌خواند و بر اساس جمع هر رسید، آن‌ها را جدا می‌کند.',contN:n=>`ادامه با ${N(n)} فایل`,viewF:'دیدن',retake:'عکس دوباره',chooseO:'انتخاب فایل دیگر',delF:'حذف',rowH:'برای دیدن روی عکس بزنید. 📷 عکس دوباره، 📄 فایل دیگر، × حذف.',filesB:n=>`عکس‌ها (${N(n)})`,filesT:'عکس‌ها و فایل‌های رسید',filesH:'اگر عکسی را عوض کنید، دوباره در همان رسید خوانده می‌شود. حذف، عکس و اقلامش را برمی‌دارد.',phGone:'عکس حذف شده',noFiles:'بدون عکس (دستی وارد شده)',addPage:'افزودن صفحه به این رسید',photoN:n=>`عکس ${N(n)}`,pasteS:'چسباندن متن',handS:'وارد کردن دستی',privS:'رسیدها روی گوشی خودتان خوانده می‌شوند. چیزی آپلود نمی‌شود.',yourSplits:'دنگ‌های شما',
+scanB:'عکس گرفتن',scanS:'از یک یا چند رسید، پشت سر هم عکس بگیرید. برای رسید بلند ۲ یا ۳ عکس کافی است.',pickB:'انتخاب عکس، اسکرین‌شات یا PDF',viewF:'دیدن',retake:'عکس دوباره',chooseO:'انتخاب فایل دیگر',delF:'حذف',filesB:n=>`عکس‌ها (${N(n)})`,filesT:'عکس‌ها و فایل‌های رسید',filesH:'اگر عکسی را عوض کنید، دوباره در همان رسید خوانده می‌شود. حذف، عکس و اقلامش را برمی‌دارد.',phGone:'عکس حذف شده',noFiles:'بدون عکس (دستی وارد شده)',addPage:'افزودن صفحه به این رسید',photoN:n=>`عکس ${N(n)}`,pasteS:'چسباندن متن',handS:'وارد کردن دستی',privS:'رسیدها روی گوشی خودتان خوانده می‌شوند. چیزی آپلود نمی‌شود.',yourSplits:'دنگ‌های شما',
 readingT:'در حال خواندن رسیدها…',readDone:'خواندن تمام شد',readingS:'این کار روی گوشی خودتان انجام می‌شود و خصوصی می‌ماند.',st_wait:'در انتظار…',st_prep:'آماده‌سازی عکس…',st_read:p=>`در حال خواندن… ${p}٪`,st_fail:'این یکی خوانده نشد. می‌توانید اقلام را دستی وارد کنید.',st_net:'خواندن رسید بار اول به اینترنت نیاز دارد. وصل شوید تا خودش شروع شود.',st_warn:'لطفاً قیمت‌ها را در صفحه بعد بررسی کنید.',itN:n=>`${N(n)} قلم`,
-goesTo:'کجا اضافه شود؟',newSplitC:'دنگ جدید',cont:'ادامه',contW:'در حال خواندن…',typeIn:'وارد کردن دستی اقلام',untitled:'دنگ جدید',cancel:'انصراف',
+cont:'ادامه',contW:'در حال خواندن…',typeIn:'وارد کردن دستی اقلام',untitled:'دنگ جدید',addPh:'افزودن عکس یا فایل',chkAll:'قیمت‌ها را بررسی کنید',toOld:'افزودن به دنگ قبلی',goesIn:n=>`به «${n}» اضافه می‌شود`,chg:'تغییر',findS:'نام فروشگاه یا دوست',noneF:'چیزی پیدا نشد',newInst:'شروع یک دنگ جدید',repl:'جایگزینی',cancel:'انصراف',
 s1:'رسید',s2:'افراد',s3:'سهم هر نفر',s4:'تسویه',rcOkT:'با جمع رسید برابر است',rcNoTot:'جمع رسید را وارد کنید تا بررسی شود',rcBadH:'روی قیمت بزنید تا درستش کنید، یا قلم جاافتاده را اضافه کنید.',chkP:'این قیمت را بررسی کنید',noItems:'هنوز قلمی نیست',noX:'هیچ',
 addAnother:'اسکن رسید دیگر',moreRc:'انتقال، ادغام یا حذف',next:'بعدی',whoT:'چه کسانی شریک‌اند؟',recentP:'افزودن دوباره',whoPaid:'چه کسی پرداخت کرد؟',onRcs:'چه کسانی در هر خرید بودند؟',onRcsH:'فقط همین افراد در آن رسید شریک‌اند.',addOne:'حداقل یک دوست اضافه کنید',
 asT:'سهم هر نفر از اقلام',asH:'یک نفر را انتخاب کنید، بعد روی اقلامش بزنید. دوباره بزنید تا برداشته شود. برای سهم نابرابر ⋯ را بزنید.',eqAll:'همه را مساوی تقسیم کن',eqRest:'بقیه را مساوی تقسیم کن',left:n=>`${N(n)} قلم مانده`,allAs:'همه اقلام تقسیم شد',shares:'سهم‌ها',xAuto:'مالیات، هزینه‌ها و انعام خودکار تقسیم می‌شوند. برای تغییر روی هر کدام بزنید.',nextRc:n=>`بعدی: ${n}`,seeRes:'ببینید چه کسی چقدر بدهکار است',goAs:'برای تمام کردن تقسیم اقلام بزنید.',
@@ -1367,13 +1370,20 @@ function pairCols(L,x){const names=[],prices=[];let stop=false;
   const items=names.map((n,k)=>({id:uid(),n:n.slice(0,70),p:prices[k],w:{},tax:autoTax(n)}));return{...x,items}}
 function nameOf(t){return t.replace(/^[A-Z]\s+(?=\d{4,})/,'').replace(/^\d{3,}\s+(?=[A-Za-zÀ-ÿ]{2})/,'').replace(/\s*(shopped|weight-adjusted|substituted|qty\s*:?\s*\d+).*$/i,'').replace(/you.re all set.*$/i,'').replace(/,\s*(sold in singles|contains:).*$/i,'').replace(/,\s*\d[\d.\s-]*kg.*$/i,'').replace(/^\d{6,}\S*\s*/,'').replace(/^[^A-Za-zÀ-ÿ0-9]+/,'').replace(/\s+\d{6,}$/,'').replace(/^\d+\s*[x×@]\s+/,'').replace(/^\d{1,2}\s+(?=[a-zà-ÿ])/i,'').replace(/\s\d{5,}\S*/g,'').replace(/[:;.,\s]+$/,'').trim()}
 const MON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12,janv:1,févr:2,fevr:2,fév:2,mars:3,avr:4,mai:5,juin:6,juil:7,août:8,aout:8,sept:9,déc:12};
-function meta(lines,more){const all=lines.concat(more||[]);let store='',date='';
-  for(const raw of lines.slice(0,8)){const l=raw.replace(/\s+/g,' ').trim();if(!store&&/^[^\d]/.test(l)&&/[a-zà-ÿ]{4,}/i.test(l)&&(l.match(/[a-zà-ÿ]/gi)||[]).length>l.replace(/\s/g,'').length*.7&&!MONEY.test(l)&&!SKIP.test(l)&&!/\d{1,2}[\/-]\d{1,2}/.test(l)&&l.length<36&&!/order|details|receipt|reçu|facture|delivered|\b20\d\d\b|\b(qc|on|bc|ab|mb|sk|ns|nb|pq|qu[ée]bec|ontario)\.?\s*$/i.test(l))store=l.replace(/[^\wà-ÿ&' .-]/gi,'').trim()}
+const KS=/\b(provigo|walmart|costco|maxi|iga|metro|provigo|super c|adonis|loblaws|no frills|dollarama|jean coutu|pharmaprix|shoppers|tim hortons|mcdonald'?s|starbucks|amazon|best buy|canadian tire|ikea|home depot|sobeys|food basics|lidl|giant tiger|winners|uber eats|doordash|skipthedishes|instacart|a&w|subway|couche-tard|d[ée]panneur|saq|petro-? ?canada|esso|shell|ultramar|pioneer|circle k|loblaws|independent|zehrs|fortinos|real canadian superstore|t&t|farm boy|longo's|rexall|uniprix|familiprix|brunet|london drugs|staples|bureau en gros|dollar tree|sephora|h&m|uniqlo|simons|la baie|hudson's bay|second cup|a&w|harvey's|pizza pizza|domino's|subway|ikea)\b/i;
+const lev=(a,b)=>{const d=Array.from({length:b.length+1},(_,j)=>j);for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]==b[j-1]?0:1));p=t}}return d[b.length]};
+const DEPW=/^d[ée]panneur\b/i,fixDep=l=>l.replace(/[A-Za-zÀ-ÿ]{8,11}/g,w=>{const b=bare(w);return b!='depanneur'&&lev(b,'depanneur')<=2?'Depanneur':w}); // "Denannieur" is a misread "Dépanneur"
+// words that stand alone at the top of an invoice or a screenshot, but are never a store
+const NOSTORE=/^(view|menu|open|edit|share|print|page|back|close|done|invoice|bill|bill to|ship to|sold to|client|customer|date|description|quantity|total|welcome|bienvenue|merci|copy|copie|original|statement|estimate|quote|soumission|adresse|address|phone|telephone|t[ée]l[ée]phone)$/i;
+// a store name the person corrected is used the next time it is read the same way, or one letter off
+function ownStore(s){const k=letters(s);if(!k)return s;const S=learn['@stores']||{};if(S[k])return S[k];return Object.values(S).find(v=>letters(v).length>=8&&lev(k,letters(v))<=1)||s}
+function teachStore(a,b){const x=letters(a),y=letters(b);if(!x||!y||x==y||KS.test(a)&&!DEPW.test(a)||y.includes(x)&&y.length-x.length>3)return;
+  const S=learn['@stores']=learn['@stores']||{};for(const k in S)if(letters(S[k])==x)S[k]=b;S[x]=b;store(LRK,learn)}
+function meta(lines,more){lines=lines.map(fixDep);more=(more||[]).map(fixDep);const all=lines.concat(more);let store='',date='';
+  for(const raw of lines.slice(0,8)){const l=raw.replace(/\s+/g,' ').trim();if(!store&&/^[^\d]/.test(l)&&/[a-zà-ÿ]{4,}/i.test(l)&&(l.match(/[a-zà-ÿ]/gi)||[]).length>l.replace(/\s/g,'').length*.7&&!MONEY.test(l)&&!SKIP.test(l)&&!/\d{1,2}[\/-]\d{1,2}/.test(l)&&l.length<36&&!/order|details|receipt|reçu|facture|delivered|\b20\d\d\b|\b(qc|on|bc|ab|mb|sk|ns|nb|pq|qu[ée]bec|ontario)\.?\s*$/i.test(l)&&!NOSTORE.test(l.replace(/[^\wà-ÿ ]/gi,'').trim()))store=l.replace(/[^\wà-ÿ&' .-]/gi,'').trim()}
   for(const raw of lines.slice(0,12)){const m=raw.match(/\b(?:order|commande) (?:from|chez|de)\s+([A-Za-zÀ-ÿ0-9&' .-]{2,30})/i);if(m){store=m[1].trim();break}}
-  const KS=/\b(provigo|walmart|costco|maxi|iga|metro|provigo|super c|adonis|loblaws|no frills|dollarama|jean coutu|pharmaprix|shoppers|tim hortons|mcdonald'?s|starbucks|amazon|best buy|canadian tire|ikea|home depot|sobeys|food basics|lidl|giant tiger|winners|uber eats|doordash|skipthedishes|instacart|a&w|subway|couche-tard|d[ée]panneur|saq|petro-? ?canada|esso|shell|ultramar|pioneer|circle k|loblaws|independent|zehrs|fortinos|real canadian superstore|t&t|farm boy|longo's|rexall|uniprix|familiprix|brunet|london drugs|staples|bureau en gros|dollar tree|sephora|h&m|uniqlo|simons|la baie|hudson's bay|second cup|a&w|harvey's|pizza pizza|domino's|subway|ikea)\b/i;
   for(const raw of lines.slice(0,12).concat(more||[],lines.slice(-6))){const w=raw.replace(/[^A-Za-zÀ-ÿ&' -]/g,' ');const m=w.match(KS)||w.replace(/\b[A-Z](?=[A-Z][a-z])/g,'').match(KS);if(m){store=/^d[ée]panneur$|^dépanneur$/i.test(m[1])?w.replace(/\s+/g,' ').trim().slice(0,30).toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase()):(m[1].length<=3||/&/.test(m[1])?m[1].toUpperCase():m[1].toLowerCase().replace(/(^|[\s-])\S/g,c=>c.toUpperCase()));break}}
   if(!KS.test(store)){const cap=x=>x.replace(/\b\w/g,c=>c.toUpperCase()),names=KS.source.slice(KS.source.indexOf('(')+1,KS.source.lastIndexOf(')')).split('|').map(x=>x.replace(/['?\\]/g,'')).filter(x=>x.length>=5&&!/\s/.test(x));
-    const lev=(a,b)=>{const d=Array.from({length:b.length+1},(_,j)=>j);for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]==b[j-1]?0:1));p=t}}return d[b.length]};
     let hit='';for(const raw of lines.slice(0,12).concat(more||[])){for(const w of raw.toLowerCase().split(/[^a-zà-ÿ]+/))if(w.length>=5)for(const nm of names)if(lev(w,nm)<=(nm.length>=8?2:nm.length>=6?1:0)){hit=nm;break}if(hit)break}
     if(!hit&&lines.slice(0,14).concat(more||[]).some(l=>/holes?a|\bwhol|kirkland/i.test(l)))hit='costco';if(hit)store=cap(hit)}
   store=store.replace(/\s*-\s*/g,'-').replace(/[\s.'-]+$/,'').replace(/^[a-z]+\s+(?=[A-Z]{2,}(\s|$))/,'').replace(/^[A-Za-z]{1,2}\s+(?=\S+\s+\S{4,})/,s0=>/^(le|la|de|du|st|mr|al|el|la)\s/i.test(s0)?s0:'');
@@ -1389,7 +1399,7 @@ function meta(lines,more){const all=lines.concat(more||[]);let store='',date='';
     const fr=all.some(l=>/\b(tps|tvq|merci|sous-?total|comptant|monnaie|caisse|rue)\b/i.test(l));
     if(fr){const d0=dmy.find(d=>d<=addD(today,1));if(d0)date=iso(d0)}} // French receipts write day/month
   if(store)store=store.length>3&&store==store.toUpperCase()?store.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()):store;
-  return{store,date}}
+  return{store:ownStore(store),date}}
 function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 const VND=p=>new URL('vendor/'+p,location.href).href; // the reader's files are part of Jibi itself: nothing is sent anywhere
 // The reader's files are kept on the phone after their first use, so receipts can be read without internet too.
@@ -1570,30 +1580,39 @@ function pump(R){ // reads photos while you keep taking more; two at a time
     readOne(F).then(()=>{R.busy--;if(spRead!==R)return;if(!R.files.some(x=>/wait|prep|read/.test(x.st)))R.done=true;else pump(R);drawRead()})}}
 // photos that waited for the reader's first download are read by themselves when the internet is back
 addEventListener('online',()=>{const R=spRead;if(!R)return;const w=R.files.filter(F=>F.net&&F.st=='fail');if(!w.length)return;w.forEach(F=>{F.st='wait'});R.done=false;drawRead();pump(R)});
-function rdStatus(R,F){const t=s_();const line=F.st=='wait'?t.st_wait:F.st=='prep'?t.st_prep:F.st=='read'?t.st_read(N(F.pct)):F.st=='fail'?(F.net?t.st_net:t.st_fail):
-    `${F.res.meta.store?F.res.meta.store+' · ':''}${t.itN(F.res.x.items.length)}${F.res.x.total!=null?' · '+c2(F.res.x.total):''}`;
-  return`<b>${esc(fName(R,F))}</b><small>${F.st=='ok'?'✓ ':F.st=='warn'?'⚠ ':''}${esc(line)}</small>${F.st=='warn'?`<small class="wn">${esc(t.st_warn)}</small>`:''}
-    ${/wait|prep|read/.test(F.st)?`<span class="bar"><i style="width:${F.st=='read'?Math.max(8,F.pct):F.st=='prep'?4:0}%"></i></span>`:''}`}
+const rdName=(R,F)=>F.res&&F.res.meta.store||fName(R,F),rdBusy=F=>/wait|prep|read/.test(F.st);
+function rdStatus(R,F){const t=s_(),got=F.st=='ok'||F.st=='warn';const line=F.st=='wait'?t.st_wait:F.st=='prep'?t.st_prep:F.st=='read'?t.st_read(N(F.pct)):F.st=='fail'?(F.net?t.st_net:t.st_fail):F.st=='warn'?t.chkAll:'✓ '+t.itN(F.res.x.items.length);
+  return`<span><b dir="auto">${esc(rdName(R,F))}</b><small>${esc(line)}</small>${rdBusy(F)?`<span class="bar"><i style="width:${F.st=='read'?Math.max(8,F.pct):F.st=='prep'?4:0}%"></i></span>`:''}</span>${got&&F.res.x.total!=null?`<b class="rdm">${esc(c2(F.res.x.total))}</b>`:''}`}
+const CHV='<svg class="i flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
 const rdThumb=F=>F.url?`<img src="${esc(F.url)}" alt="">`:`<span class="rdp">${FI}<b>PDF</b></span>`;
-function rdRow(R,F){const t=s_();return`<li class="rd ${F.st}" id="rd-${F.k}" data-u="${esc(F.url)}"><button class="rdv" data-rv="${F.k}" aria-label="${esc(t.viewF)}">${rdThumb(F)}</button><span class="rdt">${rdStatus(R,F)}</span>
-  <span class="rda"><label class="fbt" aria-label="${esc(t.retake)}">${CAM}<input type="file" accept="image/*" capture="environment" data-rrep="${F.k}"></label><label class="fbt" aria-label="${esc(t.chooseO)}">${FI}<input type="file" accept="image/*,application/pdf" data-rrep="${F.k}"></label><button class="fbt x" data-rdel="${F.k}" aria-label="${esc(t.delF)}">×</button></span></li>`}
-function rdChooser(R){const t=s_();return!R.fixed&&splits.length?`<h4 class="lab2" style="margin:18px 0 8px">${esc(t.goesTo)}</h4><div class="sic">
-    <button class="pc${R.to=='new'?' on':''}" style="--pc:var(--ink)" data-rto="new">+ ${esc(t.newSplitC)}</button>
-    ${splits.slice(0,4).map(s=>`<button class="pc${R.to==s.id?' on':''}" style="--pc:var(--ink)" data-rto="${esc(s.id)}">${esc(sname(s))}</button>`).join('')}</div>`:''}
+function rdRow(R,F){return`<li id="rd-${F.k}" data-u="${esc(F.url)}"><button class="rd rdb ${F.st}" data-rsh="${F.k}"><span class="rdv">${rdThumb(F)}</span><span class="rdt">${rdStatus(R,F)}</span>${CHV}</button></li>`}
+// a new split is the normal case; older ones wait behind one small link
+function rdChooser(R){const t=s_();if(R.fixed||!splits.length)return'';const g=splits.find(x=>x.id==R.to);
+  return g?`<div class="rto"><span>${esc(t.goesIn(sname(g)))}</span><button class="lk" data-rpick="1">${esc(t.chg)}</button></div>`:`<button class="lk rtl" data-rpick="1">${esc(t.toOld)}</button>`}
+function oldList(q){const t=s_(),L=splits.filter(x=>(sname(x)+' '+x.people.map(p=>p.n).join(' ')).toLowerCase().includes(q.trim().toLowerCase()));
+  return L.map(x=>`<li><button type="button" class="irow" data-rto="${esc(x.id)}"><span class="in"><b dir="auto">${esc(sname(x))}</b><small>${esc(fd(pd(x.receipts[0]?x.receipts[0].date:iso(today)),{month:'short',day:'numeric'}))} · ${esc(t.rcN(x.receipts.length))}</small></span><span class="avs">${x.people.slice(0,4).map(p=>pav(x,p.id,1)).join('')}</span><span class="ip">${spRead.to==x.id?'✓ ':''}${esc(c2(gcompute(x).total))}</span></button></li>`).join('')||`<li class="empty">${esc(t.noneF)}</li>`}
+function readSheet(t){const R=spRead,cl=`<button type="button" class="gear" data-shx="1" aria-label="${esc(t_().closeS)}">${X_}</button>`;
+  if(spSheet.old)return`<div class="shh"><h3>${esc(t.toOld)}</h3>${cl}</div>${splits.length>6?`<div class="hbar"><label>${FIND}<input id="ro-q" type="search" autocomplete="off" placeholder="${esc(t.findS)}" aria-label="${esc(t.findS)}"></label></div>`:''}
+    <ul class="ilist" id="ro-l">${oldList('')}</ul>${R.to!='new'?`<button type="button" class="addb" data-rto="new">${esc(t.newInst)}</button>`:''}`;
+  const F=R.files.find(x=>x.k==spSheet.rs);if(!F)return'';
+  return`<div class="shh"><h3 id="rs-n">${esc(rdName(R,F))}</h3>${cl}</div><button type="button" class="rdbig" data-rv="${F.k}" aria-label="${esc(t.viewF)}">${rdThumb(F)}</button><p class="hint" id="rs-t" style="margin:0">${esc(rsLine(F))}</p>
+    <div class="two"><label class="upl2">${CAM}<span>${esc(t.repl)}</span><input type="file" accept="image/*,application/pdf" data-rrep="${F.k}"></label><button type="button" class="dl2" data-rdel="${F.k}">${esc(t.delF)}</button></div>`}
+const rsLine=F=>{const t=s_();return F.st=='ok'||F.st=='warn'?t.itN(F.res.x.items.length)+(F.res.x.total!=null?' · '+c2(F.res.x.total):'')+(F.st=='warn'?' · '+t.st_warn:''):F.st=='fail'?(F.net?t.st_net:t.st_fail):t.contW};
+function endRead(){if(spRead)spRead.files.forEach(F=>F.url&&URL.revokeObjectURL(F.url));spRead=null;spSheet=null;renderSplit()}
 // updates rows in place: the photo buttons are never replaced, so a camera that's open keeps working
 function drawRead(){const R=spRead;if(!R)return;const ul=$('sp-rdl');if(!ul){renderSplit();return}const t=s_();
-  $('sp-rh').textContent=R.done?t.readDone:t.readingT;
+  $('sp-rh').textContent=R.done?t.readDone:t.readingT;$('sp-rs').hidden=R.done;
+  const o=spSheet&&spSheet.rs&&R.files.find(F=>F.k==spSheet.rs);if(o&&$('rs-t')){$('rs-n').textContent=rdName(R,o);$('rs-t').textContent=rsLine(o)}
   R.files.forEach(F=>{let li=$('rd-'+F.k);if(!li){ul.insertAdjacentHTML('beforeend',rdRow(R,F));return}
-    li.className='rd '+F.st;li.querySelector('.rdt').innerHTML=rdStatus(R,F);if(li.dataset.u!=F.url){li.dataset.u=F.url;li.querySelector('.rdv').innerHTML=rdThumb(F)}});
+    li.firstChild.className='rd rdb '+F.st;li.querySelector('.rdt').innerHTML=rdStatus(R,F);if(li.dataset.u!=F.url){li.dataset.u=F.url;li.querySelector('.rdv').innerHTML=rdThumb(F)}});
   [...ul.children].forEach(li=>{if(!R.files.some(F=>'rd-'+F.k==li.id))li.remove()});
   $('sp-rto').innerHTML=rdChooser(R);$('sp-rgo').outerHTML=readGo()}
-function readHtml(){const t=s_(),R=spRead;return`<div id="sp-read"><h2 id="sp-rh" style="margin:14px 0 4px">${esc(R.done?t.readDone:t.readingT)}</h2><p class="lab sub">${esc(t.readingS)}</p>
-  <ul class="rdl" id="sp-rdl">${R.files.map(F=>rdRow(R,F)).join('')}</ul><p class="hint" style="margin:6px 2px 0">${esc(t.rowH)}</p>
+function readHtml(){const t=s_(),R=spRead;return`<div id="sp-read"><h2 id="sp-rh" style="margin:14px 0 4px">${esc(R.done?t.readDone:t.readingT)}</h2><p class="lab sub" id="sp-rs"${R.done?' hidden':''}>${esc(t.readingS)}</p>
+  <ul class="rdl" id="sp-rdl">${R.files.map(F=>rdRow(R,F)).join('')}</ul>
+  <label class="upl2" style="margin-top:8px"><span>+ ${esc(t.addPh)}</span><input type="file" multiple accept="image/*,application/pdf" data-files="more"></label>
   <div id="sp-rto">${rdChooser(R)}</div>
-  <div class="two" style="margin-top:12px"><label class="upl2">${CAM}<span>${esc(t.takeMore)}</span><input type="file" accept="image/*" capture="environment" data-files="more"></label><label class="upl2">${FI}<span>${esc(t.addMore)}</span><input type="file" multiple accept="image/*,application/pdf" data-files="more"></label></div>
-  <p class="hint" style="margin:8px 2px 0">${esc(t.moreH)}</p>
   <div class="stick">${readGo()}<button class="lk" data-rcancel="1" style="justify-self:center">${esc(t.cancel||'Cancel')}</button></div></div>`}
-function readGo(){const t=s_(),R=spRead,ok=R.files.filter(F=>F.st=='ok'||F.st=='warn').length;return`<button class="addb wide" id="sp-rgo" data-rgo="1"${R.done&&R.files.length?'':' disabled'}>${esc(R.done?(ok?t.contN(R.files.length):t.typeIn):t.contW)}</button>`}
+function readGo(){const t=s_(),R=spRead,ok=R.files.filter(F=>F.st=='ok'||F.st=='warn').length;return`<button class="addb wide" id="sp-rgo" data-rgo="1"${R.done&&R.files.length?'':' disabled'}>${esc(R.done?(ok?t.cont:t.typeIn):t.contW)}</button>`}
 function viewImg(url){if(!url)return;const v=document.createElement('div');v.className='viewer';v.innerHTML=`<img src="${esc(url)}" alt=""><button aria-label="Close">×</button>`;v.onclick=()=>v.remove();document.body.appendChild(v)}
 const AR=()=>P.lang=='fa'?'←':'→';
 const sname=s=>s.name||s.receipts.map(r=>r.store).filter(Boolean).join(' + ')||s_().untitled;
@@ -1773,6 +1792,7 @@ function flowSheet(g,r,t){const S=spSheet,done=`<button type="button" class="add
   return''}
 function renderSheet(){
   const sh=$('spsheet'),g=cur_(),r=rc_(),t=s_();
+  if(spRead&&spSheet&&(spSheet.rs||spSheet.old)){$('spsf').innerHTML=readSheet(t);sh.hidden=false;return}
   if(spSheet&&spSheet.gr){const x=groups.find(z=>z.id==spSheet.gr),off=spSheet.off,cl=`<button type="button" class="gear" data-shx="1" aria-label="${esc(t_().closeS)}">${X_}</button>`;
     if(x){$('spsf').innerHTML=`<div class="shh"><h3>${esc(t.spW(x.n))}</h3>${cl}</div><p class="hint" style="margin:0">${esc(t.whoN)}</p>
       <div class="whp">${x.m.map((n,i)=>`<button type="button" data-goff="${i}" aria-pressed="${!off.includes(i)}"><span class="pav" style="background:${PCOL[(i+1)%PCOL.length]}">${esc([...n][0].toUpperCase())}</span>${esc(n)}</button>`).join('')}</div>
@@ -1819,16 +1839,15 @@ function goStep(s){spStep=s;spMsg='';spEd=null;spSheet=null;renderSplit();try{sc
 function addPerson(g,n){n=n.trim().slice(0,24);if(!n)return;const p={id:uid(),n};g.people.push(p);g.receipts.forEach(r=>r.ppl.push(p.id))}
 $('v-split').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.closest('#spsheet'))return;const d=b.dataset;
-  if(d.rto){spRead.to=d.rto;drawRead()}
-  else if(d.rv){const F=spRead&&spRead.files.find(x=>x.k==d.rv);if(F){if(F.url)viewImg(F.url);else{const u=URL.createObjectURL(F.f);const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}}}
-  else if(d.rdel){const R=spRead;if(!R)return;const F=R.files.find(x=>x.k==d.rdel);if(!F)return;F.tok++;if(F.url)URL.revokeObjectURL(F.url);R.files=R.files.filter(x=>x!==F);if(/prep|read/.test(F.st))R.busy=Math.max(0,R.busy);R.done=!R.files.some(x=>/wait|prep|read/.test(x.st));drawRead()}
+  if(d.rsh){spSheet={rs:+d.rsh};renderSheet()}
+  else if(d.rpick){spSheet={old:1};renderSheet()}
   else if(d.rgo){if(spRead&&spRead.done)finishRead()}
-  else if(d.rcancel){spPre=[];if(spRead)spRead.files.forEach(F=>F.url&&URL.revokeObjectURL(F.url));spRead=null;renderSplit()}
+  else if(d.rcancel){spPre=[];endRead()}
   else if(d.hand){spPre=[];startNew()}
   else if(d.gnew){spSheet={ng:1};renderSheet();try{$('g-n').focus()}catch(e){}}
   else if(d.gopen){spSheet={gr:d.gopen,off:[]};renderSheet()}
   else if(d.step){goStep(d.step)}
-  else if(d.fback){if(spRead&&spRead.fixed){spRead.files.forEach(F=>F.url&&URL.revokeObjectURL(F.url));spRead=null;renderSplit();return}const i=STEPS.indexOf(spStep);if(i<=0)leaveSplit();else goStep(STEPS[i-1])}
+  else if(d.fback){if(spRead&&spRead.fixed){endRead();return}const i=STEPS.indexOf(spStep);if(i<=0)leaveSplit();else goStep(STEPS[i-1])}
   else if(d.menu){spSheet={menu:1};renderSheet()}
   else if(d.rci){spSheet={rci:1};renderSheet()}
   else if(d.ed1){dropEmpty();spEd=d.ed1;renderSplit()}
@@ -1871,8 +1890,6 @@ $('v-split').addEventListener('click',e=>{
 $('v-split').addEventListener('change',e=>{
   const el=e.target,d=el.dataset;if(el.closest('#spsheet'))return;
   if(d.files){const fs=[...el.files];el.value='';if(d.files=='new')spPre=[];if(fs.length)addFiles(fs,d.files=='here'?spId:null);return}
-  if(d.rrep){const R=spRead,F=R&&R.files.find(x=>x.k==d.rrep),f=el.files[0];el.value='';if(!F||!f)return;const n=mkF(f);if(F.url)URL.revokeObjectURL(F.url);
-    Object.assign(F,{f:n.f,pdf:n.pdf,url:n.url,own:n.own,st:'wait',pct:0,res:null});F.tok++;R.done=false;drawRead();pump(R);return}
   if(d.st)gUpd(g=>{const x=gcompute(g).tr.find(z=>tkey(z)==d.st);if(el.checked){if(x)g.settled[d.st]=(g.settled[d.st]||0)+x.a}else delete g.settled[d.st]});
 });
 $('v-split').addEventListener('input',e=>{const k=e.target.dataset.ef,g=cur_(),r=rc_(),it=k&&r&&r.items.find(i=>i.id==spEd);if(!it)return;const t=s_();
@@ -1892,6 +1909,9 @@ $('spsheet').addEventListener('click',e=>{
   if(d0.gdel){groups=groups.filter(z=>z.id!=spSheet.id);saveGroups();spSheet=null;renderSplit();return}
   if(d0.gok){const n=$('g-n').value.trim(),m=[...new Set($('g-m').value.split(/[,،\n]/).map(x=>x.trim().slice(0,24)).filter(Boolean))];if(!n){need($('g-n'));return}if(!m.length){need($('g-m'));return}
     const x=groups.find(z=>z.id==spSheet.id);if(x){x.n=n;x.m=m}else groups.push({id:uid(),n,m});saveGroups();spSheet=null;renderSplit();return}
+  if(d0.rto){spRead.to=d0.rto;spSheet=null;renderSplit();return}
+  if(d0.rv){const F=spRead&&spRead.files.find(x=>x.k==d0.rv);if(F){if(F.url)viewImg(F.url);else{const a=document.createElement('a');a.href=URL.createObjectURL(F.f);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}}return}
+  if(d0.rdel){const R=spRead,F=R&&R.files.find(x=>x.k==d0.rdel);if(!F)return;F.tok++;if(F.url)URL.revokeObjectURL(F.url);R.files=R.files.filter(x=>x!==F);if(!R.files.length){endRead();return}R.done=!R.files.some(rdBusy);spSheet=null;renderSplit();return}
   if(d0.sho){const o=P.shOff||[],k=d0.sho;P.shOff=o.includes(k)?o.filter(z=>z!=k):[...o,k];savePrefs();b0.classList.toggle('on',shOn(k));b0.setAttribute('aria-pressed',shOn(k));if(k=='i'){const p=$('spsf').querySelector('[data-sho=p]');if(p)p.disabled=!shOn('i')}drawShare();return}
   if(d0.picgo){sendPic();return}
   if(d0.mrc){goStep('rc');return}
@@ -1940,13 +1960,16 @@ $('spsheet').addEventListener('click',e=>{
   else if(d.xit)gUpd(()=>{x.its=x.its||[];const j=x.its.indexOf(d.xit);j<0?x.its.push(d.xit):x.its.splice(j,1);if(DEPN.test(x.n)){const it=r.items.find(i=>i.id==d.xit);if(it)teach(it.n,'dep',j<0)}});
   else if(d.rmx){spSheet=null;gUpd(()=>{r.extras=r.extras.filter(z=>z.id!=d.rmx)})}
 });
+$('spsheet').addEventListener('input',e=>{if(e.target.id=='ro-q')$('ro-l').innerHTML=oldList(e.target.value)});
 $('spsheet').addEventListener('change',e=>{const el=e.target,d=el.dataset;
+  if(d.rrep){const R=spRead,F=R&&R.files.find(x=>x.k==d.rrep),f=el.files[0];el.value='';if(!F||!f)return;const n=mkF(f);if(F.url)URL.revokeObjectURL(F.url);
+    Object.assign(F,{f:n.f,pdf:n.pdf,url:n.url,own:n.own,st:'wait',pct:0,res:null});F.tok++;R.done=false;spSheet=null;renderSplit();pump(R);return}
   if(d.gfiles){const fs=[...el.files],x=groups.find(z=>z.id==spSheet.gr);el.value='';if(!fs.length)return;const m=x?x.m.filter((_,i)=>!spSheet.off.includes(i)):[];spSheet=null;addFiles(fs,null);spPre=m;return}
   if(d.mfiles){const fs=[...el.files];el.value='';spSheet=null;if(fs.length)addFiles(fs,spId);else renderSheet();return}
   if(d.picname){P.name=el.value.trim().slice(0,24);savePrefs();drawShare();return}
   if(d.myname){P.name=el.value.trim().slice(0,24);savePrefs();return}
   if(d.gf){const g=cur_();g[d.gf]=el.value.trim();saveSplits();return}
-  if(d.rf){const r0=rc_();if(!r0)return;if(d.rf=='total')r0.total=el.value.trim()===''?null:num(el.value);else{r0[d.rf]=d.rf=='date'?(el.value||r0.date):el.value.trim();if(d.rf=='date')r0.dateSet=1}saveSplits();return}
+  if(d.rf){const r0=rc_();if(!r0)return;if(d.rf=='store')teachStore(r0.store,el.value.trim());if(d.rf=='total')r0.total=el.value.trim()===''?null:num(el.value);else{r0[d.rf]=d.rf=='date'?(el.value||r0.date):el.value.trim();if(d.rf=='date')r0.dateSet=1}saveSplits();return}
   if(d.frep){const f=el.files[0];el.value='';if(f){const[rid,fid]=d.frep.split('|');replaceFile(rid,fid,f)}return}const r=rc_();if(!r||!spSheet)return;
   const it=spSheet.it&&r.items.find(i=>i.id==spSheet.it),x=spSheet.x&&r.extras.find(i=>i.id==spSheet.x);
   if(d.if)gUpd(()=>{if(d.if=='tax'){it.tax=el.checked;it.taxSet=1;teach(it.n,'tax',el.checked)}else if(d.if=='p')it.p=Math.round((+el.value||0)*100);else{it.n=el.value;if(!it.taxSet)it.tax=autoTax(el.value)}});
