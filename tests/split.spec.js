@@ -15,11 +15,11 @@ test('a "Paid back" tick does not cover a bigger amount', async ({ open }) => {
   await expect(page.locator('.rs1')).toHaveClass(/st/);
   expect((await saved(SPLITS))[0].settled).toEqual({ 'ali>me': 1000 });
   await addWine(page);
-  await expect(page.locator('.rs1')).toContainText('$40.00');
-  await expect(page.locator('.rs1 input')).not.toBeChecked();
-  await expect(page.locator('.rs1')).toContainText('You ticked $10.00 as paid back');
+  await expect(page.locator('.rs1')).toHaveText([/Ali pays you\s*\$30\.00/, /Ali pays you\s*\$10\.00/]);
+  await expect(page.locator('.rs1 input').first()).not.toBeChecked();
+  await expect(page.locator('.rs1 input').last()).toBeChecked();
   await page.click('[data-sp-back]');
-  await expect(page.locator('.spc')).toContainText('$40.00 to collect');
+  await expect(page.locator('.spc')).toContainText('$30.00 to collect');
 });
 
 test('ticks saved by older versions still count', async ({ open }) => {
@@ -67,11 +67,13 @@ const MONA = { id: 'mona', n: 'Mona' }, HAMID = { id: 'h', n: 'Hamid' };
 const dinner = (o = {}, r = {}) => split({ mode: 'it', people: [ME, MONA, HAMID], receipts: [{ ...receipt('r', 'Dinner', 'me', ['me', 'mona', 'h'],
   [{ ...item('i', 'Cake', 2499), w: { me: 1, mona: 1, h: 1 } }, { ...item('j', 'Drinks', 1695), w: { me: 1, mona: 1, h: 1 } }]), ...r }], ...o });
 
-test('tap a person, then what they paid for; each pair settles on its own', async ({ open }) => {
+test('tap a person, then what they paid for; person to person', async ({ open }) => {
   const { page, saved } = await open({ tab: 'split', data: { [SPLITS]: [dinner()] } });
   await page.click('[data-sp-open=g]');
   await expect(page.locator('.rs1')).toHaveText([/Mona pays you\s*\$13\.98/, /Hamid pays you\s*\$13\.98/]);
   await page.click('[data-payi="r|i"]'); await page.click('[data-pay=mona]'); await page.click('[data-payi="r|j"]');
+  await expect(page.locator('.rs1')).toHaveText([/Hamid pays you\s*\$11\.01/, /Hamid pays Mona\s*\$2\.97/]);
+  await page.click('[data-how=pairs]');
   const three = [/Hamid pays you\s*\$8\.33/, /Hamid pays Mona\s*\$5\.65/, /Mona pays you\s*\$2\.68/];
   await expect(page.locator('.rs1')).toHaveText(three);
   await expect(page.locator('.own')).toHaveText([/Your own share\s*Paid \$24\.99, to get back \$11\.01\s*\$13\.98/, /Mona’s own share\s*Paid \$16\.95, to get back \$2\.97\s*\$13\.98/]);
@@ -94,13 +96,13 @@ test('one person paid for everything: one tap', async ({ open }) => {
 });
 
 test('what nobody tapped belongs to the selected person', async ({ open }) => {
-  const { page } = await open({ tab: 'split', data: { [SPLITS]: [dinner({ mode: 'eq' })] } });
+  const { page } = await open({ tab: 'split', data: { [SPLITS]: [dinner({ mode: 'eq', pairs: 1 })] } });
   await page.click('[data-sp-open=g]'); await page.click('[data-payi="r|i"]'); await page.click('[data-pay=mona]');
   await expect(page.locator('.rs1 b')).toHaveText(['$8.33', '$5.65', '$2.68']);
 });
 
 test('with several receipts, tap a person and then a receipt or one of its items', async ({ open }) => {
-  const s = split({ people: [ME, ALI, SARA], receipts: [receipt('r1', 'Market', 'me', ['me', 'ali', 'sara'], [item('i', 'Food', 3000), item('k', 'Soap', 600)]), receipt('r2', 'Shop', 'me', ['me', 'ali', 'sara'], [item('j', 'Gift', 900)])] });
+  const s = split({ pairs: 1, people: [ME, ALI, SARA], receipts: [receipt('r1', 'Market', 'me', ['me', 'ali', 'sara'], [item('i', 'Food', 3000), item('k', 'Soap', 600)]), receipt('r2', 'Shop', 'me', ['me', 'ali', 'sara'], [item('j', 'Gift', 900)])] });
   const { page } = await open({ tab: 'split', data: { [SPLITS]: [s] } });
   await page.click('[data-sp-open=g]');
   await page.click('[data-pay=ali]'); await page.click('[data-payr=r2]');
@@ -110,16 +112,17 @@ test('with several receipts, tap a person and then a receipt or one of its items
 });
 
 test('tax and tip follow the items, and every cent has an owner', async ({ open }) => {
-  for (const mode of ['eq', 'it']) {
-    const s = dinner({ mode }, { extras: [{ id: 'x', n: 'Tax', c: 629, m: 'prop' }, { id: 'y', n: 'Tip', c: 701, m: 'equal' }, { id: 'z', n: 'Coupon', c: -101, m: 'prop' }], total: 5423 });
+  for (const [mode, pairs] of [['eq', 0], ['it', 0], ['eq', 1], ['it', 1]]) {
+    const s = dinner({ mode, pairs }, { extras: [{ id: 'x', n: 'Tax', c: 629, m: 'prop' }, { id: 'y', n: 'Tip', c: 701, m: 'equal' }, { id: 'z', n: 'Coupon', c: -101, m: 'prop' }], total: 5423 });
     s.receipts[0].items[0].by = 'me'; s.receipts[0].items[1].by = 'mona';
     const { page } = await open({ tab: 'split', data: { [SPLITS]: [s] } });
     const g = await page.evaluate(s => { const G = gcompute(s); return { ...G, rs: G.rs.map(r => r.owed) }; }, s);
     expect(g.paid.me + g.paid.mona).toBe(5423);
     expect(g.share.me + g.share.mona + g.share.h).toBe(5423);
     for (const p of ['me', 'mona', 'h']) // the payments give everyone exactly what they are owed
-      expect(g.tr.reduce((a, x) => a + (x.t === p ? x.a : x.f === p ? -x.a : 0), 0)).toBe(g.net[p]);
-    for (const x of g.tr) // the lines on a card add up to its amount
+      expect(g.tr.reduce((a, x) => a + (x.t === p ? x.a : x.f === p ? -x.a : 0), 0)).toBe(g.bal[p]);
+    expect(g.bal.me).toBe(g.paid.me - g.share.me);
+    for (const x of g.pairs) // the lines on a card add up to its amount
       expect(g.rs[0].reduce((a, o) => a + (o.id === x.f && o.by === x.t ? o.c : o.id === x.t && o.by === x.f ? -o.c : 0), 0)).toBe(x.a);
   }
 });
@@ -143,4 +146,61 @@ test('joining two receipts keeps who paid for each', async ({ open }) => {
   await page.click('[data-rc=r2]'); await page.click('[data-menu]'); await page.click('[data-mmv]'); await page.click('[data-join=r1]');
   await page.click('[data-rcnext]'); await page.click('[data-step=sum]');
   await expect(page.locator('.rs1')).toHaveText([/Ali pays you\s*\$10\.00/]);
+});
+
+test('ticked payments stay when the way to settle changes, and only the rest is worked out', async ({ open }) => {
+  const s = dinner(); s.receipts[0].items[0].by = 'me'; s.receipts[0].items[1].by = 'mona';
+  const { page, saved } = await open({ tab: 'split', data: { [SPLITS]: [s] } });
+  const list = l => expect(page.locator('.rs1')).toHaveText(l);
+  await page.click('[data-sp-open=g]');
+  // paid $8.33 person to person, then the fewest payments
+  await page.click('[data-how=pairs]'); await page.locator('.stk').first().click();
+  await page.click('[data-how=few]');
+  await list([/Hamid pays you\s*\$8\.33/, /Hamid pays Mona\s*\$2\.97/, /Hamid pays you\s*\$2\.68/]);
+  await page.locator('.stk').last().click();
+  await list([/Hamid pays you\s*\$11\.01/, /Hamid pays Mona\s*\$2\.97/]);
+  expect((await saved(SPLITS))[0].settled).toEqual({ 'h>me': 1101 });
+  // paid $11.01 with the fewest payments, then person to person: nobody sends money back
+  await page.click('[data-how=pairs]');
+  await list([/Hamid pays you\s*\$11\.01/, /Hamid pays Mona\s*\$2\.97/]);
+  await page.locator('.stk').last().click();
+  await list([/Hamid pays you\s*\$11\.01/, /Hamid pays Mona\s*\$2\.97/]);
+  await page.click('[data-sp-back]');
+  await expect(page.locator('.spc')).toContainText('All settled');
+});
+
+test('the details of a payment and the shared text match the chosen way', async ({ open }) => {
+  const s = dinner(); s.receipts[0].items[0].by = 'me'; s.receipts[0].items[1].by = 'mona';
+  const { page, saved } = await open({ tab: 'split', data: { [SPLITS]: [s] } });
+  await page.click('[data-sp-open=g]');
+  await page.click('[data-pop="h>me"]');
+  await expect(page.locator('.rs1 .prl')).toHaveText(/\$8\.33.*\$5\.65\s*Goes to Mona\s*−\$2\.97/);
+  const text = async () => page.evaluate(g => msgFor(g, gcompute(g), 'mona'), (await saved(SPLITS))[0]);
+  expect(await text()).not.toMatch(/send/);
+  await page.click('[data-how=pairs]');
+  expect(await text()).toMatch(/send \$2\.68/);
+});
+
+test('any mix of ticks and switches ends with everyone even', async ({ open }) => {
+  const { page } = await open({ tab: 'split', data: {} });
+  const bad = await page.evaluate(() => {
+    let seed = 7; const rnd = n => (seed = seed * 16807 % 2147483647) % n, out = [];
+    for (let k = 0; k < 400; k++) {
+      const ids = ['me', 'a', 'b', 'c', 'd'].slice(0, 2 + rnd(4)), w = () => Object.fromEntries(ids.filter(() => rnd(3)).map(i => [i, 1 + rnd(2)]));
+      const g = { id: 'g', mode: rnd(2) ? 'eq' : 'it', people: ids.map(id => ({ id, n: id })), settled: {}, receipts: [0, 1].map(r => ({ id: 'r' + r, store: '', date: '2026-12-08', payer: ids[rnd(ids.length)], ppl: ids.slice(),
+        items: [0, 1, 2].map(i => { const x = w(); return { id: r + 'i' + i, n: 'x', p: rnd(5000), tax: !!rnd(2), w: Object.keys(x).length ? x : { me: 1 }, by: rnd(2) ? ids[rnd(ids.length)] : undefined }; }), extras: [{ id: 'e' + r, n: 'Tax', c: rnd(900) - 100, m: ['tax', 'equal', 'prop'][rnd(3)] }], files: [], total: null })) };
+      const G0 = gcompute(g);
+      for (let n = 0; n < 60; n++) {
+        if (rnd(3) === 0) g.pairs = g.pairs ? 0 : 1;
+        const G = gcompute(g); if (!G.tr.length) break;
+        for (const p of ids) { const v = G.tr.reduce((a, x) => a + (x.t === p ? x.a : x.f === p ? -x.a : 0), 0); if (v !== G.bal[p]) out.push([k, 'balance', p, v, G.bal[p]]); }
+        const x = G.tr[rnd(G.tr.length)]; g.settled[x.f + '>' + x.t] = (g.settled[x.f + '>' + x.t] || 0) + x.a;
+      }
+      const G = gcompute(g), left = Object.values(G.bal).some(v => v) || G.tr.length;
+      if (left) out.push([k, 'not settled']);
+      if (G0.total !== Object.values(G0.share).reduce((a, b) => a + b, 0)) out.push([k, 'total']);
+    }
+    return out;
+  });
+  expect(bad).toEqual([]);
 });
