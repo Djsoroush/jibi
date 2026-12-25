@@ -38,6 +38,8 @@ This is the feature I’m most proud of. Take a photo, tap who had what, and Jib
   discounts (*rabais*) and tips.
 - **Fair to the cent.** Tax goes to the people who bought taxed items, a deposit follows its bottle, and a discount
   lowers the price of its own item.
+- **Different people can pay for different things.** Tap a person, then what they paid for. Settle with the fewest
+  payments or person to person, then send each friend a picture with only their part.
 - **It checks its own work.** Jibi compares the items with the printed total. If they don’t match, it reads the photo
   again another way and marks what you should check.
 - **It learns from you.** Correct a name, or mark an item as taxed, and Jibi remembers it for the next purchase.
@@ -87,7 +89,7 @@ flowchart LR
 | **Plain HTML, CSS and JavaScript** | One file, with nothing to install or compile. |
 | **Money counted in cents when splitting** | The shares always add up to the exact total. |
 | **A test page before a release** | I try new features on a real iPhone, with sample data, before they go live. |
-| **Automatic tests in a real browser** | GitHub runs more than 60 of them on every change: dates, splits, backups, offline use and French receipts. |
+| **Automatic tests in a real browser** | GitHub runs more than 80 of them on every change: dates, splits, backups, offline use and French receipts. |
 
 **Built with:** HTML, CSS, JavaScript, Tesseract.js, PDF.js, Service Worker, Playwright and GitHub Actions.
 More detail: [how Jibi works](docs/TECHNICAL.md) · [changelog](CHANGELOG.md).
