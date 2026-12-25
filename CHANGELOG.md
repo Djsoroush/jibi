@@ -3,7 +3,7 @@
 **2026-12-25**
 - Split: tap a person, then tap what they paid for, so different people can pay for different items or receipts.
 - Split: settle with the fewest payments, or person to person. Payments you ticked stay, and only the rest is worked out again.
-- Split: share a picture instead of a long message, and choose what it shows: items, who paid, total and shares, date.
+- Split: share a receipt picture instead of a long message, and choose what it shows: items, who paid, total and shares, date. One friend gets the same receipt with only their part.
 - Fixed: joining two receipts keeps who paid for each.
 
 **2026-12-24**
