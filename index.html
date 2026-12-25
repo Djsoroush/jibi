@@ -103,6 +103,15 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .fs{display:flex;gap:8px;overflow-x:auto;margin:18px -16px 12px;padding:2px 16px;scrollbar-width:none}.fs button{flex:none;border:0;border-radius:999px;background:var(--card);font-size:15px;color:var(--mute)}.fs [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .sum{display:flex;justify-content:space-between;gap:10px;margin:0 2px 10px;color:var(--mute);font-size:14px;font-weight:600}
 .estn{font-size:14px;color:var(--mute);font-weight:600;margin:10px 2px 0}
+.hsg{margin-bottom:14px}
+.hbar{display:flex;gap:10px}.hbar label{flex:1;display:flex;flex-direction:row;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:0 14px;color:var(--mute)}.hbar label input{border:0;background:none;padding:0;min-height:50px;font-weight:600;color:var(--ink);outline:0;-webkit-appearance:none;appearance:none}.hbar label input::placeholder{color:var(--mute);opacity:1}.hbar label:focus-within,.hdp:focus-within{outline:3px solid var(--yel);outline-offset:2px}
+.hdp{position:relative;width:52px;flex:none;border-radius:16px;background:var(--card);display:grid;place-items:center;overflow:hidden}.hdp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.hold{margin-top:16px}
+.hh{margin:14px 2px 0!important;font-size:19px!important}
+.tot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tot div{background:var(--card);border-radius:18px;padding:12px 14px}.tot small{display:block;color:var(--mute);font-size:14px;font-weight:600}.tot b{font-size:23px;font-weight:800;letter-spacing:-.5px}
+.yb{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;text-align:center}.yb span{display:flex;align-items:flex-end;justify-content:center;height:90px;margin:4px 0}.yb i{display:block;width:100%;max-width:36px;border-radius:6px 6px 0 0;background:var(--line)}.yb div:last-child i{background:var(--tc)}.yb small{display:block;font-size:12px;font-weight:700;color:var(--mute);white-space:nowrap}
+.chg{margin:0;text-align:center;color:var(--mute);font-weight:700;font-size:15px}
+.ls .hrw{justify-content:space-between;gap:12px;padding:11px 14px}.hrw b{font-weight:700}.hrw>b{font-weight:800;font-size:17px;white-space:nowrap}.hrw small{display:block;color:var(--mute);font-size:14px;font-weight:600}
 .addb{background:var(--yel);color:#101418;border-color:var(--yel)}
 .wide{width:100%}
 .list{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
@@ -482,6 +491,7 @@ tour:'Welcome tour',tourS:'The short intro from the start',tSkip:'Skip',tGo:'Let
 ['Split a bill with one photo','*Take a photo of the receipt.* Jibi reads the items, you pick who had what, and it works out who owes whom.'],
 ['Your data stays on your phone','*No account, no sign-up.* Your payments and receipts are saved only here. Nobody else can see them, not even the maker of Jibi. Back up in Settings now and then.'],
 ['Start with one payment','Tap the yellow + and enter a name and a due date. *Jibi keeps track of the rest.*']],
+toPay:'To pay',hist:'History',hFind:'Search past payments',hDate:'Go to a date',hClr:'All dates',paidOn:d=>`Paid ${d}`,dueOn:d=>`Due ${d}`,duePd:(d,w)=>`Due ${d}, paid ${w}`,paidV:v=>`${v} paid`,hNone:'Nothing paid yet. Every payment you mark as paid will be kept here.',hNo:'No past payments found.',hNoD:'Nothing paid on this day.',hBef:'Just before',hAft:'Just after',hRest:m=>`Rest of ${m}`,hOld:'Show earlier months',hTitle:'Payment history',hSum:'Paid so far',hAvg:'On average',hMore:v=>`${v} more than the time before`,hLess:v=>`${v} less than the time before`,hSame:'Same as the time before',hDay:'Paid on',hGone:'Deleted',hKept:n=>`${n} deleted. Its history stays.`,hDel:'Delete this history',hDelOk:n=>`History of ${n} deleted`,
 foot:'Never enter card numbers or passwords.',pv:'SAMPLE DATA. Every name and amount here is invented. Nothing is saved.'},
 fa:{title:'جیبی',nextL:'پرداخت بعدی',redL:'نمایش قرمز وقتی سررسید نزدیک است',upL:'پرداخت‌های پیش رو',totL:'جمع این ماه',navH:'خانه',navC:'تقویم',navP:'پرداخت‌ها',add:'افزودن پرداخت',edit:'ویرایش',paid:'پرداخت شد',markPaid:'پرداخت کردم',days:n=>`${N(n)} روز`,
 card:'کارت اعتباری',bill:'قبض',inst:'قسط',once:'یک‌باره',cards:'کارت‌ها',bills:'قبض‌ها',insts:'اقساط',onces:'یک‌باره',
@@ -502,6 +512,7 @@ tour:'آشنایی با جیبی',tourS:'همان معرفی کوتاه شروع
 ['عکس بگیرید، دنگ‌ها معلوم می‌شود','جیبی رسید را می‌خواند. شما فقط بگویید هر چیز مال کی بوده، *حساب‌وکتابش با جیبی.*'],
 ['اطلاعاتتان پیش خودتان می‌ماند','*نه حساب کاربری می‌خواهد، نه ثبت‌نام.* همه‌چیز فقط روی همین گوشی است و هیچ‌کس، حتی سازنده جیبی، آن را نمی‌بیند. گاهی هم از تنظیمات یک پشتیبان بگیرید تا خیالتان راحت باشد.'],
 ['با یک پرداخت شروع کنید','دکمه زرد + را بزنید و اسم و تاریخ سررسید را بنویسید. *حواس جیبی به بقیه‌اش هست.*']],
+toPay:'پیش رو',hist:'سابقه',hFind:'جستجو در پرداخت‌های قبلی',hDate:'رفتن به یک تاریخ',hClr:'همه تاریخ‌ها',paidOn:d=>`${d} پرداخت شد`,dueOn:d=>`سررسید ${d}`,duePd:(d,w)=>`سررسید ${d}، پرداخت ${w}`,paidV:v=>`${v} پرداختی`,hNone:'هنوز پرداختی ثبت نشده. هر پرداختی که علامت بزنید، اینجا می‌ماند.',hNo:'چیزی پیدا نشد.',hNoD:'این روز پرداختی نداشتید.',hBef:'آخرین پرداخت قبل از آن',hAft:'اولین پرداخت بعد از آن',hRest:m=>`بقیه ${m}`,hOld:'ماه‌های قدیمی‌تر',hTitle:'سابقه پرداخت',hSum:'جمع پرداختی تا امروز',hAvg:'میانگین هر بار',hMore:v=>`${v} بیشتر از دفعه قبل`,hLess:v=>`${v} کمتر از دفعه قبل`,hSame:'به اندازه دفعه قبل',hDay:'روز پرداخت',hGone:'حذف‌شده',hKept:n=>`${n} حذف شد، ولی سابقه‌اش می‌ماند.`,hDel:'پاک کردن این سابقه',hDelOk:n=>`سابقه ${n} پاک شد`,
 foot:'هرگز شماره کارت یا رمز عبور وارد نکنید.',pv:'داده‌های نمونه: همه نام‌ها و مبلغ‌ها ساختگی‌اند. چیزی ذخیره نمی‌شود.'}
 };
 const $=i=>document.getElementById(i);
@@ -511,6 +522,7 @@ const setToday=()=>{const n=new Date();today=new Date(n.getFullYear(),n.getMonth
 let P={lang:'en',rem:3,seg:'card',th:'dark'};
 try{Object.assign(P,JSON.parse(localStorage.getItem('mp-prefs'))||{})}catch(e){}
 if(P.lang!='fa')P.lang='en';if(!['dark','light','auto'].includes(P.th))P.th='dark';if(![1,2,3,5,7].includes(P.rem))P.rem=3;if(!['card','bill','inst','once'].includes(P.seg))P.seg='card';if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(P.calT))delete P.calT;if(typeof P.name!='string')delete P.name;
+let past=[]; // the history of deleted payments
 let items=[],undoItem=null,undoT,view=0,cv=0,tab='home',editId=null,fType='bill',noteKey='',pf='all',calSel=null,dtl=null;
 const t_=()=>T[P.lang];
 const loc=()=>P.lang=='fa'?'fa-IR-u-ca-gregory':'en-CA';
@@ -522,7 +534,7 @@ const pd=s=>{const[a,b,c]=String(s).split('-').map(Number);return new Date(a,b-1
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const addM=(d,n,md)=>{const y=d.getFullYear(),m=d.getMonth()+n,last=new Date(y,m+1,0).getDate();return new Date(y,m,Math.min(md||d.getDate(),last))};
-const cnt=it=>it.t=='once'?1:(it.c||Infinity);
+const cnt=it=>it.x?0:it.t=='once'?1:(it.c||Infinity); // it.x: a deleted payment, only its past is left
 // a negative number is a payment made before the schedule was changed: they are kept in it.h
 const occAt=(it,i)=>{if(i<0)return pd(it.h[-i-1].d);const s=pd(it.s);return it.u=='w'?addD(s,7*(it.e||1)*i):addM(s,(it.e||1)*i,it.md)};
 // auto pay only covers due dates from the day it was turned on (it.ap0), so a late payment stays late
@@ -546,34 +558,50 @@ const daysTo=d=>Math.round((d-today)/864e5);
 const urg=dd=>dd<=P.rem?'r':dd<=7?'o':'g';
 const when=dd=>dd<0?t_().late(-dd):t_().inD(dd);
 const monthOf=ym=>[new Date(Math.floor(ym/12),ym%12,1),new Date(Math.floor(ym/12),ym%12+1,0)];
-const inMonth=ym=>{const[a,b]=monthOf(ym);return items.flatMap(it=>occsIn(it,a,b)).sort((x,y)=>x.d-y.d)};
+const inMonth=ym=>{const[a,b]=monthOf(ym);return[...items,...past].flatMap(it=>occsIn(it,a,b)).sort((x,y)=>x.d-y.d)};
 // every save goes through here, so a full phone is never silent
 let noSave=false;
 function store(k,v){if(PREVIEW)return true;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){if(!noSave)setTimeout(()=>say(t_().full));noSave=true;showNote('full');return false}
-  if(noSave&&k!='mp-prefs'){noSave=false;[[LK,items],[SK,splits],[GK,groups]].forEach(([a,b])=>store(a,b));if(!noSave&&noteKey=='full')showNote('')}return true}
+  if(noSave&&k!='mp-prefs'){noSave=false;[[LK,items],[HK,past],[SK,splits],[GK,groups]].forEach(([a,b])=>store(a,b));if(!noSave&&noteKey=='full')showNote('')}return true}
 const savePrefs=()=>store('mp-prefs',P);
 const LK='mp-items-local';
+const HK='jibi-past',savePast=()=>store(HK,past);
 const saveLocal=()=>store(LK,items);
-function put(it){const b=JSON.parse(JSON.stringify(it)),i=items.findIndex(x=>x.id==it.id);i<0?items.push(b):items[i]=b;saveLocal();render()}
-function drop(id){items=items.filter(x=>x.id!=id);saveLocal();render()}
+const itm=id=>items.find(x=>x.id==id)||past.find(x=>x.id==id);
+// the day a payment was really paid: kept since the history was added, so older payments only know their due date
+const paidDay=(it,i)=>{const d=i<0?it.h[-i-1].w:(it.pd&&it.pd[i])||(auto(it,i)?iso(occAt(it,i)):null);return d?pd(d):null};
+const pastOf=(it,l)=>l.map(i=>{const x=amtOf(it,i),w=paidDay(it,i),o={d:iso(occAt(it,i)),a:x.k=='none'?null:x.v};if(w)o.w=iso(w);return o});
+// everything that was paid, newest first; k is the day it is listed under
+const paidOf=it=>[...(it.h||[]).map((_,j)=>-j-1),...paidAll(it)].map(i=>{const d=occAt(it,i),w=paidDay(it,i);return{it,i,d,w,k:w||d}});
+const paidList=()=>[...items,...past].flatMap(paidOf).sort((a,b)=>b.k-a.k||b.d-a.d);
+// how many months back the oldest payment is
+const backM=()=>{let m=cur;for(const it of[...items,...past])for(const d of[...(it.x?[]:[occAt(it,0)]),...(it.h||[]).map(x=>pd(x.d))])m=Math.min(m,d.getFullYear()*12+d.getMonth());return m-cur};
+function put(it){if(past.some(x=>x.id==it.id)){past=past.filter(x=>x.id!=it.id);savePast()}const b=JSON.parse(JSON.stringify(it)),i=items.findIndex(x=>x.id==it.id);i<0?items.push(b):items[i]=b;saveLocal();render()}
+function drop(id){const it=items.find(x=>x.id==id),h=it?(it.h||[]).concat(pastOf(it,paidAll(it))):[];
+  if(h.length){past=past.filter(x=>x.id!=id).concat({id:it.id,t:it.t,n:it.n,a:0,s:it.s,e:1,u:'m',p:[],h,x:1});savePast()}
+  items=items.filter(x=>x.id!=id);saveLocal();render()}
 function showNote(k){noteKey=k;const n=$('note');n.hidden=!k;if(k)n.textContent=t_()[k]}
 
 function seed(){
   const day=d=>new Date(today.getFullYear(),today.getMonth(),d);
   const L=[
-    ['card','Everyday credit card','کارت اعتباری روزمره',420,addM(day(22),-2),1,'m'],
-    ['card','Travel credit card','کارت اعتباری سفر',185,addM(day(3),-2),1,'m'],
-    ['bill','Rent','اجاره خانه',1000,addM(day(1),-2),1,'m',0,1],
-    ['bill','Phone plan','قبض موبایل',40,addM(day(26),-2),1,'m',0,1],
-    ['bill','Bus pass','کارت ماهانه اتوبوس',60,addM(day(28),-2),1,'m'],
+    ['card','Everyday credit card','کارت اعتباری روزمره',420,addM(day(22),-9),1,'m'],
+    ['card','Travel credit card','کارت اعتباری سفر',185,addM(day(3),-9),1,'m'],
+    ['bill','Rent','اجاره خانه',1000,addM(day(1),-9),1,'m',0,1],
+    ['bill','Phone plan','قبض موبایل',40,addM(day(26),-9),1,'m',0,1],
+    ['bill','Bus pass','کارت ماهانه اتوبوس',60,addM(day(28),-9),1,'m'],
     ['bill','Gym','باشگاه',20,addD(today,-25),2,'w',0,1],
-    ['bill','Music app','برنامه موسیقی',10,addM(day(12),-2),1,'m',0,1],
+    ['bill','Music app','برنامه موسیقی',10,addM(day(12),-9),1,'m',0,1],
     ['inst','New laptop','لپ‌تاپ نو',100,addM(day(15),-3),1,'m',12],
     ['inst','Winter jacket (pay in 4)','کاپشن زمستانی (۴ قسط)',45,addD(today,-8),2,'w',4],
     ['once','Concert tickets','بلیت کنسرت',80,addM(day(9),1),1,'m']];
-  return L.map(([t,en,fa,a,s,e,u,c,ap],j)=>{const it={id:'s'+j,t,n:{en,fa},a,s:iso(s),e,u,p:[]};if(c)it.c=c;if(ap)it.ap=true;
-    for(let i=0;i<cnt(it)&&i<600;i++){if(occAt(it,i)<today)it.p.push(i);else break}
-    if(t=='card'){it.a=0;it.am=j==0?{0:300,1:250,2:200}:{0:100,1:150,2:120}}return it});
+  const am=[[310,285.4,402.15,350,298,365.2,512.8,300,250,200],[95,140,210,640.5,380,115,160,100,150,120]];
+  // a payment that was deleted, but whose past stays
+  past=[{id:'s90',t:'bill',n:{en:'Old internet plan',fa:'اینترنت قبلی'},a:0,s:iso(day(1)),e:1,u:'m',p:[],x:1,h:[8,7,6,5].map(m=>{const d=addM(day(17),-m);return{d:iso(d),a:55,w:iso(addD(d,-1))}})}];
+  return L.map(([t,en,fa,a,s,e,u,c,ap],j)=>{const it={id:'s'+j,t,n:{en,fa},a,s:iso(s),e,u,p:[]};if(c)it.c=c;if(ap)it.ap=true;else it.pd={};
+    for(let i=0;i<cnt(it)&&i<600;i++){if(occAt(it,i)<today){it.p.push(i);if(!ap)it.pd[i]=iso(addD(occAt(it,i),-[0,2,1,0,3][(i+j)%5]))}else break}
+    if(j==3)it.am={0:34,1:34,2:34,3:34};
+    if(t=='card'){it.a=0;it.am={...am[j]}}return it});
 }
 
 const X_='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',OK_='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
@@ -585,7 +613,7 @@ const rowAmt=x=>{const a=amtOf(x.it,x.i);return a.k=='none'?'':`<span class="a">
 const addAmt=x=>amtOf(x.it,x.i).k=='none'?`<button class="adda" data-am="${esc(x.it.id)}" data-i="${x.i}">${esc(t_().addAmt)}</button>`:'';
 function row(x,noDate){
   const t=t_(),p=isP(x.it,x.i),dd=daysTo(x.d);
-  const sub=p?t.paid+(noDate?'':cma()+fd(x.d)):t.inN(dd)+(noDate||dd==0||dd==1?'':cma()+fd(x.d));
+  const w=p&&paidDay(x.it,x.i),sub=w?(noDate||+w==+x.d?t.paidOn(fd(w)):t.duePd(fd(x.d),fd(w))):p?t.paid+(noDate?'':cma()+fd(x.d)):t.inN(dd)+(noDate||dd==0||dd==1?'':cma()+fd(x.d));
   return`<li class="${p?'pd':''}"><button class="rw" ${key(x)}>${tic(x.it.t)}<span><b>${esc(nm(x.it))}</b><small class="${hot(x)?'r':''}">${esc(sub)}</small></span>${rowAmt(x)}</button>${x.i<0?'':addAmt(x)}${x.i<0?`<span class="tk" role="img" aria-label="${esc(t.paid)}"><i>${OK_}</i></span>`:auto(x.it,x.i)?`<span class="au">${ic('ap')}${esc(t.auto)}</span>`:`<button class="tk" data-pay="${esc(x.it.id)}" data-i="${x.i}" aria-pressed="${p}" aria-label="${esc(t.markPaid)}: ${esc(nm(x.it))}"><i>${OK_}</i></button>`}</li>`;
 }
 const monthHead=(ym,a,lo,hi,v)=>{const t=t_();return`<div class="mh"><h2>${esc(fd(monthOf(ym)[0],{month:'long',year:'numeric'}))}</h2><div><button data-${a}="-1" aria-label="${esc(t.prevM)}"${v<=lo?' disabled':''}>${AR_(-1)}</button><button data-${a}="1" aria-label="${esc(t.nextM)}"${v>=hi?' disabled':''}>${AR_(1)}</button></div></div>`};
@@ -617,17 +645,50 @@ function renderCal(){
     g+=`<button class="day${+dt==+today?' td':''}" data-day="${k}" aria-pressed="${calSel==k}" aria-label="${esc(fd(dt,{month:'long',day:'numeric'}))}${ds.length?cma()+esc(t.items(ds.length)):''}"><em>${esc(N(d))}</em><span class="dots">${ds.slice(0,4).map(x=>`<i class="tc-${x.it.t}${isP(x.it,x.i)?' p':''}"></i>`).join('')}</span></button>`;
   }
   const xs=calSel?ml.filter(x=>iso(x.d)==calSel):ml;
-  $('v-cal').innerHTML=monthHead(ym,'cm',-1,11,view)+`<div class="grid">${g}</div><div class="leg">${TYPES.map(k=>`<span class="tc-${k}"><i></i>${esc(lab[k])}</span>`).join('')}</div>
+  $('v-cal').innerHTML=monthHead(ym,'cm',Math.min(-1,backM()),11,view)+`<div class="grid">${g}</div><div class="leg">${TYPES.map(k=>`<span class="tc-${k}"><i></i>${esc(lab[k])}</span>`).join('')}</div>
   <div class="sec"><h2>${esc(calSel?fd(pd(calSel),{weekday:'long',month:'short',day:'numeric'}):t.whole)}</h2>${calSel?`<button data-day="">${esc(t.whole)}</button>`:`<span>${esc(t.totV(money(ml.reduce((s,x)=>s+av(x),0))))}</span>`}</div>
   <ul class="ls">${xs.length?xs.map(x=>row(x,!!calSel)).join(''):`<li class="emp">${esc(calSel?t.noneD:t.noneM)}</li>`}</ul>`;
 }
 
+let ph=false,hf='all',hq='',hd=null,hn=12; // History: open, type, search, day, months shown
+const CALP='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',FIND='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>';
+const paySeg=()=>{const t=t_();return`<div class="sg hsg" role="group">${[[0,t.toPay],[1,t.hist]].map(([k,l])=>`<button data-ph="${k}" aria-pressed="${ph==!!k}">${esc(l)}</button>`).join('')}</div>`};
+const sumPaid=l=>l.reduce((s,x)=>s+av(x),0);
+const hrow=x=>{const t=t_();return`<li><button class="rw" ${key(x)}>${tic(x.it.t)}<span><b>${esc(nm(x.it))}</b><small>${esc(x.w?t.paidOn(fd(x.w)):t.dueOn(fd(x.d)))}${x.it.x?cma()+esc(t.hGone):''}</small></span>${rowAmt(x)}</button>${x.i<0?'':addAmt(x)}</li>`};
+const hsec=(h,l,more)=>`<div class="sec"><h2>${esc(h)}</h2>${more||(l.length?`<span>${esc(t_().paidV(money(sumPaid(l))))}</span>`:'')}</div>${l.length?`<ul class="ls">${l.map(hrow).join('')}</ul>`:''}`;
+const mName=d=>fd(d,{month:'long',year:'numeric'}),mNo=d=>d.getFullYear()*12+d.getMonth();
+function histList(){
+  const t=t_(),all=paidList();if(!all.length)return`<ul class="ls"><li class="emp">${esc(t.hNone)}</li></ul>`;
+  const q=hq.trim().toLowerCase(),l=all.filter(x=>(hf=='all'||x.it.t==hf)&&nm(x.it).toLowerCase().includes(q)),none=`<ul class="ls"><li class="emp">${esc(t.hNo)}</li></ul>`;
+  if(hd){ // one day, then the rest of its month; an empty day shows what is closest to it
+    const D=pd(hd),day=l.filter(x=>+x.k==+D),near=[],clr=`<button data-hc="1">${esc(t.hClr)}</button>`;
+    let o=hsec(fd(D,{weekday:'long',month:'long',day:'numeric',year:'numeric'}),day,clr);
+    if(!day.length){o+=`<ul class="ls"><li class="emp">${esc(t.hNoD)}</li></ul>`;
+      const b=l.find(x=>x.k<D),a=l.filter(x=>x.k>D).pop();
+      [[t.hBef,b],[t.hAft,a]].forEach(([h,x])=>{if(!x)return;const s=l.filter(z=>+z.k==+x.k);near.push(...s);o+=hsec(h,s)})}
+    const rest=l.filter(x=>mNo(x.k)==mNo(D)&&!day.includes(x)&&!near.includes(x));
+    return o+(rest.length?hsec(t.hRest(mName(D)),rest):'')}
+  if(!l.length)return none;
+  const ms=[...new Set(l.map(x=>mNo(x.k)))];
+  return ms.slice(0,hn).map(m=>hsec(mName(monthOf(m)[0]),l.filter(x=>mNo(x.k)==m))).join('')+(ms.length>hn?`<button class="wide hold" data-ho="1">${esc(t.hOld)}</button>`:'')}
+const drawHist=()=>{const e=$('h-l');if(e)e.innerHTML=histList()};
+function renderHist(){
+  const t=t_(),lab=labs(),all=paidList(),fx=$('v-pay').querySelector('.fs'),sx=fx?fx.scrollLeft:0,foc=document.activeElement&&document.activeElement.id=='h-q';
+  $('v-pay').innerHTML=paySeg()+(all.length?`<div class="hbar"><label>${FIND}<input id="h-q" type="search" autocomplete="off" placeholder="${esc(t.hFind)}" aria-label="${esc(t.hFind)}"></label><span class="hdp">${CALP}<input id="h-d" type="date" aria-label="${esc(t.hDate)}" min="${iso(all[all.length-1].k)}" max="${iso(all[0].k>today?all[0].k:today)}"></span></div>
+    <div class="fs" role="group">${['all',...TYPES].map(k=>`<button data-hf="${k}" aria-pressed="${hf==k}">${esc(k=='all'?t.all:lab[k])}</button>`).join('')}</div>`:'<div style="height:16px"></div>')+'<div id="h-l"></div>';
+  drawHist();if(!all.length)return;$('h-q').value=hq;$('h-d').value=hd||'';$('v-pay').querySelector('.fs').scrollLeft=sx;if(foc)$('h-q').focus()}
+// only the list is drawn again while someone types or picks a day, so the keyboard and the date wheel stay open
+$('v-pay').addEventListener('input',e=>{if(e.target.id=='h-q'){hq=e.target.value;hn=12;drawHist()}});
+$('v-pay').addEventListener('change',e=>{if(e.target.id=='h-d'){hd=okDay(e.target.value)?e.target.value:null;drawHist()}});
+$('v-pay').addEventListener('click',e=>{if(e.target.id=='h-d')try{e.target.showPicker()}catch(x){}});
+
 function renderPay(){
+  if(ph)return renderHist();
   const t=t_(),lab=labs(),cm=inMonth(cur+cv),S=a=>a.reduce((s,x)=>s+av(x),0),tot=S(cm),by=TYPES.map(k=>[k,S(cm.filter(x=>x.it.t==k&&!isP(x.it,x.i)))]),left=by.reduce((s,b)=>s+b[1],0);
   const its=items.filter(i=>pf=='all'||i.t==pf).map(it=>[it,nextDue(it)]).sort((a,b)=>(a[1]?+a[1].d:9e15)-(b[1]?+b[1].d:9e15));
   const pm=its.reduce((s,[i,n])=>{if(i.t=='once'||!n)return s;const a=amtOf(i,n.i).v;return s+(i.u=='w'?a*52/12/(i.e||1):a/(i.e||1))},0);
   const fx=$('v-pay').querySelector('.fs'),sx=fx?fx.scrollLeft:0;
-  $('v-pay').innerHTML=`<div class="cd">${monthHead(cur+cv,'pm',-12,11,cv)}<p><span class="n">${esc(money(left))}</span> <span class="s">${esc(t.leftP)}</span></p>
+  $('v-pay').innerHTML=paySeg()+`<div class="cd">${monthHead(cur+cv,'pm',Math.min(-12,backM()),11,cv)}<p><span class="n">${esc(money(left))}</span> <span class="s">${esc(t.leftP)}</span></p>
     <div class="stb" role="img" aria-label="${esc(by.map(([k,v])=>lab[k]+' '+money(v)).join(cma()))}">${by.filter(b=>b[1]>0).map(([k,v])=>`<i class="tc-${k}" style="flex:${v} 0 0"></i>`).join('')}${tot-left>0||!tot?`<i class="z" style="flex:${tot-left||1} 0 0"></i>`:''}</div>
     <div class="ks">${by.map(([k,v])=>`<div class="tc-${k}"><span><i></i>${esc(lab[k])}</span><b>${esc(money(v))}</b></div>`).join('')}</div><p class="s">${esc(t.paidOf(money(tot-left),money(tot)))}</p></div>
     <div class="fs" role="group">${['all',...TYPES].map(k=>`<button data-seg="${k}" aria-pressed="${pf==k}">${esc(k=='all'?t.all:lab[k])}</button>`).join('')}</div>
@@ -639,16 +700,32 @@ function renderPay(){
   $('v-pay').querySelector('.fs').scrollLeft=sx;
 }
 
+// everything paid for one payment: the sum, the last six amounts as bars, and the list
+const hsub=x=>x.w?t_().paidOn(fd(x.w)):t_().dueOn(fd(x.d));
+function ownHist(it){
+  const t=t_(),l=paidOf(it).sort((a,b)=>b.d-a.d);if(!l.length||it.t=='once'&&!it.x)return'';
+  const k=l.filter(x=>amtOf(x.it,x.i).k=='set'),six=k.slice(0,6).reverse(),mx=Math.max(...six.map(av),.01),c=k.length>1?Math.round((av(k[0])-av(k[1]))*100)/100:0,wk=it.u=='w';
+  return`<h4 class="hh">${esc(t.hTitle)}</h4>${k.length>1?`<div class="tot"><div><small>${esc(t.hSum)}</small><b>${esc(money(sumPaid(k)))}</b></div><div><small>${esc(t.hAvg)}</small><b>${esc(money(sumPaid(k)/k.length))}</b></div></div>
+    <div class="yb tc-${it.t}" aria-hidden="true">${six.map(x=>`<div><small>${esc(money(av(x)))}</small><span><i style="height:${Math.max(3,av(x)/mx*100)}%"></i></span><small>${esc(fd(x.d,wk?undefined:{month:'short'}))}</small></div>`).join('')}</div>
+    <p class="chg">${esc(c?(c>0?t.hMore:t.hLess)(money(Math.abs(c))):t.hSame)}</p>`:''}
+    <ul class="ls">${l.map(x=>{const a=amtOf(it,x.i);return`<li class="hrw"><span><b>${esc(wk?fd(x.d,{month:'long',day:'numeric',year:'numeric'}):mName(x.d))}</b><small data-hr="${x.i}">${esc(hsub(x))}</small></span><b>${esc(a.k=='none'?t.noAmt:money(a.v))}</b></li>`}).join('')}</ul>`}
+// the paid day can be corrected; only the texts change, so the date wheel stays open
+$('dsheet').addEventListener('change',e=>{if(e.target.id!='d-pd'||!dtl)return;const it=items.find(x=>x.id==dtl.id),v=e.target.value;if(!it)return;
+  if(v&&(!okDay(v)||pd(v)>today)){e.target.value=it.pd&&it.pd[dtl.i]||'';return}
+  it.pd={...it.pd};if(v)it.pd[dtl.i]=v;else delete it.pd[dtl.i];if(!Object.keys(it.pd).length)delete it.pd;saveLocal();renderCal();renderPay();
+  const x=paidOf(it).find(z=>z.i==dtl.i);$('d-w').textContent=x.w?t_().paidOn(fd(x.w)):t_().paid;const s=$('df').querySelector(`[data-hr="${dtl.i}"]`);if(s)s.textContent=hsub(x)});
+
 // one payment, opened by tapping it
 function renderDetail(){
-  const sh=$('dsheet'),it=dtl&&items.find(x=>x.id==dtl.id);if(!it||dtl.i<0&&!(it.h||[])[-dtl.i-1]){dtl=null;sh.hidden=true;return}
-  const t=t_(),x={it,i:dtl.i,d:occAt(it,dtl.i)},p=isP(it,x.i),a=amtOf(it,x.i),more=[];
-  if(it.t!='once')more.push(t.freq(it.e||1,it.u));if(it.ap)more.push(t.apT);
+  const sh=$('dsheet'),it=dtl&&itm(dtl.id);if(!it||dtl.i<0&&!(it.h||[])[-dtl.i-1]){dtl=null;sh.hidden=true;return}
+  const t=t_(),x={it,i:dtl.i,d:occAt(it,dtl.i)},p=isP(it,x.i),a=amtOf(it,x.i),more=[],w=p&&paidDay(it,x.i),hand=p&&x.i>=0&&!auto(it,x.i);
+  if(it.x)more.push(t.hGone);else if(it.t!='once')more.push(t.freq(it.e||1,it.u));if(it.ap)more.push(t.apT);
   $('df').innerHTML=`<div class="shh"><h3>${esc(nm(it))}</h3><button type="button" class="gear" data-xs="1" aria-label="${esc(t.closeS)}">${X_}</button></div>
-    <div class="dt">${it.t=='card'&&x.i>=0?`<button type="button" data-am="${esc(it.id)}" data-i="${x.i}">${a.k=='none'?'+ '+esc(t.addAmt):`<b>${esc(money(a.v))}</b><br>${esc(t.chAmt)}`}</button>`:`<b>${esc(money(a.v))}</b>`}<span>${esc(fd(x.d,{weekday:'long',month:'long',day:'numeric'}))}</span><span>${esc(p?t.paid:t.inN(daysTo(x.d)))}</span>${more.length?`<span>${esc(more.join(cma()))}</span>`:''}${it.c&&it.t!='once'?`<span>${esc(t.of(paidN(it)+before(it),it.c+before(it)))}${cma()}${esc(t.endsOn(fd(occAt(it,it.c-1),{month:'short',year:'numeric'})))}</span>`:''}</div>
+    <div class="dt">${it.t=='card'&&x.i>=0?`<button type="button" data-am="${esc(it.id)}" data-i="${x.i}">${a.k=='none'?'+ '+esc(t.addAmt):`<b>${esc(money(a.v))}</b><br>${esc(t.chAmt)}`}</button>`:`<b>${esc(money(a.v))}</b>`}<span>${esc((p?t.dueOn:String)(fd(x.d,{weekday:'long',month:'long',day:'numeric',...(x.d.getFullYear()==today.getFullYear()?{}:{year:'numeric'})})))}</span><span id="d-w">${esc(w?t.paidOn(fd(w)):p?t.paid:t.inN(daysTo(x.d)))}</span>${more.length?`<span>${esc(more.join(cma()))}</span>`:''}${it.c&&it.t!='once'?`<span>${esc(t.of(paidN(it)+before(it),it.c+before(it)))}${cma()}${esc(t.endsOn(fd(occAt(it,it.c-1),{month:'short',year:'numeric'})))}</span>`:''}</div>
     ${x.i<0?'':auto(it,x.i)?`<p class="hint" style="margin:0;text-align:center">${esc(t.apNote)}</p>`:`<button type="button" class="go${p?' off':''}" data-pay="${esc(it.id)}" data-i="${x.i}">${esc(p?t.unpay:t.markPaid)}</button>`}
+    ${hand?`<label class="ro"><span>${esc(t.hDay)}</span><input id="d-pd" type="date" max="${iso(today)}" value="${w?iso(w):''}"></label>`:''}
     ${calFrom(it)<0?'':`<button type="button" class="calb tc-${it.t}" data-cal="${esc(it.id)}">${CALI}${esc(t.calB)}</button>`}
-    <div class="two"><button type="button" class="lk2" data-ed="${esc(it.id)}">${esc(t.edit)}</button><button type="button" class="dl2" data-del="${esc(it.id)}">${esc(t.del)}</button></div>`;
+    ${it.x?`<button type="button" class="dl2" data-hx="${esc(it.id)}">${esc(t.hDel)}</button>`:`<div class="two"><button type="button" class="lk2" data-ed="${esc(it.id)}">${esc(t.edit)}</button><button type="button" class="dl2" data-del="${esc(it.id)}">${esc(t.del)}</button></div>`}${ownHist(it)}`;
   sh.hidden=false;
 }
 function applyTheme(){const R=document.documentElement;R.dataset.theme=P.th;
@@ -706,8 +783,8 @@ $('gear').onclick=()=>{$('setsheet').hidden=false;photoNote()};
 $('rem').onchange=()=>{P.rem=+$('rem').value;render()};
 document.body.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.v){tab=b.dataset.v;if(tab=='cal'){view=0;calSel=iso(today)}try{history.replaceState(null,'','#'+(tab=='home'?'home':tab=='cal'?'calendar':tab=='split'?'split':'payments'))}catch(x){}render();try{scrollTo(0,0)}catch(x){}}
-  else if(b.dataset.pay){const it=items.find(x=>x.id==b.dataset.pay),i=+b.dataset.i;if(!it)return;const p=Array.isArray(it.p)?it.p.slice():[];const j=p.indexOf(i);j<0?p.push(i):p.splice(j,1);const old=JSON.parse(JSON.stringify(it));dtl=null;put({...it,p});if(j<0)say(t_().isP(nm(it)),old);else $('toast').hidden=true}
+  if(b.dataset.v){tab=b.dataset.v;ph=false;if(tab=='cal'){view=0;calSel=iso(today)}try{history.replaceState(null,'','#'+(tab=='home'?'home':tab=='cal'?'calendar':tab=='split'?'split':'payments'))}catch(x){}render();try{scrollTo(0,0)}catch(x){}}
+  else if(b.dataset.pay){const it=items.find(x=>x.id==b.dataset.pay),i=+b.dataset.i;if(!it)return;const p=Array.isArray(it.p)?it.p.slice():[];const j=p.indexOf(i);j<0?p.push(i):p.splice(j,1);const old=JSON.parse(JSON.stringify(it)),pdy={...it.pd};if(j<0)pdy[i]=iso(today);else delete pdy[i];const nw={...it,p,pd:pdy};if(!Object.keys(pdy).length)delete nw.pd;dtl=null;put(nw);if(j<0)say(t_().isP(nm(it)),old);else $('toast').hidden=true}
   else if(b.dataset.xs){dtl=null;$('dsheet').hidden=$('setsheet').hidden=true}
   else if(b.dataset.dt){dtl={id:b.dataset.dt,i:+b.dataset.i};renderDetail()}
   else if(b.dataset.day!=null){calSel=b.dataset.day||null;renderCal()}
@@ -718,10 +795,15 @@ document.body.addEventListener('click',e=>{
     $('as').textContent=t_().stmtS(nm(it),fd(occAt(it,i),{month:'long',day:'numeric'}));$('a-v').value=a.k=='set'?a.v:'';$('a-v').placeholder='';$('asheet').hidden=false;setTimeout(()=>$('a-v').focus(),50)}
   else if(b.dataset.cal){const it=items.find(x=>x.id==b.dataset.cal);if(it)openCal([it])}
   else if(b.dataset.add)openForm(null);
+  else if(b.dataset.ph){ph=b.dataset.ph=='1';hq='';hd=null;hf='all';hn=12;renderPay()}
+  else if(b.dataset.hf){hf=b.dataset.hf;hn=12;renderPay()}
+  else if(b.dataset.hc){hd=null;$('h-d').value='';drawHist()}
+  else if(b.dataset.ho){hn+=12;drawHist()}
+  else if(b.dataset.hx){const it=past.find(x=>x.id==b.dataset.hx);if(!it)return;dtl=null;past=past.filter(x=>x!==it);savePast();render();say(t_().hDelOk(nm(it)),()=>{past.push(it);savePast();render()})}
   else if(b.dataset.seg){pf=b.dataset.seg;if(pf!='all')P.seg=pf;render()}
   else if(b.dataset.ft)formType(b.dataset.ft);
   else if(b.dataset.ed){dtl=null;$('dsheet').hidden=true;openForm(items.find(i=>i.id==b.dataset.ed))}
-  else if(b.dataset.del){const it=items.find(x=>x.id==b.dataset.del);if(!it)return;const old=JSON.parse(JSON.stringify(it));dtl=null;drop(it.id);say(t_().isD(nm(it)),old)}
+  else if(b.dataset.del){const it=items.find(x=>x.id==b.dataset.del);if(!it)return;const old=JSON.parse(JSON.stringify(it));dtl=null;drop(it.id);say(past.some(x=>x.id==it.id)?t_().hKept(nm(it)):t_().isD(nm(it)),old)}
 });
 $('undo').onclick=()=>{if(typeof undoItem=='function')undoItem();else if(undoItem)put(undoItem);undoItem=null;$('toast').hidden=true};
 $('f-x').onclick=closeForm;
@@ -748,10 +830,10 @@ $('f').addEventListener('submit',e=>{
     const pays=paidAll(old);
     if(old.h)it.h=old.h.slice();
     if(same){ // the same schedule: every paid date, and what it cost, stays
-      it.s=old.s;it.p=pays;if(old.md)it.md=old.md;if(old.am)it.am={...old.am};
+      it.s=old.s;it.p=pays;if(old.pd)it.pd={...old.pd};if(old.md)it.md=old.md;if(old.am)it.am={...old.am};
       if(k!='card'&&old.a!=it.a){it.am=it.am||{};pays.forEach(i=>{if(it.am[i]==null)it.am[i]=old.a})}
     }else{ // a new schedule starts at the new date: what was paid before is kept as history
-      const h=pays.map(i=>{const x=amtOf(old,i);return{d:iso(occAt(old,i)),a:x.k=='none'?null:x.v}});
+      const h=pastOf(old,pays);
       if(h.length)it.h=(it.h||[]).concat(h);
       const nx=nextDue(old),day=old.md||pd(old.s).getDate();if(nx&&iso(nx.d)==d&&it.u=='m'&&old.u=='m'&&k!='once'&&day>pd(d).getDate())it.md=day; // the 31st stays the 31st after a short month
       if(nx&&k=='card'&&old.am&&old.am[nx.i]!=null)it.am={0:old.am[nx.i]};
@@ -831,7 +913,7 @@ $('tsl').addEventListener('touchend',e=>{if(!tx0)return;const c=e.changedTouches
 $('tour').addEventListener('keydown',e=>{const d=e.key=='ArrowRight'?1:e.key=='ArrowLeft'?-1:0;if(d)goTour(tk+d);else if(e.key=='Escape')closeTour()});
 // backup / restore
 $('bk').onclick=()=>{
-  const blob=new Blob([JSON.stringify({app:'jibi',v:2,items,splits,groups,name:P.name||''},null,1)],{type:'application/json'});
+  const blob=new Blob([JSON.stringify({app:'jibi',v:2,items,past,splits,groups,name:P.name||''},null,1)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='jibi-backup-'+iso(today)+'.json';document.body.appendChild(a);a.click();a.remove();
 };
 // Data from a backup file or from storage is checked field by field before it is used. A wrong record gives null.
@@ -844,8 +926,10 @@ function cleanItem(o){
   const n=isObj(o.n)?{en:txt(o.n.en),fa:txt(o.n.fa)}:txt(o.n);if(!(isObj(n)?n.en||n.fa:n))return null;
   const it={id:String(o.id),t:o.t,n,a:okN(+o.a)?Math.max(0,+o.a):0,s:o.s,e:whole(o.e,1,520)?+o.e:1,u:o.u=='w'?'w':'m',p:Array.isArray(o.p)?[...new Set(o.p.filter(i=>whole(i,0,5000)).map(Number))]:[]};
   if(whole(o.c,1,5000))it.c=+o.c;if(isObj(o.am))it.am=numMap(o.am,k=>whole(k,0,5000));if(o.ap){it.ap=true;if(okDay(o.ap0))it.ap0=o.ap0}if(whole(o.md,1,31))it.md=+o.md;
-  if(Array.isArray(o.h)){it.h=o.h.filter(x=>isObj(x)&&okDay(x.d)).map(x=>({d:x.d,a:okN(x.a)?x.a:null}));if(!it.h.length)delete it.h}
+  if(Array.isArray(o.h)){it.h=o.h.filter(x=>isObj(x)&&okDay(x.d)).map(x=>({d:x.d,a:okN(x.a)?x.a:null,...(okDay(x.w)?{w:x.w}:{})}));if(!it.h.length)delete it.h}
+  if(isObj(o.pd)){const m={};for(const k of Object.keys(o.pd))if(whole(k,0,5000)&&okDay(o.pd[k]))m[k]=o.pd[k];if(Object.keys(m).length)it.pd=m}if(o.x)it.x=1;
   return it}
+const cleanPast=o=>{const it=cleanItem(o);return it&&it.x&&it.h?it:null};
 function cleanReceipt(r,people){
   if(!isObj(r)||!okId(r.id)||![r.items,r.extras,r.ppl].every(Array.isArray))return null;
   const its=r.items.map(i=>{if(!isObj(i)||!okId(i.id))return null;const x={id:String(i.id),n:txt(i.n),p:okN(i.p)?Math.round(i.p):0,w:numMap(i.w,okId),tax:!!i.tax};
@@ -872,11 +956,11 @@ function load(k,clean){let raw=null;try{raw=localStorage.getItem(k)}catch(e){}if
   const r=Array.isArray(l)?l.map(clean).filter(Boolean):[];if(!Array.isArray(l)||r.length<l.length)try{if(!localStorage.getItem(k+'-damaged'))localStorage.setItem(k+'-damaged',raw)}catch(e){}return r}
 $('rs').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const t=t_();
   let j=null;try{j=JSON.parse(await f.text())}catch(x){}
-  const list=(l,f)=>l==null?null:Array.isArray(l)?l.map(f):[null],B=isObj(j)?{items:list(j.items,cleanItem),splits:list(j.splits,cleanSplit),groups:list(j.groups,cleanGroup),name:txt(j.name,24).trim()}:{};
-  if(!B.items||[B.items,B.splits,B.groups].some(l=>l&&l.includes(null))){$('setsheet').hidden=true;showNote('badFile');return}
+  const list=(l,f)=>l==null?null:Array.isArray(l)?l.map(f):[null],B=isObj(j)?{items:list(j.items,cleanItem),past:list(j.past,cleanPast),splits:list(j.splits,cleanSplit),groups:list(j.groups,cleanGroup),name:txt(j.name,24).trim()}:{};
+  if(!B.items||[B.items,B.past,B.splits,B.groups].some(l=>l&&l.includes(null))){$('setsheet').hidden=true;showNote('badFile');return}
   j=B; // nothing is changed until the whole file has passed
-  if((items.length||(j.splits&&splits.length)||(j.groups&&groups.length))&&!window.confirm(j.splits?t.replaceQ:t.replaceO))return;
-  noteKey='';items=j.items;if(Array.isArray(j.groups)){groups=j.groups;saveGroups()}
+  if((items.length||(j.past&&past.length)||(j.splits&&splits.length)||(j.groups&&groups.length))&&!window.confirm(j.splits?t.replaceQ:t.replaceO))return;
+  noteKey='';items=j.items;past=(j.past||past).filter(x=>!items.some(i=>i.id==x.id));savePast();if(Array.isArray(j.groups)){groups=j.groups;saveGroups()}
   if(j.splits){const had=photoList().map(p=>p.f.id);splits=j.splits;spId=null;rcId=null;if(j.name)P.name=j.name;
     const keep=new Set(splits.flatMap(g=>g.receipts.flatMap(r=>(r.files||[]).map(z=>z.id))));had.forEach(id=>{if(!keep.has(id))fdel(id)});
     for(const p of photoList())if(!await fget(p.f.id))dropPhoto(p); // photos aren't in the backup, so on another phone they are missing
@@ -1873,7 +1957,7 @@ if(PREVIEW){splits=[sampleSplit()];groups=[{id:'g1',n:'Roommates',m:['Ali','Sara
 else{splits=load(SK,cleanSplit);groups=load(GK,cleanGroup)}
 
 if(PREVIEW)items=seed();
-else items=load(LK,cleanItem);
+else{items=load(LK,cleanItem);past=load(HK,cleanPast)}
 // the app can stay open for days: when the day changes, everything is counted again (but never while someone is typing)
 function newDay(){const a=document.activeElement;if(iso(new Date())==iso(today)||a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!='checkbox'&&a.type!='file')return;
   const was=iso(today);setToday();if(calSel==was&&!view)calSel=iso(today);render()}

@@ -36,9 +36,11 @@ Turn on **Auto pay** for payments taken automatically: they're marked paid on th
 
 **Mark as paid:** tap **Mark as paid** on any payment you pay by hand. Tap again to undo.
 
+**See past payments:** in **Payments**, tap **History**. Search by name, filter by type, or tap the calendar button to go to a date: you see what was paid that day, or the closest payments before and after. Tap a payment to see its total, average and every past amount. You can correct the day it was paid there too. Payments marked as paid before this feature was added show their due date.
+
 **Get an alert (optional):** turn on **Add to my calendar** while adding a payment, tap the same button on a saved one, or add all of them in **Settings**. Choose how many days before (1 to 7); a second alert comes on the due date. Alerts come at 09:00 unless you tap **Change**. An iPhone shows the event and asks you to confirm; on a computer or an Android phone, open the downloaded file to add it. Some calendars, like Google's, may use their own alert settings. The calendar doesn't follow Jibi, so if you change or delete a payment, or pay it early, update it there too.
 
-**Edit or delete:** tap a payment, then **Edit** or **Delete** (a 6-second **Undo** appears after deleting). Editing keeps your paid history.
+**Edit or delete:** tap a payment, then **Edit** or **Delete** (a 6-second **Undo** appears after deleting). Editing keeps your paid history. A deleted payment stays in **History**, marked *Deleted*; tap it there to delete its history too.
 
 ## Split a receipt
 
@@ -51,7 +53,7 @@ Turn on **Auto pay** for payments taken automatically: they're marked paid on th
 
 Your list lives only on your phone, so back it up now and then:
 
-- **Settings** → **Back up my data** saves payments, splits and groups in a file called `jibi-backup-YYYY-MM-DD.json` (save it to Files or iCloud Drive). Receipt photos are not included.
+- **Settings** → **Back up my data** saves payments, their history, splits and groups in a file called `jibi-backup-YYYY-MM-DD.json` (save it to Files or iCloud Drive). Receipt photos are not included.
 - **Restore from backup** loads that file, e.g. on a new phone. The whole file is checked first; if it's damaged, nothing changes.
 - **Settings** → **Delete old receipt photos** frees space; the splits and their totals stay.
 

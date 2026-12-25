@@ -9,7 +9,7 @@
 | Type | Static web app (Home Screen web app / PWA manifest) |
 | Code | One `index.html`: HTML, CSS and plain JavaScript, no frameworks and no build step |
 | Hosting | GitHub Pages, from the `main` branch, root folder |
-| Storage | `localStorage` on the device: `mp-items-local` (payments) and `mp-prefs` (language, theme, red-alert days, alert time), `jibi-splits2` (splits), `jibi-groups` (groups), `jibi-learn` (corrected receipt names); receipt photos are in IndexedDB `jibi` |
+| Storage | `localStorage` on the device: `mp-items-local` (payments), `jibi-past` (history of deleted payments) and `mp-prefs` (language, theme, red-alert days, alert time), `jibi-splits2` (splits), `jibi-groups` (groups), `jibi-learn` (corrected receipt names); receipt photos are in IndexedDB `jibi` |
 | Offline | A service worker (`sw.js`) keeps the page and fonts in Cache Storage; the receipt reader is kept there after its first download. The network is tried first, so nobody gets stuck on an old version |
 | Fonts | Manrope (English) and Vazirmatn (Persian), served by Jibi itself |
 | Languages | English (left-to-right) and Persian (right-to-left); dates use the Gregorian calendar in both |
@@ -29,7 +29,9 @@
 | `am` | Credit cards: statement amount per period number |
 | `ap` | `true` if auto pay |
 | `ap0` | Auto pay covers due dates from this day (missing: all of them) |
-| `h` | Payments made before the schedule was changed: date `d` and amount `a` |
+| `pd` | The day each period was really paid, per period number (missing for older payments) |
+| `h` | Payments made before the schedule was changed: due date `d`, amount `a` and paid day `w` |
+| `x` | `1` in `jibi-past`: a deleted payment, with only its `h` left |
 | `md` | Day of the month to come back to after a short month (29 to 31) |
 
 ## Project structure

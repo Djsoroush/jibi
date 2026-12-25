@@ -64,8 +64,8 @@ TOTAL                17.98
       <p style="position:absolute;bottom:20px;inset-inline:0;text-align:center;font-size:${Math.round(cap * .66)}px;font-weight:700;opacity:.65">${NOTE}</p>`;
 
     const home = await screen(23, {}), split = await screen(23, { tab: 'split' });
-    await make('screens.jpg', 2220, 1035, row([[home, 'Home'], [await screen(23, { tab: 'calendar' }), 'Calendar'], [await screen(23, { tab: 'payments' }), 'Payments'], [split, 'Split'],
-      [await screen(23, { tab: 'split' }, p => p.click('[data-sp-open]')), 'Settle up']], 378, 30));
+    await make('screens.jpg', 2220, 1035, row([[home, 'Home'], [await screen(23, { tab: 'calendar' }), 'Calendar'], [await screen(23, { tab: 'payments' }), 'Payments'],
+      [await screen(23, { tab: 'payments' }, p => p.click('[data-ph="1"]')), 'History'], [split, 'Split']], 378, 30));
     await make('more.jpg', 1800, 1042, row([[await screen(23, { tab: 'tour' }, p => p.clock.runFor(5600)), 'Welcome tour'], [await screen(23, {}, p => p.click('#fab')), 'Add a payment'],
       [await screen(23, { lang: 'fa' }), 'فارسی'], [await screen(23, { theme: 'light' }), 'Light mode']], 380, 30));
 

@@ -1,6 +1,11 @@
 # Changelog
 
 **2026-12-25**
+- New: **History** in Payments. Every past payment, month by month, with search, filters by type and a button to go to a date.
+- Each payment shows its own history: the total, the average, the last six amounts and every date.
+- Jibi remembers the day a payment was marked as paid, and that day can be corrected.
+- Deleting a payment keeps its history, also in the backup. It can be deleted separately.
+- The calendar goes back to the first payment.
 - Split: tap a person, then tap what they paid for, so different people can pay for different items or receipts.
 - Split: settle with the fewest payments, or person to person. Payments you ticked stay, and only the rest is worked out again.
 - Split: share a receipt picture instead of a long message, and choose what it shows: items, who paid, total and shares, date. One friend gets the same receipt with only their part.
