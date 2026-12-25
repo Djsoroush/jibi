@@ -169,16 +169,57 @@ test('ticked payments stay when the way to settle changes, and only the rest is 
   await expect(page.locator('.spc')).toContainText('All settled');
 });
 
-test('the details of a payment and the shared text match the chosen way', async ({ open }) => {
-  const s = dinner(); s.receipts[0].items[0].by = 'me'; s.receipts[0].items[1].by = 'mona';
-  const { page, saved } = await open({ tab: 'split', data: { [SPLITS]: [s] } });
+test('the details of a payment match the chosen way', async ({ open }) => {
+  const { page } = await open({ tab: 'split', data: { [SPLITS]: [paidByTwo()] } });
   await page.click('[data-sp-open=g]');
   await page.click('[data-pop="h>me"]');
   await expect(page.locator('.rs1 .prl')).toHaveText(/\$8\.33.*\$5\.65\s*Goes to Mona\s*−\$2\.97/);
-  const text = async () => page.evaluate(g => msgFor(g, gcompute(g), 'mona'), (await saved(SPLITS))[0]);
-  expect(await text()).not.toMatch(/send/);
-  await page.click('[data-how=pairs]');
-  expect(await text()).toMatch(/send \$2\.68/);
+});
+
+const paidByTwo = () => { const s = dinner(); s.receipts[0].items[0].by = 'me'; s.receipts[0].items[1].by = 'mona'; return s; };
+const NAMED = { 'mp-prefs': JSON.stringify({ tour: 1, lang: 'en', rem: 3, th: 'dark', name: 'Sam' }) };
+const pic = page => page.locator('#shpic canvas');
+
+test('sharing shows the picture first, and every part can be turned off', async ({ open }) => {
+  const { page, saved } = await open({ tab: 'split', data: { [SPLITS]: [paidByTwo()] }, raw: NAMED });
+  await page.click('[data-sp-open=g]'); await page.click('[data-shall]');
+  await expect(pic(page)).toHaveAttribute('aria-label', 'Trip · Dec 8 · Cake · $24.99 · Paid by Sam · Drinks · $16.95 · Paid by Mona · Total · $41.94 · Each person’s share · $13.98 · Hamid pays Sam · $11.01 · Hamid pays Mona · $2.97 · Jibi');
+  await page.click('[data-sho=p]');
+  await expect(pic(page)).toHaveAttribute('aria-label', /^(?!.*Paid by).*Cake/);
+  await page.click('[data-sho=i]'); await page.click('[data-sho=t]'); await page.click('[data-sho=d]');
+  await expect(page.locator('[data-sho=p]')).toBeDisabled();
+  await expect(pic(page)).toHaveAttribute('aria-label', 'Trip · Hamid pays Sam · $11.01 · Hamid pays Mona · $2.97 · Jibi');
+  expect((await saved('mp-prefs')).shOff.sort()).toEqual(['d', 'i', 'p', 't']);
+  await page.reload(); // the choice is remembered
+  await page.click('[data-sp-open=g]'); await page.click('[data-shall]');
+  await expect(page.locator('[data-sho=i]')).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('a friend gets a card with only their part, in the chosen way', async ({ open }) => {
+  const { page } = await open({ tab: 'split', data: { [SPLITS]: [paidByTwo()] }, raw: NAMED });
+  await page.click('[data-sp-open=g]'); await page.click('[data-how=pairs]');
+  await page.click('[data-pop="mona>me"]'); await page.click('[data-shp=mona]');
+  await expect(pic(page)).toHaveAttribute('aria-label', /Hi Mona! Your share is · \$13\.98 · You paid \$16\.95 · Please send · to Sam · \$2\.68 · You’ll get · from Hamid · \$5\.65/);
+});
+
+test('Send shares a PNG, or saves it where sharing files is not possible', async ({ open }) => {
+  const { page } = await open({ tab: 'split', data: { [SPLITS]: [paidByTwo()] }, raw: NAMED });
+  await page.click('[data-sp-open=g]'); await page.click('[data-shall]');
+  await expect(pic(page)).toBeVisible();
+  await page.evaluate(() => { navigator.canShare = () => false; });
+  const [file] = await Promise.all([page.waitForEvent('download'), page.click('[data-picgo]')]);
+  expect(file.suggestedFilename()).toBe('jibi.png');
+  await page.evaluate(() => { navigator.canShare = () => true; navigator.share = async d => { window.sent = [d.files[0].type, d.files[0].size > 5000]; }; });
+  await page.click('[data-picgo]');
+  await expect(page.locator('#spsheet')).toBeHidden();
+  expect(await page.evaluate(() => window.sent)).toEqual(['image/png', true]);
+});
+
+test('without a name, the picture asks for yours instead of saying "Me"', async ({ open }) => {
+  const { page } = await open({ tab: 'split', data: { [SPLITS]: [paidByTwo()] } });
+  await page.click('[data-sp-open=g]'); await page.click('[data-shall]');
+  await page.fill('[data-picname]', 'Sam'); await page.press('[data-picname]', 'Tab');
+  await expect(pic(page)).toHaveAttribute('aria-label', /Hamid pays Sam/);
 });
 
 test('any mix of ticks and switches ends with everyone even', async ({ open }) => {
