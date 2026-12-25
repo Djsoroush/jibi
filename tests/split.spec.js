@@ -118,3 +118,15 @@ test('joining two receipts keeps who paid for each', async ({ open }) => {
   await page.click('[data-rcnext]'); await page.click('[data-step=sum]');
   await expect(page.locator('.rs1')).toHaveText([/Ali pays you\s*\$10\.00/]);
 });
+
+test('with one item, "Different people" explains what to do', async ({ open }) => {
+  const { page } = await open({ tab: 'split', data: { [SPLITS]: [split()] } });
+  await page.click('[data-sp-open=g]');
+  await page.click('[data-sep=r]');
+  await expect(page.locator('.hnt')).toContainText('only one item');
+  await page.click('[data-sepadd=r]');
+  await expect(page.locator('[data-additem]')).toBeVisible();
+  await page.click('[data-additem]'); await page.fill('#ie-n', 'Wine'); await page.fill('#ie-p', '60');
+  await page.click('[data-eok]'); await page.click('[data-rcnext]'); await page.click('[data-step=sum]');
+  await expect(page.locator('[data-by]')).toHaveCount(2);
+});
