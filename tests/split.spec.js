@@ -195,11 +195,17 @@ test('sharing shows the picture first, and every part can be turned off', async 
   await expect(page.locator('[data-sho=i]')).toHaveAttribute('aria-pressed', 'false');
 });
 
-test('a friend gets a card with only their part, in the chosen way', async ({ open }) => {
+test('a friend gets the same receipt with only their part, in the chosen way', async ({ open }) => {
   const { page } = await open({ tab: 'split', data: { [SPLITS]: [paidByTwo()] }, raw: NAMED });
   await page.click('[data-sp-open=g]'); await page.click('[data-how=pairs]');
   await page.click('[data-pop="mona>me"]'); await page.click('[data-shp=mona]');
-  await expect(pic(page)).toHaveAttribute('aria-label', /Hi Mona! Your share is · \$13\.98 · You paid \$16\.95 · Please send · to Sam · \$2\.68 · You’ll get · from Hamid · \$5\.65/);
+  await expect(pic(page)).toHaveAttribute('aria-label', 'Trip · Dec 8 · For Mona · Cake (1/3) · $8.33 · Paid by Sam · Drinks (1/3) · $5.65 · Paid by Mona · Mona’s share · $13.98 · Paid by Mona · $16.95 · Hamid pays Mona · $5.65 · Mona pays Sam · $2.68 · Jibi');
+});
+
+test('with an equal split, a friend sees the whole bill and their share', async ({ open }) => {
+  const { page } = await open({ tab: 'split', data: { [SPLITS]: [{ ...paidByTwo(), mode: 'eq' }] }, raw: NAMED });
+  await page.click('[data-sp-open=g]'); await page.click('[data-pop="h>me"]'); await page.click('[data-shp=h]');
+  await expect(pic(page)).toHaveAttribute('aria-label', 'Trip · Dec 8 · For Hamid · Cake · $24.99 · Paid by Sam · Drinks · $16.95 · Paid by Mona · Total · $41.94 · Hamid’s share · $13.98 · Hamid pays Sam · $11.01 · Hamid pays Mona · $2.97 · Jibi');
 });
 
 test('Send shares a PNG, or saves it where sharing files is not possible', async ({ open }) => {
