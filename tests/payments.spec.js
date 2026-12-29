@@ -10,7 +10,7 @@ test('the countdown moves on when the app stays open for days', async ({ open })
   await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
   await page.clock.runFor(1000);
   await expect(page.locator('#h1')).toHaveText('Wed, December 30');
-  await expect(ring(page)).toContainText('Late');
+  await expect(ring(page)).toContainText('late');
 });
 
 test('a new day never interrupts typing', async ({ open }) => {
@@ -114,7 +114,7 @@ test('turning on auto pay leaves a late payment late', async ({ open }) => {
   await save(page);
   await page.click('[data-v=home]');
   await expect(page.locator('.hero:visible')).toContainText('Nov 20');
-  await expect(ring(page)).toContainText('Late');
+  await expect(ring(page)).toContainText('late');
   await page.click('.hero:visible .go');
   await page.click('.hero:visible .go'); // December 20 was late too
   await expect(page.locator('.hero:visible')).toContainText('Jan 20');

@@ -30,7 +30,7 @@ for (const name in bad)
 
 test('a backup restores to exactly the same data', async ({ open }) => {
   const items = [bill({ h: [{ d: '2026-10-01', a: 950 }], md: 31, am: { 0: 900 }, ap: true, ap0: '2026-12-01' }),
-    bill({ id: 'b', t: 'card', n: { en: 'Card', fa: 'کارت' }, a: 0, am: { 1: 20.5 }, p: [0] })], groups = [{ id: 'g1', n: 'Friends', m: ['Ali'] }];
+    bill({ id: 'b', t: 'card', n: { en: 'Card', fa: 'کارت' }, a: 0, am: { 1: 20.5 }, p: [0], cl: 3 })], groups = [{ id: 'g1', n: 'Friends', m: ['Ali'] }];
   const { page, saved } = await open({ data: { [ITEMS]: items, [SPLITS]: [split], [GROUPS]: groups } });
   await page.click('#gear');
   const [d] = await Promise.all([page.waitForEvent('download'), page.click('#bk')]);
