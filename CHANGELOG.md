@@ -1,5 +1,9 @@
 # Changelog
 
+**2026-12-29**
+- Split: items sold by weight are read correctly. A line such as "0.635kg x $4.23/kg" explains the item above it and is no longer an item itself. This also covers screenshots from store apps.
+- Split: each item shows its own line of the photo, with the name and the price together.
+
 **2026-12-28**
 - New: **Cards** in Payments. All your credit cards for a month are on one page, stacked like in a wallet, with their total and the total with all other payments. Paid cards have a check mark.
 - Home shows this month's total for your cards. One tap opens them.

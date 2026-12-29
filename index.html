@@ -298,7 +298,7 @@ body.flow{padding-bottom:0}body.flow .top,body.flow .pv,body.flow .nav-b,body.fl
 .hnt{display:flex;justify-content:space-between;align-items:center;gap:12px;background:light-dark(#fff4e5,#2a2014);border-radius:14px;padding:6px 14px;font-size:14px;font-weight:600;margin:0 0 10px;min-height:48px}
 .ilist.w{background:light-dark(#fff4e5,#2a2014)}.ilist .irow{font-size:15px;font-weight:700;min-height:52px}.ilist .irow>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.irow .tg{font-size:13px;color:var(--mute)}.w .tg{color:light-dark(#a85a00,#f3a43a)}
 .ied{display:grid;gap:12px;padding:12px 14px 14px}.ied .cp{font-size:13px;font-weight:700;color:var(--mute);margin:0 0 5px}
-.stp1{display:block;width:100%;border:0;padding:0;min-height:0;border-radius:10px;overflow:hidden;background-color:var(--line)}.stp1 i{display:block;background-repeat:no-repeat}
+.stp1{display:block;width:100%;border:0;padding:0;min-height:0;border-radius:10px;overflow:hidden;background-color:var(--line)}.stp1 i{display:block;background-repeat:no-repeat}.stp1 span{display:flex}
 .ied .f2{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:10px}.ied input:not([type=checkbox]){width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:0 12px;font-weight:700;color:var(--ink)}
 .ied .ck{flex-direction:row;align-items:center;gap:10px;color:var(--ink);font-size:15px;min-height:44px;cursor:pointer}.ied .ck input{width:24px;height:24px;min-height:0;margin:0;accent-color:var(--grn)}
 .ied .eb{display:flex;justify-content:space-between;align-items:center}.ied .dl{margin:0;border:0;background:none;padding:0}.ied .okb{background:var(--ink);color:var(--bg);border:0;padding:0 20px}
@@ -996,7 +996,7 @@ function cleanReceipt(r,people){
   if(!isObj(r)||!okId(r.id)||![r.items,r.extras,r.ppl].every(Array.isArray))return null;
   const its=r.items.map(i=>{if(!isObj(i)||!okId(i.id))return null;const x={id:String(i.id),n:txt(i.n),p:okN(i.p)?Math.round(i.p):0,w:numMap(i.w,okId),tax:!!i.tax};
     for(const k of['n0','why','wn'])if(typeof i[k]=='string')x[k]=i[k].slice(0,200);for(const k of['check','taxSet'])if(i[k])x[k]=1;if(okN(i.was))x.was=i.was;if(okId(i.fid))x.fid=String(i.fid);if(okId(i.by))x.by=String(i.by);
-    if(Array.isArray(i.bx)&&i.bx.length==5&&i.bx.every(okN))x.bx=i.bx.slice();if(x.why&&!['price','name','fixed','word','new'].includes(x.why))delete x.why;return x});
+    if(Array.isArray(i.bx)&&(i.bx.length==5||i.bx.length==7)&&i.bx.every(okN))x.bx=i.bx.slice();if(x.why&&!['price','name','fixed','word','new'].includes(x.why))delete x.why;return x});
   const exs=r.extras.map(e=>{if(!isObj(e)||!okId(e.id))return null;const x={id:String(e.id),n:txt(e.n),c:okN(e.c)?Math.round(e.c):0,m:['tax','equal','prop','items'].includes(e.m)?e.m:'prop'};
     if(Array.isArray(e.its))x.its=e.its.filter(okId).map(String);if(okId(e.fid))x.fid=String(e.fid);for(const k of['auto','lk'])if(e[k])x[k]=1;return x});
   if(its.includes(null)||exs.includes(null))return null;
@@ -1328,13 +1328,23 @@ function lastMoney(l){let m,last=null;MONEYG.lastIndex=0;while(m=MONEYG.exec(l))
   const fl=((tail.match(/\b([A-Za-z*]{1,3})\b/)||[])[1]||'').toUpperCase();return{...last,flag:fl}}
 function subsetSum(items,target){const n=items.length;if(n>22||target<=0)return null;let best=null;
   (function go(i,sum,pick){if(best)return;if(sum==target){best=pick.slice();return}if(i>=n||sum>target)return;pick.push(i);go(i+1,sum+items[i].p,pick);pick.pop();go(i+1,sum,pick)})(0,0,[]);return best}
-function parseLines(lines){
+// "0.635kg x $4.23/kg" explains the price of the item above it. It is never an item itself, unless the amount to pay follows it.
+const BYW=/(\d{1,3}[.,]\d{1,3})\s*(?:kg|k9|lbs?|g)\s*[x×@*]\s*\$?\s?(\d{1,4}[.,]\d{2})\s*[\/|lI1]\s*(?:1?00?\s*)?(?:kg|k9|kq|lb|g)\b\W*$/i;
+// what a store's app shows around an item: dates, buttons, size and flavour, the old price
+const APPTXT=/^\W*(?:\w{1,2}\W+){0,2}(return(s|able)? eligible|eligible for return|write a review|flavou?r\s*:|size\s*:|colou?r\s*:|scent\s*:|saveur\s*:|format\s*:|taille\s*:|couleur\s*:|\$?\d+[.,]\d{2} from savings)/i;
+// a size that runs over two lines ("Sold in singles, 0.10 -" / "0.14 KG $2.68"): "0.10 -" is not a price
+const joinSizes=L=>{const o=L.slice();for(let i=0;i<o.length-1;i++){const m=String(o[i]).match(/^(.*[a-zà-ÿ]{3}.*?),?\s*\d{1,3}[.,]\d{1,3}\s*[-–—]\s*((?:\$\s?\d{1,4}[.,]\d{2})?)\s*$/i),one=/^\W*\$?\s?\d{1,4}[.,]\d{2}\W*$/.test(o[i+1])&&i+2<o.length?i+2:i+1,k=String(o[one]).match(/^\W*\d{1,3}[.,]?\d{0,3}\s*(?:kg|k9|g|lb|ml|l)\b\s*(.*)$/i);
+  if(m&&k&&!/^\W*[x×@]/.test(k[1])){o[i]=(m[1]+' '+m[2]).trim();o[one]=k[1]}}return o};
+function parseLines(lines){lines=joinSizes(lines);
   if(lines.filter(l=>/\$\s?\d/.test(l)).length>=3)lines=lines.map(l=>l.replace(/(^|\s)[8S§5&]\s?(\d{1,3}[.,]\d{2})(?!\d)/g,'$1$$$2')); // a receipt that prints $ before prices: "843.81" was "$43.81"
   const pays=[];const items=[],extras=[];let prevLab='',total=null,subtotal=null,savings=0,afterTotal=false,pendingName='',pendingCode='',lastItem=null,taxBase=null;const codes=new Set();
   const orphan=()=>{if(pendingName&&items.length&&(/^\d{4,}\s+[A-Za-zÀ-ÿ]/.test(pendingName.raw||'')||/[a-zà-ÿ]{3,}.*\s\$?\d{1,4}[.,]\d{3}\s*[A-Z*]{0,2}$/i.test(pendingName.raw||'')&&!/kg|lb/i.test(pendingName.raw))&&!/memb|client|carte|card/i.test(pendingName.raw)){items.push({id:uid(),n:pendingName.n,p:0,w:{},tax:/^[A-Z]/.test(pendingCode)?null:autoTax(pendingName.n),code:pendingCode,miss:1,l0:pendingName.ln,l1:pendingName.ln})}pendingName='';pendingCode=''};
   let li=-1;for(const raw of lines){li++; // li: which line of the receipt we are on, so each item can point back to its place in the photo
     const prev=lastItem;lastItem=null;
     let l=cleanLine(raw);if(!l){continue}
+    if(APPTXT.test(l)||/^\W*\d{1,3}[.,]\d{1,3}\s*(kg|k9|lbs?|ml)\W*$/i.test(l)){lastItem=prev;continue} // also a size alone on its line
+    const wg=l.match(BYW);if(wg){const w=+wg[1].replace(',','.'),c=Math.round(w*num(wg[2])),it=items[items.length-1];lastItem=prev;
+      if(it&&!pendingName&&li-it.l1<4){if(Math.abs(it.p-c)>2&&[c-1,c,c+1].some(v=>looksLike(it.p,v)))it.wfix=1}continue}
     if(prevLab&&!/[a-zà-ÿ]{2,}/i.test(l)&&lastMoney(l)&&/\b(sub|sous|total|tps|tvq|gst|qst|hst|pst|tax|taxe|deposit|consigne|fees?|frais|tip|pourboire|amount|montant)/i.test(prevLab)){l=prevLab+' '+l;if(pendingName&&pendingName.raw==prevLab)pendingName=''} // label on one line, its amount on the next
     prevLab=lastMoney(l)?'':l;
     const mm=lastMoney(l);
@@ -1417,7 +1427,7 @@ function parseLines(lines){
     if(subtotal!=null&&Math.abs(isum2-subtotal)<=1){const e=isum2+xs;if(total==null||Math.abs(total-e)>1&&(near(total,e)||pays.includes(e)))total=e}
     else if(subtotal!=null&&tx){const e=subtotal+tx;if(total==null||Math.abs(total-e)>1&&(near(total,e)||pays.includes(e)))total=e}
     else if(total!=null&&pays.length&&!pays.includes(total)&&pays.every(p=>p==pays[0])&&near(total,pays[0]))total=pays[0]}
-  items.forEach(i=>delete i.sku);
+  items.forEach(i=>{if(i.wfix&&total==null)flagIt(i,'price');delete i.wfix;delete i.sku});
   extras.forEach(x=>{x.id=uid();delete x.pre});
   return{items,extras,total};
 }
@@ -1439,11 +1449,11 @@ function ownStore(s){const k=letters(s);if(!k)return s;const S=learn['@stores']|
 function teachStore(a,b){const x=letters(a),y=letters(b);if(!x||!y||x==y||KS.test(a)&&!DEPW.test(a)||y.includes(x)&&y.length-x.length>3)return;
   const S=learn['@stores']=learn['@stores']||{};for(const k in S)if(letters(S[k])==x)S[k]=b;S[x]=b;store(LRK,learn)}
 function meta(lines,more){lines=lines.map(fixDep);more=(more||[]).map(fixDep);const all=lines.concat(more);let store='',date='';
-  for(const raw of lines.slice(0,8)){const l=raw.replace(/\s+/g,' ').trim();if(!store&&/^[^\d]/.test(l)&&/[a-zà-ÿ]{4,}/i.test(l)&&(l.match(/[a-zà-ÿ]/gi)||[]).length>l.replace(/\s/g,'').length*.7&&!MONEY.test(l)&&!SKIP.test(l)&&!/\d{1,2}[\/-]\d{1,2}/.test(l)&&l.length<36&&!/order|details|receipt|reçu|facture|delivered|\b20\d\d\b|\b(qc|on|bc|ab|mb|sk|ns|nb|pq|qu[ée]bec|ontario)\.?\s*$/i.test(l)&&!NOSTORE.test(l.replace(/[^\wà-ÿ ]/gi,'').trim()))store=l.replace(/[^\wà-ÿ&' .-]/gi,'').trim()}
+  for(const raw of lines.slice(0,8)){const l=raw.replace(/\s+/g,' ').trim();if(!store&&/^[^\d]/.test(l)&&/[a-zà-ÿ]{4,}/i.test(l)&&(l.match(/[a-zà-ÿ]/gi)||[]).length>l.replace(/\s/g,'').length*.7&&!MONEY.test(l)&&!SKIP.test(l)&&!/\d{1,2}[\/-]\d{1,2}/.test(l)&&l.length<36&&!APPTXT.test(l)&&!/order|details|receipt|reçu|facture|delivered|\b20\d\d\b|\b(qc|on|bc|ab|mb|sk|ns|nb|pq|qu[ée]bec|ontario)\.?\s*$/i.test(l)&&!NOSTORE.test(l.replace(/[^\wà-ÿ ]/gi,'').trim()))store=l.replace(/[^\wà-ÿ&' .-]/gi,'').trim()}
   for(const raw of lines.slice(0,12)){const m=raw.match(/\b(?:order|commande) (?:from|chez|de)\s+([A-Za-zÀ-ÿ0-9&' .-]{2,30})/i);if(m){store=m[1].trim();break}}
   for(const raw of lines.slice(0,12).concat(more||[],lines.slice(-6))){const w=raw.replace(/[^A-Za-zÀ-ÿ&' -]/g,' ');const m=w.match(KS)||w.replace(/\b[A-Z](?=[A-Z][a-z])/g,'').match(KS);if(m){store=/^d[ée]panneur$|^dépanneur$/i.test(m[1])?w.replace(/\s+/g,' ').trim().slice(0,30).toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase()):(m[1].length<=3||/&/.test(m[1])?m[1].toUpperCase():m[1].toLowerCase().replace(/(^|[\s-])\S/g,c=>c.toUpperCase()));break}}
   if(!KS.test(store)){const cap=x=>x.replace(/\b\w/g,c=>c.toUpperCase()),names=KS.source.slice(KS.source.indexOf('(')+1,KS.source.lastIndexOf(')')).split('|').map(x=>x.replace(/['?\\]/g,'')).filter(x=>x.length>=5&&!/\s/.test(x));
-    let hit='';for(const raw of lines.slice(0,12).concat(more||[])){for(const w of raw.toLowerCase().split(/[^a-zà-ÿ]+/))if(w.length>=5)for(const nm of names)if(lev(w,nm)<=(nm.length>=8?2:nm.length>=6?1:0)){hit=nm;break}if(hit)break}
+    let hit=/return eligible until/i.test(all.join(' '))&&/shopped|write a review|weight-adjusted/i.test(all.join(' '))?'walmart':'';if(!hit)for(const raw of lines.slice(0,12).concat(more||[])){for(const w of raw.toLowerCase().split(/[^a-zà-ÿ]+/))if(w.length>=5&&w!='shopped')for(const nm of names)if(lev(w,nm)<=(nm.length>=8?2:nm.length>=6?1:0)){hit=nm;break}if(hit)break}
     if(!hit&&lines.slice(0,14).concat(more||[]).some(l=>/holes?a|\bwhol|kirkland/i.test(l)))hit='costco';if(hit)store=cap(hit)}
   store=store.replace(/\s*-\s*/g,'-').replace(/[\s.'-]+$/,'').replace(/^[a-z]+\s+(?=[A-Z]{2,}(\s|$))/,'').replace(/^[A-Za-z]{1,2}\s+(?=\S+\s+\S{4,})/,s0=>/^(le|la|de|du|st|mr|al|el|la)\s/i.test(s0)?s0:'');
   const nb=lines.filter(l=>l.trim());for(const raw of lines.concat(nb.slice(0,-1).map((l,i)=>l+' '+nb[i+1]))){const l=raw.toLowerCase();let m; // also a date split over two lines ("11 nov" / "2026 12:04")
@@ -1511,10 +1521,13 @@ const fits=x=>x.total!=null&&x.items.length>0&&Math.abs(rsum(x)-x.total)<1;
 const rscore=x=>(fits(x)?1000:0)+(x.total!=null?50:0)+x.items.filter(i=>i.p>0).length*3-x.items.filter(i=>!i.p||i.check).length*4;
 function parseBest(L){let x=parseLines(L);if(x.items.length<2){const y=pairCols(L,x);if(rscore(y)>rscore(x))x=y}return x}
 // where each item sits in the photo, as fractions of the straightened picture: [left, top, right, bottom]
-function placeItems(x,lb,W,H){if(!lb)return;const xs=lb.filter(Boolean);if(!xs.length)return;
+function placeItems(x,lb,W,H,words){if(!lb)return;const xs=x.items.flatMap(i=>i.l0==null?[]:lb.slice(i.l0,i.l1+1).filter(Boolean));if(!xs.length)return;
   const L=Math.min(...xs.map(b=>b[0])),R=Math.max(...xs.map(b=>b[2]));
   x.items.forEach(i=>{if(i.l0==null)return;const bs=lb.slice(i.l0,i.l1+1).filter(Boolean);if(!bs.length)return;
-    const y0=Math.min(...bs.map(b=>b[1])),y1=Math.max(...bs.map(b=>b[3]));if(y1-y0>H*.3)return;i.bx=[L/W,y0/H,R/W,y1/H].map(v=>Math.round(v*1e4)/1e4)})}
+    const y0=Math.min(...bs.map(b=>b[1])),y1=Math.max(...bs.map(b=>b[3]));if(y1-y0>H*.3)return;i.bx=[L/W,y0/H,R/W,y1/H].map(v=>Math.round(v*1e4)/1e4);
+    // the widest empty space between the name and the price, so a long line can be shown larger
+    let e=L,g=null;(words||[]).filter(w=>w.t.trim()&&(w.y0+w.y1)/2>y0&&(w.y0+w.y1)/2<y1&&w.x1>L&&w.x0<R).sort((a,b)=>a.x0-b.x0).forEach(w=>{if(e>L&&w.x0-e>(g?g[1]-g[0]:0))g=[e,w.x0];e=Math.max(e,w.x1)});
+    if(g&&g[1]-g[0]>(R-L)*.03){const q=(g[1]-g[0])*.15;i.bx.push(0,Math.round((g[0]+q)/W*1e4)/1e4,Math.round((g[1]-q)/W*1e4)/1e4)}})}
 function straightPic(im,G,w){ // the photo itself, straightened and cropped to the paper, in color
   const s=Math.min(1,w/G.W,5000/G.H),c=cnv(G.W*s,G.H*s),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.scale(s,s);x.translate(G.W/2,G.H/2);if(G.ang)x.rotate(-G.ang*Math.PI/180);x.drawImage(im,G.cx,G.cy,G.cw,G.ch,-G.W/2,-G.H/2,G.W,G.H);return c}
 function cutLine(im,G,b){ // one line of the receipt, enlarged
@@ -1588,7 +1601,7 @@ async function readImage(src,pg){ // tries the quickest way first, then other wa
   for(let k=0;k<tries.length;k++){let[cv,psm]=tries[k];if(typeof cv=='string'){const key=cv;if(!pc[key]){pg('prep',0);pc[key]=await prepImage(src,key=='bin',key=='photo',key=='ink'||key=='bin')}cv=pc[key]}
     const o=await ocr(cv,psm,p=>pg('read',(k+p)/(k+1)*.9));
     seen.push(...o.lines.slice(0,15));
-    for(const L of [o,rebuildLines(o.words)]){if(!L)continue;const x=parseBest(L.lines);placeItems(x,L.lb,cv.width,cv.height);const cand={lines:L.lines,lb:L.lb,x,G:cv.geo,words:o.words};cands.push(cand);if(!best||rscore(x)>rscore(best.x))best=cand}
+    for(const L of [o,rebuildLines(o.words)]){if(!L)continue;const x=parseBest(L.lines);placeItems(x,L.lb,cv.width,cv.height,o.words);const cand={lines:L.lines,lb:L.lb,x,G:cv.geo,words:o.words};cands.push(cand);if(!best||rscore(x)>rscore(best.x))best=cand}
     if(fits(best.x))break}
   let im=src,u=null;if(!(src instanceof HTMLCanvasElement)){const o=await loadImg(src);im=o.im;u=o.u}
   try{if(window.__spoil)window.__spoil(best.x); // used only by the reader's tests
@@ -1760,9 +1773,12 @@ const dname=(g,id)=>id=='me'?s_().you:pname(g,id);
 const num=v=>{const x=parseFloat(String(v).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[,٫]/g,'.').replace(/[^\d.-]/g,''));return isFinite(x)?Math.round(x*100):0};
 // the line of the receipt photo that an item came from
 const SPU={};
-function stripHtml(it){const b=it.bx;if(!b||!it.fid)return'';let[x0,y0,x1,y1,ar]=b;const p=(y1-y0)*.15;y0=Math.max(0,y0-p);y1=Math.min(1,y1+p);
-  const seg=(a,c)=>{const w=c-a,h=y1-y0;return`<i style="aspect-ratio:${(ar*w/h).toFixed(3)};background-size:${(100/w).toFixed(2)}% auto;background-position:${w<.999?(a/(1-w)*100).toFixed(2):0}% ${h<.999?(y0/(1-h)*100).toFixed(2):0}%"></i>`};
-  const W=x1-x0;return`<button type="button" class="stp1" data-strip="${esc(it.fid)}" data-pos="${y0},${y1}" aria-label="${esc(s_().seePh)}">${ar*W/(y1-y0)>17?seg(x0,x0+W*.5)+seg(x0+W*.5,x1):seg(x0,x1)}</button>`}
+function stripHtml(it){const b=it.bx;if(!b||!it.fid)return'';let[x0,y0,x1,y1,ar,g0,g1]=b;const p=(y1-y0)*.3;y0=Math.max(0,y0-p);y1=Math.min(1,y1+p);
+  const h=y1-y0,seg=(a,c,st)=>{const w=c-a;return`<i style="aspect-ratio:${(ar*w/h).toFixed(3)};background-size:${(100/w).toFixed(2)}% auto;background-position:${w<.999?(a/(1-w)*100).toFixed(2):0}% ${h<.999?(y0/(1-h)*100).toFixed(2):0}%;${st||''}"></i>`};
+  const W=x1-x0,a=g0-x0,c=x1-g1,big=Math.max(a,c),pc=v=>`width:${(v*100).toFixed(2)}%`;x0=Math.max(0,x0-.008);x1=Math.min(1,x1+.008);
+  // a long line: the empty space is left out, and if that isn't enough the price goes under the name, in the same size
+  const body=ar*W/h<=15?seg(x0,x1):!g1?seg(x0,x0+W*.5)+seg(x0+W*.5,x1):ar*(a+c)/h<=17?`<span>${seg(x0,g0,pc((g0-x0)/(g0-x0+x1-g1)))}${seg(g1,x1,pc((x1-g1)/(g0-x0+x1-g1)))}</span>`:seg(x0,g0,pc(Math.min(1,a/big)))+seg(g1,x1,pc(Math.min(1,c/big))+';margin-inline-start:auto');
+  return`<button type="button" class="stp1" dir="ltr" data-strip="${esc(it.fid)}" data-pos="${y0},${y1}" aria-label="${esc(s_().seePh)}">${body}</button>`}
 function loadStrips(){document.querySelectorAll('#sp-ed [data-strip]').forEach(async e=>{const id=e.dataset.strip;if(!SPU[id]){const b=await fget(id+'~s');if(!b){const box=e.closest('.phb');if(box)box.remove();return}SPU[id]=URL.createObjectURL(b)}
   e.querySelectorAll('i').forEach(i=>i.style.backgroundImage=`url(${SPU[id]})`)})}
 function viewLine(id,pos){const u=SPU[id];if(!u)return;const[a,b]=pos.split(',').map(Number),v=document.createElement('div');v.className='viewer';
