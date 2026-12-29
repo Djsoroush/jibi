@@ -59,12 +59,14 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .note{background:var(--card);border-radius:12px;padding:10px 14px;font-size:14px;color:var(--mute);margin:0 0 12px}
 .hero{background:var(--hero);color:#fff;border-radius:26px;padding:20px}
 .hero .hl{margin:0;color:#b4bec8;font-size:15px;font-weight:700}
-.hero:not([hidden]) .ring{margin:10px auto 14px}.ring{position:relative;width:min(228px,64vw);aspect-ratio:1}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring>div{position:absolute;inset:13%;display:grid;place-content:center;justify-items:center;text-align:center}.ring span{font-size:17px;font-weight:700;color:#b4bec8}.ring span.r{color:#ff7a70}
-.hero .ring~h2,.hero .ring~.hd{text-align:center}.hero h2{font-size:21px;line-height:1.2;margin:0;overflow-wrap:anywhere}
-.hero .hd{margin:2px 0 0;color:#b4bec8;font-size:15px;font-weight:600}.ring~.hd+*{margin-top:16px}
-.hamt{display:block;border:0;background:none;padding:0;color:#fff;font-size:44px;line-height:1.15;font-weight:800;letter-spacing:-1.5px;min-height:44px;font-variant-numeric:tabular-nums}
-.hamt.no{font-size:19px;letter-spacing:0;color:#8fb1ff}
+.hero .hr{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:14px;align-items:center}
+.hero h2{font-size:21px;line-height:1.2;margin:4px 0 0;overflow-wrap:anywhere}
+.hero .hd{margin:2px 0 0;color:#b4bec8;font-size:15px;font-weight:600}
+.ring{position:relative;width:104px;height:104px}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.05}
+.ring b{font-size:34px;font-weight:800;letter-spacing:-1px}.ring b.t{font-size:20px;letter-spacing:0}.ring span{font-size:13px;font-weight:700;color:#b4bec8}
+.hamt{display:block;border:0;background:none;padding:0;color:#fff;font-size:44px;line-height:1.1;font-weight:800;letter-spacing:-1.5px;margin:12px 0 16px;min-height:48px;text-align:start}
+.hamt.no{font-size:22px;letter-spacing:0;color:#8fb1ff}
 .go{width:100%;min-height:54px;border:0;border-radius:16px;background:var(--yel);color:#101418;font-weight:800;font-size:17px}
 .go.off{background:var(--card);color:var(--ink)}
 .hap{margin:0;color:#b4bec8;font-size:15px;font-weight:700}
@@ -647,14 +649,12 @@ function renderHome(up){
   const f=wk.find(x=>!auto(x.it,x.i))||up.find(x=>!auto(x.it,x.i))||up[0];
   if(!f){$('homeMain').innerHTML=`<div class="hero"><h2 style="margin:0">${esc(t.allDone)}</h2></div>${walTile()}`;return}
   const same=x=>x.it===f.it&&x.i==f.i,rest=wk.filter(x=>!same(x)),af=up.find(x=>!same(x)&&daysTo(x.d)>7);
-  const n=daysTo(f.d),h=hot(f),C=2*Math.PI*53,fr=n<=0?1:Math.min(1,n/30),a=amtOf(f.it,f.i),fa=auto(f.it,f.i);
-  const fit=money(a.v).length>7?` style="font-size:${Math.max(20,Math.floor(300/money(a.v).length))}px"`:''; // a long amount stays inside the ring
+  const n=daysTo(f.d),h=hot(f),C=2*Math.PI*46,fr=n<=0?1:Math.min(1,n/30),a=amtOf(f.it,f.i),fa=auto(f.it,f.i);
   // the ring: the colored part is the time left, the dark part is the time gone
-  const col=h?'#ff5a4e':f.it.t=='card'?wcol(f.it):`var(--c-${f.it.t})`,arc=(from,len,c)=>len>0?`<circle cx="60" cy="60" r="53" fill="none" stroke="${c}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${Math.max(.1,len-15).toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-from-7.5).toFixed(1)}"/>`:'';
-  $('homeMain').innerHTML=`<div class="hero"><p class="hl">${esc(t.nextL)}</p><div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true">${fr>=1?`<circle cx="60" cy="60" r="53" fill="none" stroke="${col}" stroke-width="11"/>`:arc(0,fr*C,col)+arc(fr*C,C-fr*C,'#3a444f')}</svg><div>
-    ${f.it.t=='card'?`<button class="hamt${a.k=='none'?' no':''}"${a.k=='none'?'':fit} data-am="${esc(f.it.id)}" data-i="${f.i}"${a.k=='none'?'':` aria-label="${esc(money(a.v))}. ${esc(t.chAmt)}"`}>${a.k=='none'?'+ '+esc(t.addAmt):esc(money(a.v))}</button>`:`<b class="hamt"${fit}>${esc(money(a.v))}</b>`}
-    <span class="${h?'r':''}">${esc(n<0?t.late(-n):n==0?t.cdT:N(n)+' '+t.dl(n))}</span></div></div>
-    <h2>${esc(nm(f.it))}</h2><p class="hd">${esc(fd(f.d,{weekday:'long',month:'short',day:'numeric'}))}</p>
+  const col=h?'#ff5a4e':f.it.t=='card'?wcol(f.it):`var(--c-${f.it.t})`,arc=(from,len,c)=>len>0?`<circle cx="52" cy="52" r="46" fill="none" stroke="${c}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${Math.max(.1,len-14).toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-from-7).toFixed(1)}"/>`:'';
+  $('homeMain').innerHTML=`<div class="hero"><div class="hr"><div><p class="hl">${esc(t.nextL)}</p><h2>${esc(nm(f.it))}</h2><p class="hd">${esc(fd(f.d,{weekday:'long',month:'short',day:'numeric'}))}</p></div>
+    <div class="ring"><svg viewBox="0 0 104 104" aria-hidden="true">${fr>=1?`<circle cx="52" cy="52" r="46" fill="none" stroke="${col}" stroke-width="10"/>`:arc(0,fr*C,col)+arc(fr*C,C-fr*C,'#3a444f')}</svg><div>${n<=0?`<b class="t">${esc(n<0?t.cdL:t.cdT)}</b>`:`<b>${esc(N(n))}</b><span>${esc(t.dl(n))}</span>`}</div></div></div>
+    ${f.it.t=='card'?`<button class="hamt${a.k=='none'?' no':''}" data-am="${esc(f.it.id)}" data-i="${f.i}"${a.k=='none'?'':` aria-label="${esc(money(a.v))}. ${esc(t.chAmt)}"`}>${a.k=='none'?'+ '+esc(t.addAmt):esc(money(a.v))}</button>`:`<b class="hamt">${esc(money(a.v))}</b>`}
     ${fa?`<p class="hap">${esc(t.apNote)}</p>`:`<button class="go" data-pay="${esc(f.it.id)}" data-i="${f.i}">${esc(t.markPaid)}</button>`}</div>${walTile()}
     <div class="sec"><h2>${esc(t.nx7)}</h2>${rest.length?`<span>${esc(t.dueV(money(rest.reduce((s,x)=>s+av(x),0))))}</span>`:''}</div><ul class="ls">${rest.length?rest.map(x=>row(x)).join(''):`<li class="emp">${esc(t.noWk)}</li>`}</ul>
     ${af?`<div class="sec"><h2>${esc(t.aft)}</h2></div><ul class="ls">${row(af)}</ul>`:''}

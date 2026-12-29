@@ -97,12 +97,12 @@ test('the wallet works in Persian and fits a small phone', async ({ open }) => {
   expect(await page.evaluate(() => { const f = document.getElementById('af'); return [document.documentElement.scrollWidth - innerWidth, f.scrollHeight - f.clientHeight]; })).toEqual([0, 0]);
 });
 
-test('the ring on Home shows the amount and the days left', async ({ open }) => {
+test('the ring on Home shows the days left in color', async ({ open }) => {
   const { page } = await open({ data: { [ITEMS]: [bill()] } });
   const ring = page.locator('.ring');
-  await expect(ring).toContainText('$1,000'); await expect(ring).toContainText('5 days left');
+  await expect(ring).toHaveText('5days left');
   await expect(ring.locator('circle')).toHaveCount(2);
   await page.clock.setFixedTime(new Date('2026-12-31T10:00:00-05:00')); await page.reload();
-  await expect(ring).toContainText('2 days late'); await expect(ring.locator('.r')).toBeVisible();
+  await expect(ring).toHaveText('Late');
   await expect(ring.locator('circle')).toHaveCount(1);
 });
