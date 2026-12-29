@@ -57,7 +57,7 @@ alerts, it can also add a payment to your phone’s own calendar, at the time yo
 
 ## What it looks like
 
-<p align="center"><img src="screenshots/screens.jpg" alt="Home, Calendar, Payments, History and Split screens" width="100%"></p>
+<p align="center"><img src="screenshots/screens.jpg" alt="Home, Cards, Calendar, Payments, History and Split screens" width="100%"></p>
 
 <details>
 <summary><b>See more pictures</b>: welcome tour, adding a payment, Persian and light mode</summary>
@@ -67,7 +67,8 @@ alerts, it can also add a payment to your phone’s own calendar, at the time yo
 
 <sub>Every name and amount in these pictures is invented.</sub>
 
-**Main features:** the next payment with days left, red alerts before a due date, monthly totals by type, a calendar,
+**Main features:** the next payment with days left, red alerts before a due date, all credit cards on one page with
+their total for the month, monthly totals by type, a calendar,
 a searchable payment history that can jump to any date, auto pay, installment progress, saved groups of friends, backup and restore, and a full right-to-left Persian version.
 [See the user guide](docs/GUIDE.md).
 
@@ -89,7 +90,7 @@ flowchart LR
 | **Plain HTML, CSS and JavaScript** | One file, with nothing to install or compile. |
 | **Money counted in cents when splitting** | The shares always add up to the exact total. |
 | **A test page before a release** | I try new features on a real iPhone, with sample data, before they go live. |
-| **Automatic tests in a real browser** | GitHub runs more than 80 of them on every change: dates, splits, backups, offline use and French receipts. |
+| **Automatic tests in a real browser** | GitHub runs more than 100 of them on every change: dates, splits, backups, offline use and French receipts. |
 
 **Built with:** HTML, CSS, JavaScript, Tesseract.js, PDF.js, Service Worker, Playwright and GitHub Actions.
 More detail: [how Jibi works](docs/TECHNICAL.md) · [changelog](CHANGELOG.md).

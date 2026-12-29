@@ -26,7 +26,8 @@
 | `e`, `u` | Repeat every `e` units; `u` is `w` (weeks) or `m` (months) |
 | `c` | Number of payments (installments, optional for bills) |
 | `p` | List of paid period numbers |
-| `am` | Credit cards: statement amount per period number |
+| `am` | Credit cards: statement amount per period number (0: nothing to pay, so no reminder) |
+| `cl` | Credit cards: the card's color on the Cards page, 0 to 5 |
 | `ap` | `true` if auto pay |
 | `ap0` | Auto pay covers due dates from this day (missing: all of them) |
 | `pd` | The day each period was really paid, per period number (missing for older payments) |

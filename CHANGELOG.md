@@ -1,5 +1,12 @@
 # Changelog
 
+**2026-12-28**
+- New: **Cards** in Payments. All your credit cards for a month are on one page, stacked like in a wallet, with their total and the total with all other payments. Paid cards have a check mark.
+- Home shows this month's total for your cards. One tap opens them.
+- Card amounts are typed on a large keypad. In Cards, it goes on to the next card without an amount.
+- A card can have **Nothing to pay** for a month, and then gives no reminder.
+- Home: the days-left ring has a new look, in the color of the payment.
+
 **2026-12-25**
 - New: **History** in Payments. Every past payment, month by month, with search, filters by type and a button to go to a date.
 - Each payment shows its own history: the total, the average, the last six amounts and every date.

@@ -32,9 +32,11 @@ Turn on **Auto pay** for payments taken automatically: they're marked paid on th
 - **Payments left** (installments) or **Number of payments** (bills; leave empty if ongoing).
 - **Auto pay** if the payment is taken automatically. It covers due dates from the day you turn it on, so a late payment stays late.
 
-**Credit cards each month:** when the statement arrives, tap **Add amount** on that card's due date and enter the statement balance. The amount counts only for that month. Paying the full statement balance avoids interest.
+**Credit cards each month:** when the statement arrives, open **Payments**, then **Cards**. All your cards for the month are there, so you add each card only once. Tap a card and type the statement balance; the keypad then goes to the next card without an amount. The page shows the total of your cards, and a smaller line shows the total with all your other payments. Use the arrows to see other months. If you didn't use a card, tap **Nothing to pay**, and Jibi won't remind you about it that month. An amount counts only for that month. Paying the full statement balance avoids interest.
 
-**Mark as paid:** tap **Mark as paid** on any payment you pay by hand. Tap again to undo.
+**This month's cards on Home:** the box under your next payment shows the total of this month's cards, and how many still need an amount. Tap it to open **Cards**.
+
+**Mark as paid:** tap **Mark as paid** on any payment you pay by hand. In **Cards**, tap the card first. A paid card gets a check mark and stays in the month's total. To undo, open the payment and tap **Mark as not paid**.
 
 **See past payments:** in **Payments**, tap **History**. Search by name, filter by type, or tap the calendar button to go to a date: you see what was paid that day, or the closest payments before and after. Tap a payment to see its total, average and every past amount. You can correct the day it was paid there too. Payments marked as paid before this feature was added show their due date.
 
