@@ -75,7 +75,6 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .ls{list-style:none;margin:0;padding:0;background:var(--card);border-radius:20px;overflow:hidden}
 .ls li{display:flex;align-items:center}.ls li+li{border-top:1px solid var(--line)}
 .rw{flex:1;border:0;border-radius:0;background:none;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:start;padding:13px 14px;font-weight:600}
-.ls .tic{width:40px;height:40px;border-radius:12px}
 .rw b{display:block;font-weight:700;font-size:16px;line-height:1.3;overflow-wrap:anywhere}.rw small{display:block;color:var(--mute);font-size:14px}
 .rw small.r{color:var(--rtx);font-weight:700}
 .rw .a{font-size:17px;font-weight:800;white-space:nowrap}
@@ -84,21 +83,14 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .tk i{width:28px;height:28px;border-radius:50%;border:2px solid var(--mute);display:grid;place-items:center;color:transparent}.tk svg.i{width:16px;height:16px;stroke-width:3}
 .tk[aria-pressed=true] i,span.tk i{background:#18804a;border-color:#18804a;color:#fff}
 .au{flex:none;width:52px;margin-inline:-10px 4px;display:grid;justify-items:center;font-size:13px;font-weight:700;color:var(--mute);line-height:1.2;overflow-wrap:anywhere;text-align:center}.au svg.i{width:18px;height:18px}
-.pd .tic{opacity:.45}.pd .rw b,.pd .a{color:var(--mute)}
-.prog{height:6px;border-radius:6px;background:var(--line);margin-top:7px;overflow:hidden}.prog i{display:block;height:100%;background:var(--tc);border-radius:6px}
+.pd .rw b,.pd .a{color:var(--mute)}
 .ls .emp{padding:20px 16px;color:var(--mute);font-weight:600}
-.mh{display:flex;align-items:center;justify-content:space-between}.mh h2{margin:0;font-size:19px}
-.mh div{display:flex;gap:4px}.mh button{width:44px;padding:0;border:0;background:none;display:grid;place-items:center}.mh button:disabled{opacity:.3}
-:root[dir=rtl] .mh svg,:root[dir=rtl] .flip{transform:scaleX(-1)}
+:root[dir=rtl] .flip{transform:scaleX(-1)}
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;row-gap:2px}.wd{font-size:13px;font-weight:700;color:var(--mute);padding:6px 0}
 .day{min-height:50px;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:600;font-size:16px;border-radius:14px;padding:7px 0 0}
 .day em{font-style:normal}.day.td em{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;font-weight:800}
 .day[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.dots{display:flex;gap:3px;height:8px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--tc)}.dots i.p{opacity:.4}
-.leg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:13px;font-weight:700;color:var(--mute)}
-.leg i,.ks i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--tc);margin-inline-end:6px}
-.cd{background:var(--card);border-radius:24px;padding:8px 16px 18px}.cd p{margin:0}.cd .n{font-size:36px;line-height:1.15;font-weight:800;letter-spacing:-1px}.cd .s{color:var(--mute);font-weight:600;font-size:15px}
-.stb{display:flex;gap:2px;height:16px;margin:14px 0}.stb i{background:var(--tc);border-radius:4px;min-width:4px}.stb i.z{background:var(--line)}
+.ks i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--tc);margin-inline-end:6px}
 .ks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px;margin-bottom:12px}.ks div{display:flex;justify-content:space-between;gap:6px;font-size:14px;font-weight:600;color:var(--mute);align-items:baseline}.ks b{color:var(--ink);font-weight:800}
 .fs{display:flex;gap:8px;overflow-x:auto;margin:18px -16px 12px;padding:2px 16px;scrollbar-width:none}.fs button{flex:none;border:0;border-radius:999px;background:var(--card);font-size:15px;color:var(--mute)}.fs [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .sum{display:flex;justify-content:space-between;gap:10px;margin:0 2px 10px;color:var(--mute);font-size:14px;font-weight:600}
@@ -160,7 +152,6 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 <style>
 .sub{color:var(--mute);margin:0 0 14px;font-size:14px;font-weight:600}
 .spc{display:grid;gap:4px;width:100%;text-align:start;background:var(--card);border:0;border-radius:18px;padding:14px;font-weight:400}
-.spct{display:flex;justify-content:space-between;gap:10px;font-size:17px}
 .spcb{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px;font-size:14px;font-weight:700}
 .spcb .due{color:var(--c-bill)}.spcb .ok{color:var(--grn)}
 .avs{display:flex;flex:none}.avs .pav{margin-inline-end:-6px;box-shadow:0 0 0 2px var(--card)}
@@ -348,7 +339,6 @@ body.flow{padding-bottom:0}body.flow .top,body.flow .pv,body.flow .nav-b,body.fl
 .sheet form{background:var(--bg);width:min(640px,100%);border-radius:24px 24px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));display:grid;gap:12px;max-height:94vh;overflow:auto}
 .sheet h3{font-size:22px}
 .shh{display:flex;justify-content:space-between;align-items:center;gap:12px}.shh h3{overflow-wrap:anywhere}
-.dt{text-align:center;display:grid;justify-items:center;gap:2px}.dt b{font-size:40px;font-weight:800;letter-spacing:-1px;line-height:1.15}.dt span{color:var(--mute);font-weight:600}.dt button{border:0;background:none;color:var(--lnk);padding:0 12px}.dt button b{color:var(--ink)}
 .lk2,.dl2{border:0;background:none;color:var(--lnk)}.dl2{color:var(--rtx)}
 .ro{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:12px;min-height:56px;font-weight:700;font-size:16px;color:var(--ink)}.ro small{display:block;font-size:14px;color:var(--mute);font-weight:600}.ro+.ro{border-top:1px solid var(--line)}.ro select,.ro input{width:auto;flex:none}.ro>button{border:0;background:none;padding:0;color:var(--lnk)}
 .sg{display:flex;background:var(--card);border-radius:14px;padding:4px}.sg button{flex:1;border:0;background:none;border-radius:11px;font-size:15px;color:var(--mute);padding:0 14px;white-space:nowrap}.sg [aria-pressed=true]{background:var(--lift);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
@@ -380,9 +370,62 @@ select{-webkit-appearance:none;appearance:none;padding-inline-end:36px;backgroun
 .toast{position:fixed;bottom:calc(96px + env(safe-area-inset-bottom));inset-inline:0;margin:auto;width:max-content;max-width:92vw;background:var(--ink);color:var(--bg);border-radius:14px;padding:6px 6px 6px 16px;display:flex;gap:12px;align-items:center;z-index:10}
 .toast button{background:var(--yel);color:#101418;border:0}
 </style>
+<style>
+/* the design of the Cards page, on every other page */
+.hero{padding:22px 20px 20px;border-radius:28px}.hamt.no{min-height:48px;border-radius:99px;background:#fff;color:#101418;font-size:17px;padding:0 20px}
+.sec{margin:30px 2px 12px}.sec h2{font-size:21px;letter-spacing:-.3px}
+/* colored cards that overlap, like the wallet */
+.stk2{list-style:none;margin:0;padding:0}.stk2 li+li{margin-top:-24px}
+.pcd{display:flex;align-items:center;color:#fff;border-radius:24px;padding-bottom:26px;overflow:hidden;background:var(--arcs),var(--c);box-shadow:0 -4px 16px light-dark(rgba(6,9,12,.16),rgba(6,9,12,.34)),inset 0 1px 0 rgba(255,255,255,.26)}
+.stk2 li:last-child .pcd{padding-bottom:8px}
+:root{--arcs:radial-gradient(circle at 88% 128%,rgba(255,255,255,.15) 0 34%,transparent 34.6%),radial-gradient(circle at 62% 150%,rgba(255,255,255,.09) 0 38%,transparent 38.6%)}
+:root[dir=rtl]{--arcs:radial-gradient(circle at 12% 128%,rgba(255,255,255,.15) 0 34%,transparent 34.6%),radial-gradient(circle at 38% 150%,rgba(255,255,255,.09) 0 38%,transparent 38.6%)}
+.pcm{flex:1;display:flex;align-items:center;gap:10px;border:0;border-radius:0;background:none;min-height:72px;padding:8px 0 8px;padding-inline-start:20px;text-align:start}
+.pcm>span{flex:1}.pcm b{display:block;font-size:17px;line-height:1.25;font-weight:800;overflow-wrap:anywhere}.pcm small{display:block;font-size:14px;font-weight:600}
+.pcm .a{flex:none;font-size:21px;font-weight:800;letter-spacing:-.4px}
+.pcd .adda{background:#fff;color:#101418;border-radius:99px;min-height:36px;font-size:14px;font-weight:800}
+.pcd .tk{margin:0;margin-inline:2px 8px}.pcd .tk i{border-color:rgba(255,255,255,.85)}.pcd .tk[aria-pressed=true] i,.pcd span.tk i{background:#fff;border-color:#fff;color:#101418}
+.pcd .au{color:#fff;margin:0;margin-inline:2px 8px}
+.pcd:focus-within{z-index:1}
+/* quiet lists: the payment's little card replaces the square icon */
+.ls{border-radius:24px}.mic{width:48px;height:34px;border-radius:9px;display:grid;place-items:center;color:#fff;background:radial-gradient(circle at 96% 130%,rgba(255,255,255,.24) 0 48%,transparent 50%),var(--c);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.mic svg.i{width:17px;height:17px}.rw{grid-template-columns:48px minmax(0,1fr) auto;padding:14px 16px}.rw .a{font-size:18px}.pd .mic{opacity:.55}
+.sgp{display:flex;gap:3px;margin-top:8px}.sgp i{flex:1;height:7px;border-radius:7px;background:var(--line)}.sgp i.on{background:var(--c)}
+/* months */
+.mn h2{font-size:20px}.day{min-height:52px;padding:0;align-items:center;justify-content:center;position:relative}
+.day em{position:relative;line-height:1}.day svg{position:absolute;inset:0;margin:auto;width:min(46px,100%);height:46px;transform:rotate(-90deg)}
+.day.td em{text-decoration:none;color:light-dark(#8a5a00,#ffd84a)}.day[aria-pressed=true]{background:none;color:var(--bg)}.day[aria-pressed=true]::before{content:"";position:absolute;inset:0;margin:auto;width:33px;height:33px;border-radius:50%;background:var(--ink)}.day.td[aria-pressed=true] em{color:var(--bg)}
+.grid{row-gap:4px;margin-top:6px}
+.big{position:relative;width:min(236px,62vw);aspect-ratio:1;margin:10px auto 18px}.big svg{width:100%;height:100%;transform:rotate(-90deg)}.big>div{position:absolute;inset:14%;display:grid;place-content:center;text-align:center}
+.big b{font-size:42px;line-height:1.1;font-weight:800;letter-spacing:-1.5px}.big span{color:var(--mute);font-weight:700;font-size:15px}
+.ks{gap:12px 26px;margin:0 4px 14px}.ks div{font-size:15px;flex-wrap:wrap}.ks b{margin-inline-start:auto}.pdl{text-align:center;color:var(--mute);font-weight:600;font-size:15px;margin:0}
+.mb{display:flex;gap:4px;margin:0 2px 12px}.mb i{height:9px;border-radius:9px;background:var(--c)}
+/* one payment, as its own card */
+.dc{color:#fff;border-radius:26px;padding:18px 20px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;background:var(--arcs),var(--c);box-shadow:inset 0 1px 0 rgba(255,255,255,.26)}
+.dct{display:flex;align-items:center;gap:10px}.dct h3{flex:1;font-size:19px;overflow-wrap:anywhere}.dc .gear{background:rgba(255,255,255,.2);margin-inline-end:-6px}
+.dca{align-self:flex-start;border:0;background:none;padding:0;color:#fff;text-align:start}.dca b{display:block;overflow-wrap:anywhere;font-size:46px;line-height:1.1;font-weight:800;letter-spacing:-1.5px}.dca small{font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.dca.no{background:#fff;color:#101418;border-radius:99px;padding:0 20px;font-weight:800}
+.dcb{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;font-size:15px;font-weight:600}.dcb span{display:block}.dcb>svg.i{width:30px;height:30px}
+.dm{margin:0;text-align:center;color:var(--mute);font-weight:600;font-size:15px}
+.calb{border:0;background:var(--card);border-radius:16px;min-height:54px}
+.yb i{border-radius:9px;background:var(--tc);opacity:.45}.yb div:last-child i{opacity:1}.tot div{border-radius:20px}
+#fpv{min-height:124px}#fpv .dca b{font-size:30px}#fpv h3{font-size:15px;opacity:.95}#fpv .fpn{font-size:23px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+.tseg button{border:0;background:var(--card);border-radius:16px;min-height:70px}.tseg button[aria-pressed=true]{box-shadow:none;background:var(--tcd);color:#fff}.tseg [aria-pressed=true] .tic{background:rgba(255,255,255,.22)}
+.tc-card{--tcd:#2f6fed}.tc-bill{--tcd:#c0560d}.tc-inst{--tcd:#7c4df0}.tc-once{--tcd:#0b8273}
+/* split */
+.scanb{border-radius:28px;min-height:150px;overflow:hidden;background:radial-gradient(circle at 92% 124%,rgba(255,255,255,.5) 0 34%,transparent 34.6%),radial-gradient(circle at 64% 140%,rgba(255,255,255,.3) 0 38%,transparent 38.6%),var(--yel)}
+:root[dir=rtl] .scanb{background:radial-gradient(circle at 8% 124%,rgba(255,255,255,.5) 0 34%,transparent 34.6%),radial-gradient(circle at 36% 140%,rgba(255,255,255,.3) 0 38%,transparent 38.6%),var(--yel)}
+.scanb b{font-size:25px}.g1{border-radius:22px;padding:15px 18px}
+.spc{grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:center;border-radius:26px;padding:18px}.spr{position:relative;width:76px;height:76px}.spr svg{width:100%;height:100%;transform:rotate(-90deg)}.spr b{position:absolute;inset:0;display:grid;place-items:center;font-size:20px;font-weight:800}
+.spx{display:grid;gap:2px}.spx b{font-size:17px;line-height:1.25;font-weight:800;overflow-wrap:anywhere}.spx .t{font-size:24px;font-weight:800;letter-spacing:-.6px}.spx .due{color:var(--otx);font-weight:700;font-size:14px}.spx .ok{color:light-dark(#18804a,#3ecb80);font-weight:700;font-size:14px}
+.rs1{border-radius:24px}.rs1 .rh1{color:#fff;border-radius:24px;background:var(--arcs),var(--c);box-shadow:inset 0 1px 0 rgba(255,255,255,.26)}.rs1 .rb1{padding:16px 18px}.rs1 .rb1 small{color:#fff}.rs1 .rb1 .pav{box-shadow:0 0 0 2.500px rgba(255,255,255,.85)}
+.rs1.st .rh1{background:var(--card);color:var(--mute)}.rs1.st .rb1 small{color:var(--mute)}.rs1 .stk span{border-color:#fff;background-color:transparent;border-radius:50%}
+.ptile,.each,.ilist,.rch{border-radius:20px}.cc,.pcd,.dc{-webkit-font-smoothing:antialiased}
+@media (max-width:374px){.pcm .a{font-size:18px}.pcm{padding-inline-start:16px}.hero .hamt{font-size:38px}.dca b{font-size:38px}}
+</style>
 <div class="sheet" id="sheet" hidden>
   <form id="f" novalidate>
-    <h3 id="fh">Add payment</h3>
+    <div class="dc" id="fpv"><h3 id="fh">Add payment</h3><div class="fpn" id="fp-n"></div><div class="dcb"><span id="fp-d"></span><span id="fp-a" style="font-size:21px;font-weight:800"></span></div></div>
     <div class="tseg" id="f-t" role="group"></div>
     <label><span data-t="name">Name</span><input id="f-n" autocomplete="off"></label>
     <div class="two">
@@ -633,12 +676,21 @@ const key=x=>`data-dt="${esc(x.it.id)}" data-i="${x.i}"`,hot=x=>!auto(x.it,x.i)&
 // amount on the right of a row; a card without its statement amount gets a button instead
 const rowAmt=x=>{const a=amtOf(x.it,x.i);return a.k=='none'?'':`<span class="a">${esc(money(a.v))}</span>`};
 const addAmt=x=>amtOf(x.it,x.i).k=='none'?`<button class="adda" data-am="${esc(x.it.id)}" data-i="${x.i}">${esc(t_().addAmt)}</button>`:'';
-function row(x,noDate){
+const TC={bill:'#c0560d',inst:'#7c4df0',once:'#0b8273'},tcol=it=>it.t=='card'?wcol(it):TC[it.t];
+const mic=it=>`<span class="mic" style="--c:${tcol(it)}">${ic(it.t)}</span>`;
+// a ring of rounded pieces; every piece stays big enough to see
+function arcs(l,R,w,gap,track){const C=2*Math.PI*R,sz=2*R+w+2,c=sz/2,T=l.reduce((s,x)=>s+x.v,0);if(!T)return`<svg viewBox="0 0 ${sz} ${sz}" aria-hidden="true"><circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="${track}" stroke-width="${w}"/></svg>`;
+  if(l.length==1)return`<svg viewBox="0 0 ${sz} ${sz}" aria-hidden="true"><circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="${l[0].c}" stroke-width="${w}"${l[0].o?` opacity="${l[0].o}"`:''}/></svg>`;
+  const mn=(w+gap+1)/C,big=l.map(x=>Math.max(mn,x.v/T)),B=big.reduce((a,b)=>a+b,0);let at=0;
+  return`<svg viewBox="0 0 ${sz} ${sz}" aria-hidden="true">${l.map((x,i)=>{const n=big[i]/B*C,o=`<circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="${x.c}" stroke-width="${w}" stroke-linecap="round"${x.o?` opacity="${x.o}"`:''} stroke-dasharray="${Math.max(.1,n-w-gap).toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-at-(w+gap)/2).toFixed(1)}"/>`;at+=n;return o}).join('')}</svg>`}
+const midHead=(ym,a,lo,hi,v)=>{const t=t_(),d=monthOf(ym)[0];return`<div class="mn"><button data-${a}="-1" aria-label="${esc(t.prevM)}"${v<=lo?' disabled':''}>${AR_(-1)}</button><h2>${esc(fd(d,{month:'long',...(d.getFullYear()==today.getFullYear()?{}:{year:'numeric'})}))}</h2><button data-${a}="1" aria-label="${esc(t.nextM)}"${v>=hi?' disabled':''}>${AR_(1)}</button></div>`};
+// the payments of a few days, as overlapping cards
+const stack=(l,noDate)=>`<ul class="stk2">${l.map(x=>row(x,noDate,1)).join('')}</ul>`;
+function row(x,noDate,big){
   const t=t_(),p=isP(x.it,x.i),dd=daysTo(x.d);
   const z=zero(x.it,x.i),w=p&&paidDay(x.it,x.i),sub=z?t.zero+(noDate?'':cma()+fd(x.d)):w?(noDate||+w==+x.d?t.paidOn(fd(w)):t.duePd(fd(x.d),fd(w))):p?t.paid+(noDate?'':cma()+fd(x.d)):t.inN(dd)+(noDate||dd==0||dd==1?'':cma()+fd(x.d));
-  return`<li class="${p?'pd':''}"><button class="rw" ${key(x)}>${tic(x.it.t)}<span><b>${esc(nm(x.it))}</b><small class="${hot(x)?'r':''}">${esc(sub)}</small></span>${rowAmt(x)}</button>${x.i<0?'':addAmt(x)}${z?'<span class="tk"></span>':x.i<0?`<span class="tk" role="img" aria-label="${esc(t.paid)}"><i>${OK_}</i></span>`:auto(x.it,x.i)?`<span class="au">${ic('ap')}${esc(t.auto)}</span>`:`<button class="tk" data-pay="${esc(x.it.id)}" data-i="${x.i}" aria-pressed="${p}" aria-label="${esc(t.markPaid)}: ${esc(nm(x.it))}"><i>${OK_}</i></button>`}</li>`;
+  return`<li class="${p?'pd':''}">${big?`<div class="pcd" style="--c:${tcol(x.it)}">`:''}<button class="${big?'pcm':'rw'}" ${key(x)}>${big?'':mic(x.it)}<span><b>${esc(nm(x.it))}</b><small class="${hot(x)?'r':''}">${esc(sub)}</small></span>${rowAmt(x)}</button>${x.i<0?'':addAmt(x)}${z?'<span class="tk"></span>':x.i<0?`<span class="tk" role="img" aria-label="${esc(t.paid)}"><i>${OK_}</i></span>`:auto(x.it,x.i)?`<span class="au">${ic('ap')}${esc(t.auto)}</span>`:`<button class="tk" data-pay="${esc(x.it.id)}" data-i="${x.i}" aria-pressed="${p}" aria-label="${esc(t.markPaid)}: ${esc(nm(x.it))}"><i>${OK_}</i></button>`}${big?'</div>':''}</li>`;
 }
-const monthHead=(ym,a,lo,hi,v)=>{const t=t_();return`<div class="mh"><h2>${esc(fd(monthOf(ym)[0],{month:'long',year:'numeric'}))}</h2><div><button data-${a}="-1" aria-label="${esc(t.prevM)}"${v<=lo?' disabled':''}>${AR_(-1)}</button><button data-${a}="1" aria-label="${esc(t.nextM)}"${v>=hi?' disabled':''}>${AR_(1)}</button></div></div>`};
 
 function renderHome(up){
   const t=t_(),empty=!items.length;
@@ -656,7 +708,7 @@ function renderHome(up){
     <div class="ring"><svg viewBox="0 0 104 104" aria-hidden="true">${fr>=1?`<circle cx="52" cy="52" r="46" fill="none" stroke="${col}" stroke-width="10"/>`:arc(0,fr*C,col)+arc(fr*C,C-fr*C,'#3a444f')}</svg><div>${n<=0?`<b class="t">${esc(n<0?t.cdL:t.cdT)}</b>`:`<b>${esc(N(n))}</b><span>${esc(t.dl(n))}</span>`}</div></div></div>
     ${f.it.t=='card'?`<button class="hamt${a.k=='none'?' no':''}" data-am="${esc(f.it.id)}" data-i="${f.i}"${a.k=='none'?'':` aria-label="${esc(money(a.v))}. ${esc(t.chAmt)}"`}>${a.k=='none'?'+ '+esc(t.addAmt):esc(money(a.v))}</button>`:`<b class="hamt">${esc(money(a.v))}</b>`}
     ${fa?`<p class="hap">${esc(t.apNote)}</p>`:`<button class="go" data-pay="${esc(f.it.id)}" data-i="${f.i}">${esc(t.markPaid)}</button>`}</div>${walTile()}
-    <div class="sec"><h2>${esc(t.nx7)}</h2>${rest.length?`<span>${esc(t.dueV(money(rest.reduce((s,x)=>s+av(x),0))))}</span>`:''}</div><ul class="ls">${rest.length?rest.map(x=>row(x)).join(''):`<li class="emp">${esc(t.noWk)}</li>`}</ul>
+    <div class="sec"><h2>${esc(t.nx7)}</h2>${rest.length?`<span>${esc(t.dueV(money(rest.reduce((s,x)=>s+av(x),0))))}</span>`:''}</div>${rest.length?stack(rest):`<ul class="ls"><li class="emp">${esc(t.noWk)}</li></ul>`}
     ${af?`<div class="sec"><h2>${esc(t.aft)}</h2></div><ul class="ls">${row(af)}</ul>`:''}
     ${[f,af,...rest].some(x=>x&&amtOf(x.it,x.i).k=='none')?`<p class="estn">${esc(t.estNote)}</p>`:''}`;
 }
@@ -666,20 +718,20 @@ function renderCal(){
   let g=[...Array(7)].map((_,i)=>`<div class="wd">${esc(new Date(2026,10,1+i).toLocaleDateString(loc(),{weekday:'narrow'}))}</div>`).join('')+'<div></div>'.repeat(first.getDay());
   for(let d=1;d<=end.getDate();d++){
     const dt=new Date(first.getFullYear(),first.getMonth(),d),k=iso(dt),ds=ml.filter(x=>x.d.getDate()==d);
-    g+=`<button class="day${+dt==+today?' td':''}" data-day="${k}" aria-pressed="${calSel==k}" aria-label="${esc(fd(dt,{month:'long',day:'numeric'}))}${ds.length?cma()+esc(t.items(ds.length)):''}"><em>${esc(N(d))}</em><span class="dots">${ds.slice(0,4).map(x=>`<i class="tc-${x.it.t}${isP(x.it,x.i)?' p':''}"></i>`).join('')}</span></button>`;
+    g+=`<button class="day${+dt==+today?' td':''}" data-day="${k}" aria-pressed="${calSel==k}" aria-label="${esc(fd(dt,{month:'long',day:'numeric'}))}${ds.length?cma()+esc(t.items(ds.length)):''}">${ds.length?arcs(ds.slice(0,4).map(x=>({v:1,c:x.it.t=='card'?wcol(x.it):`var(--c-${x.it.t})`,o:isP(x.it,x.i)?.35:0})),20,3.6,2):''}<em>${esc(N(d))}</em></button>`;
   }
   const xs=calSel?ml.filter(x=>iso(x.d)==calSel):ml;
-  $('v-cal').innerHTML=monthHead(ym,'cm',Math.min(-1,backM()),11,view)+`<div class="grid">${g}</div><div class="leg">${TYPES.map(k=>`<span class="tc-${k}"><i></i>${esc(lab[k])}</span>`).join('')}</div>
+  $('v-cal').innerHTML=midHead(ym,'cm',Math.min(-1,backM()),11,view)+`<div class="grid">${g}</div>
   <div class="sec"><h2>${esc(calSel?fd(pd(calSel),{weekday:'long',month:'short',day:'numeric'}):t.whole)}</h2>${calSel?`<button data-day="">${esc(t.whole)}</button>`:`<span>${esc(t.totV(money(ml.reduce((s,x)=>s+av(x),0))))}</span>`}</div>
-  <ul class="ls">${xs.length?xs.map(x=>row(x,!!calSel)).join(''):`<li class="emp">${esc(calSel?t.noneD:t.noneM)}</li>`}</ul>`;
+  ${calSel&&xs.length?stack(xs,true):`<ul class="ls">${xs.length?xs.map(x=>row(x)).join(''):`<li class="emp">${esc(calSel?t.noneD:t.noneM)}</li>`}</ul>`}`;
 }
 
 let ph=0,hf='all',hq='',hd=null,hn=12; // History: open, type, search, day, months shown
 const CALP='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',FIND='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>';
 const paySeg=()=>{const t=t_();return`<div class="sg hsg" role="group">${[[0,t.toPay],[2,t.wal],[1,t.hist]].map(([k,l])=>`<button data-ph="${k}" aria-pressed="${ph==k}">${esc(l)}</button>`).join('')}</div>`};
 const sumPaid=l=>l.reduce((s,x)=>s+av(x),0);
-const hrow=x=>{const t=t_();return`<li><button class="rw" ${key(x)}>${tic(x.it.t)}<span><b>${esc(nm(x.it))}</b><small>${esc(x.w?t.paidOn(fd(x.w)):t.dueOn(fd(x.d)))}${x.it.x?cma()+esc(t.hGone):''}</small></span>${rowAmt(x)}</button>${x.i<0?'':addAmt(x)}</li>`};
-const hsec=(h,l,more)=>`<div class="sec"><h2>${esc(h)}</h2>${more||(l.length?`<span>${esc(t_().paidV(money(sumPaid(l))))}</span>`:'')}</div>${l.length?`<ul class="ls">${l.map(hrow).join('')}</ul>`:''}`;
+const hrow=x=>{const t=t_();return`<li><button class="rw" ${key(x)}>${mic(x.it)}<span><b>${esc(nm(x.it))}</b><small>${esc(x.w?t.paidOn(fd(x.w)):t.dueOn(fd(x.d)))}${x.it.x?cma()+esc(t.hGone):''}</small></span>${rowAmt(x)}</button>${x.i<0?'':addAmt(x)}</li>`};
+const hsec=(h,l,more)=>`<div class="sec"><h2>${esc(h)}</h2>${more||(l.length?`<span>${esc(t_().paidV(money(sumPaid(l))))}</span>`:'')}</div>${l.length>2?`<div class="mb" aria-hidden="true">${TYPES.map(k=>[k,sumPaid(l.filter(x=>x.it.t==k))]).filter(z=>z[1]>0).map(([k,v])=>`<i style="--c:var(--c-${k});flex:${v} 0 9px"></i>`).join('')}</div>`:''}${l.length?`<ul class="ls">${l.map(hrow).join('')}</ul>`:''}`;
 const mName=d=>fd(d,{month:'long',year:'numeric'}),mNo=d=>d.getFullYear()*12+d.getMonth();
 function histList(){
   const t=t_(),all=paidList();if(!all.length)return`<ul class="ls"><li class="emp">${esc(t.hNone)}</li></ul>`;
@@ -731,14 +783,13 @@ function renderPay(){
   const its=items.filter(i=>pf=='all'||i.t==pf).map(it=>[it,nextDue(it)]).sort((a,b)=>(a[1]?+a[1].d:9e15)-(b[1]?+b[1].d:9e15));
   const pm=its.reduce((s,[i,n])=>{if(i.t=='once'||!n)return s;const a=amtOf(i,n.i).v;return s+(i.u=='w'?a*52/12/(i.e||1):a/(i.e||1))},0);
   const fx=$('v-pay').querySelector('.fs'),sx=fx?fx.scrollLeft:0;
-  $('v-pay').innerHTML=paySeg()+`<div class="cd">${monthHead(cur+cv,'pm',Math.min(-12,backM()),11,cv)}<p><span class="n">${esc(money(left))}</span> <span class="s">${esc(t.leftP)}</span></p>
-    <div class="stb" role="img" aria-label="${esc(by.map(([k,v])=>lab[k]+' '+money(v)).join(cma()))}">${by.filter(b=>b[1]>0).map(([k,v])=>`<i class="tc-${k}" style="flex:${v} 0 0"></i>`).join('')}${tot-left>0||!tot?`<i class="z" style="flex:${tot-left||1} 0 0"></i>`:''}</div>
-    <div class="ks">${by.map(([k,v])=>`<div class="tc-${k}"><span><i></i>${esc(lab[k])}</span><b>${esc(money(v))}</b></div>`).join('')}</div><p class="s">${esc(t.paidOf(money(tot-left),money(tot)))}</p></div>
+  $('v-pay').innerHTML=paySeg()+`${midHead(cur+cv,'pm',Math.min(-12,backM()),11,cv)}<div class="cd"><div class="big" role="img" aria-label="${esc(money(left)+' '+t.leftP)}">${arcs([...by.filter(b=>b[1]>0).map(([k,v])=>({v,c:`var(--c-${k})`})),...(tot-left>0?[{v:tot-left,c:'var(--line)'}]:[])],82,17,4,'var(--line)')}<div><b${money(left).length>7?` style="font-size:${Math.floor(270/money(left).length)}px"`:''}>${esc(money(left))}</b><span>${esc(t.leftP)}</span></div></div>
+    <div class="ks">${by.map(([k,v])=>`<div class="tc-${k}"><span><i></i>${esc(lab[k])}</span><b>${esc(money(v))}</b></div>`).join('')}</div><p class="pdl">${esc(t.paidOf(money(tot-left),money(tot)))}</p></div>
     <div class="fs" role="group">${['all',...TYPES].map(k=>`<button data-seg="${k}" aria-pressed="${pf==k}">${esc(k=='all'?t.all:lab[k])}</button>`).join('')}</div>
     <p class="sum"><span>${esc(t.items(its.length))}</span>${pf!='once'&&pm?`<span>${esc(t.about(money(pm)))}</span>`:''}</p>
     <ul class="ls">${its.length?its.map(([it,n])=>{const x=n||{it,i:0,d:pd(it.s)};
       const sub=n?t.next(fd(n.d))+(it.ap?cma()+t.apT:''):t.allDone,p=it.c&&it.t!='once'?paidN(it)+before(it):0,all=(it.c||0)+before(it);
-      return`<li><button class="rw" ${key(x)}>${tic(it.t)}<span><b>${esc(nm(it))}</b><small class="${n&&hot(n)?'r':''}">${esc(sub)}</small>${it.c&&it.t!='once'?`<small>${esc(t.of(p,all))}</small><div class="prog tc-${it.t}"><i style="width:${Math.round(p/all*100)}%"></i></div>`:''}</span>${n?rowAmt(x):''}</button>${n?addAmt(x):''}</li>`}).join(''):`<li class="emp">${esc(t.none)}</li>`}</ul>
+      return`<li><button class="rw" ${key(x)}>${mic(it)}<span><b>${esc(nm(it))}</b><small class="${n&&hot(n)?'r':''}">${esc(sub)}</small>${it.c&&it.t!='once'?`<small>${esc(t.of(p,all))}</small><div class="sgp" style="--c:var(--c-inst)">${Array.from({length:Math.min(all,24)},(_,k)=>`<i class="${k<Math.round(p/all*Math.min(all,24))?'on':''}"></i>`).join('')}</div>`:''}</span>${n?rowAmt(x):''}</button>${n?addAmt(x):''}</li>`}).join(''):`<li class="emp">${esc(t.none)}</li>`}</ul>
     <button class="go wide" data-add="1" style="margin-top:14px">${esc(t.add)}</button>`;
   $('v-pay').querySelector('.fs').scrollLeft=sx;
 }
@@ -763,8 +814,10 @@ function renderDetail(){
   const sh=$('dsheet'),it=dtl&&itm(dtl.id);if(!it||dtl.i<0&&!(it.h||[])[-dtl.i-1]){dtl=null;sh.hidden=true;return}
   const t=t_(),x={it,i:dtl.i,d:occAt(it,dtl.i)},p=isP(it,x.i),a=amtOf(it,x.i),more=[],z=zero(it,x.i),w=p&&!z&&paidDay(it,x.i),hand=p&&!z&&x.i>=0&&!auto(it,x.i);
   if(it.x)more.push(t.hGone);else if(it.t!='once')more.push(t.freq(it.e||1,it.u));if(it.ap)more.push(t.apT);
-  $('df').innerHTML=`<div class="shh"><h3>${esc(nm(it))}</h3><button type="button" class="gear" data-xs="1" aria-label="${esc(t.closeS)}">${X_}</button></div>
-    <div class="dt">${it.t=='card'&&x.i>=0?`<button type="button" data-am="${esc(it.id)}" data-i="${x.i}">${a.k=='none'?'+ '+esc(t.addAmt):`<b>${esc(money(a.v))}</b><br>${esc(t.chAmt)}`}</button>`:`<b>${esc(money(a.v))}</b>`}<span>${esc((p?t.dueOn:String)(fd(x.d,{weekday:'long',month:'long',day:'numeric',...(x.d.getFullYear()==today.getFullYear()?{}:{year:'numeric'})})))}</span><span id="d-w">${esc(z?t.zero:w?t.paidOn(fd(w)):p?t.paid:t.inN(daysTo(x.d)))}</span>${more.length?`<span>${esc(more.join(cma()))}</span>`:''}${it.c&&it.t!='once'?`<span>${esc(t.of(paidN(it)+before(it),it.c+before(it)))}${cma()}${esc(t.endsOn(fd(occAt(it,it.c-1),{month:'short',year:'numeric'})))}</span>`:''}</div>
+  $('df').innerHTML=`<div class="dc" style="--c:${tcol(it)}"><div class="dct"><h3>${esc(nm(it))}</h3><button type="button" class="gear" data-xs="1" aria-label="${esc(t.closeS)}">${X_}</button></div>
+    ${it.t=='card'&&x.i>=0?`<button type="button" class="dca${a.k=='none'?' no':''}" data-am="${esc(it.id)}" data-i="${x.i}">${a.k=='none'?esc(t.addAmt):`<b>${esc(money(a.v))}</b><small>${esc(t.chAmt)}</small>`}</button>`:`<div class="dca"><b>${esc(money(a.v))}</b></div>`}
+    <div class="dcb"><span><span>${esc((p?t.dueOn:String)(fd(x.d,{weekday:'long',month:'long',day:'numeric',...(x.d.getFullYear()==today.getFullYear()?{}:{year:'numeric'})})))}</span><span id="d-w">${esc(z?t.zero:w?t.paidOn(fd(w)):p?t.paid:t.inN(daysTo(x.d)))}</span></span>${it.t=='card'?CHIP:ic(it.t)}</div></div>
+    ${more.length?`<p class="dm">${esc(more.join(cma()))}</p>`:''}${it.c&&it.t!='once'?(()=>{const p=paidN(it)+before(it),all=it.c+before(it);return`<div><div class="sgp" style="--c:var(--c-inst)">${Array.from({length:Math.min(all,24)},(_,k)=>`<i class="${k<Math.round(p/all*Math.min(all,24))?'on':''}"></i>`).join('')}</div><p class="dm" style="margin-top:8px">${esc(t.of(p,all))}${cma()}${esc(t.endsOn(fd(occAt(it,it.c-1),{month:'short',year:'numeric'})))}</p></div>`})():''}
     ${x.i<0||z?'':auto(it,x.i)?`<p class="hint" style="margin:0;text-align:center">${esc(t.apNote)}</p>`:`<button type="button" class="go${p?' off':''}" data-pay="${esc(it.id)}" data-i="${x.i}">${esc(p?t.unpay:t.markPaid)}</button>`}
     ${hand?`<label class="ro"><span>${esc(t.hDay)}</span><input id="d-pd" type="date" max="${iso(today)}" value="${w?iso(w):''}"></label>`:''}
     ${calFrom(it)<0?'':`<button type="button" class="calb tc-${it.t}" data-cal="${esc(it.id)}">${CALI}${esc(t.calB)}</button>`}
@@ -800,7 +853,7 @@ function formType(k){
   $('f-dl').textContent=k=='once'?t.dateD:t.dueD;
   $('f-cl').textContent=k=='inst'?t.cL:editId?t.cLe:t.cLb;
   $('f-h').textContent=k=='card'?t.hCard:'';
-  const e=+$('f-e').value||1,u=$('f-u').value||'m';$('f-u').innerHTML=`<option value="w">${esc(t.w(e))}</option><option value="m">${esc(t.m(e))}</option>`;$('f-u').value=u;
+  const e=+$('f-e').value||1,u=$('f-u').value||'m';$('f-u').innerHTML=`<option value="w">${esc(t.w(e))}</option><option value="m">${esc(t.m(e))}</option>`;$('f-u').value=u;drawPv();
 }
 // the date the form shows: the next one to pay, or the last one when everything is paid
 const shownDate=it=>{const n=nextDue(it);return iso(n?n.d:occAt(it,it.c&&it.t!='once'?it.c-1:0))};
@@ -814,8 +867,10 @@ function openForm(it){
   $('w-cal').hidden=!!it;$('f-cal').checked=false; // only for a new payment: a saved one has the button on its own page
   formType(it?it.t:P.seg);
   $('f-c').value=it&&it.c&&it.t!='once'?it.c-paidN(it):'';
-  $('sheet').hidden=false;
+  $('sheet').hidden=false;drawPv();
 }
+function drawPv(){const it=editId&&items.find(x=>x.id==editId),v=+$('f-a').value;$('fpv').style.setProperty('--c',fType=='card'?(it&&it.t=='card'?wcol(it):WC[0]):TC[fType]);$('fp-n').textContent=$('f-n').value||t_()[fType];$('fp-d').textContent=okDay($('f-d').value)?t_().dueOn(fd(pd($('f-d').value))):'';$('fp-a').textContent=fType!='card'&&v>0?money(v):''}
+$('f').addEventListener('input',drawPv);
 const closeForm=()=>{$('sheet').hidden=true};
 function need(el){el.setCustomValidity(t_().need);el.reportValidity();el.focus();el.oninput=()=>el.setCustomValidity('');return false}
 
@@ -1743,9 +1798,7 @@ function renderSplit(){
       <div class="gs">${groups.map(x=>`<button class="g1" data-gopen="${esc(x.id)}"><b>${esc(x.n)}<small>${esc(t.nP(x.m.length+1))}</small></b>${inits(x.m)}<svg class="i flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`).join('')||`<p class="estn" style="margin:0 2px">${esc(t.gHint)}</p>`}</div>
       ${splits.length?`<div class="sec"><h2>${esc(t.yourSplits)}</h2></div>`:''}
       <ul class="list" style="margin-top:4px">${splits.length?splits.map(s=>{const G=gcompute(s),open=G.tr,due=open.reduce((a,x)=>a+x.a,0),lf=gLeft(s);
-        return`<li><button class="spc" data-sp-open="${esc(s.id)}"><div class="spct"><b>${esc(sname(s))}</b><span class="amt">${esc(c2(G.total))}</span></div>
-        <div class="meta">${esc(t.rcN(s.receipts.length))} · ${esc(fd(pd(s.receipts[0]?s.receipts[0].date:iso(today)),{month:'short',day:'numeric'}))}</div>
-        <div class="spcb"><span class="avs">${s.people.map(p=>pav(s,p.id,1)).join('')}</span><span class="${lf?'due':open.length?'due':'ok'}">${lf?esc(t.left(lf)):open.length?esc(c2(due))+' '+esc(t.toCollect):esc(t.allSettled)+' ✓'}</span></div></button></li>`}).join(''):''}</ul>`;
+        return`<li><button class="spc" data-sp-open="${esc(s.id)}"><span class="spr">${arcs(s.people.filter(p=>G.share[p.id]>0).map(p=>({v:G.share[p.id],c:pcol(s,p.id)})),31,8,2.5,'var(--line)')}<b>${esc(N(s.people.length))}</b></span><span class="spx"><b>${esc(sname(s))}</b><span class="t">${esc(c2(G.total))}</span><span class="meta">${esc(t.rcN(s.receipts.length))} · ${esc(fd(pd(s.receipts[0]?s.receipts[0].date:iso(today)),{month:'short',day:'numeric'}))}</span><span class="${lf||open.length?'due':'ok'}">${lf?esc(t.left(lf)):open.length?esc(c2(due))+' '+esc(t.toCollect):esc(t.allSettled)+' ✓'}</span></span></button></li>`}).join(''):''}</ul>`;
     renderSheet();warmReader();return}
   if(!g.receipts.length){const r=newReceipt(g);rcId=r.id}
   let r=rc_();if(!r){r=g.receipts[0];rcId=r.id}
@@ -1831,7 +1884,7 @@ function stepSettle(g,t){const G=gcompute(g),lf=gLeft(g),sev=g.people.filter(p=>
   return`<div class="fbody">${payHtml(g,t)}
   ${lf?`<button class="qa wide" data-step="as" style="text-align:start"><b>⚠ ${esc(t.left(lf))}</b><span>${esc(t.goAs)}</span></button>`:''}
   ${G.two?`<div class="seg2" role="group" style="margin:16px 0 0"><button data-how="few" aria-pressed="${!g.pairs}">${esc(t.howFew)}</button><button data-how="pairs" aria-pressed="${!!g.pairs}">${esc(t.howPairs)}</button></div>`:''}
-  <ul class="list" style="margin-top:${G.two?10:16}px">${G.all.length?G.all.map(x=>{const st=x.done,k=tkey(x),ok=k+(st?'+':''),op=!!spOpenP[ok];return`<li class="rs1${st?' st':''}"><div class="rh1"><button class="rb1" data-pop="${esc(ok)}" aria-expanded="${op}">${pav(g,x.f)}<span><small>${esc(lab(x))}</small><b>${esc(c2(x.a))}</b></span></button><label class="stk" aria-label="${esc(t.paidBack)}"><input type="checkbox" data-st="${esc(k)}"${st?' checked':''}><span></span></label></div>${op?pairHtml(g,G,x,t):''}</li>`}).join(''):`<li class="empty">${esc(t.nothing)}</li>`}</ul>
+  <ul class="list" style="margin-top:${G.two?10:16}px">${G.all.length?G.all.map(x=>{const st=x.done,k=tkey(x),ok=k+(st?'+':''),op=!!spOpenP[ok];return`<li class="rs1${st?' st':''}"><div class="rh1" style="--c:color-mix(in srgb,${pcol(g,x.f)} 76%,#101418)"><button class="rb1" data-pop="${esc(ok)}" aria-expanded="${op}">${pav(g,x.f)}<span><small>${esc(lab(x))}</small><b>${esc(c2(x.a))}</b></span></button><label class="stk" aria-label="${esc(t.paidBack)}"><input type="checkbox" data-st="${esc(k)}"${st?' checked':''}><span></span></label></div>${op?pairHtml(g,G,x,t):''}</li>`}).join(''):`<li class="empty">${esc(t.nothing)}</li>`}</ul>
   <div style="margin-top:8px">${own.map(p=>`<div class="own"><button class="ownb" data-pop="${esc(p.id)}" aria-expanded="${!!spOpenP[p.id]}"><span>${esc(p.id=='me'?t.yourSh:t.ownSh(pname(g,p.id)))}${sev&&G.paid[p.id]?`<small>${esc(t.ownL(c2(G.paid[p.id]),c2(Math.abs(G.bal[p.id])),Math.sign(G.bal[p.id])))}</small>`:''}</span><span>${esc(c2(G.share[p.id]))}</span></button>${spOpenP[p.id]?detHtml(g,G,p.id,t):''}</div>`).join('')}</div></div>
   <div class="ffoot">${G.all.length?`<button class="addb wide" data-shall="1">${SHI} ${esc(t.shareRes)}</button><button class="wide fin" data-sp-back="1">${TICK} ${esc(t.finB)}</button>`:`<button class="addb wide" data-sp-back="1">${TICK} ${esc(t.finB)}</button>`}</div>`}
 function menuHtml(g,t){const ic=p=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`,m=(a,p,l,c)=>`<button type="button" class="mi${c||''}" ${a}>${ic(p)}${esc(l)}</button>`;

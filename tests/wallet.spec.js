@@ -65,7 +65,7 @@ test('a card with nothing to pay gives no reminder, until it gets an amount', as
 test('earlier months keep their total, also after a card is deleted', async ({ open }) => {
   const { page } = await wallet(open);
   await page.click('[data-wm="-1"]');
-  await expect(page.locator('.mn h2')).toHaveText('November');
+  await expect(page.locator('#v-pay .mn h2')).toHaveText('November');
   await expect(big(page)).toHaveText('$450');
   await expect(page.locator('.cl i')).toHaveCount(3);
   await page.click('.cc >> text=Travel card'); await page.click('[data-del=c]');
@@ -73,7 +73,7 @@ test('earlier months keep their total, also after a card is deleted', async ({ o
   await page.click('[data-wm="1"]');
   await expect(page.locator('.cc')).toHaveCount(2);
   await page.click('[data-wm="1"]');
-  await expect(page.locator('.mn h2')).toHaveText('January 2027');
+  await expect(page.locator('#v-pay .mn h2')).toHaveText('January 2027');
   await expect(big(page)).toHaveText('$0');
 });
 

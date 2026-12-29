@@ -109,7 +109,7 @@ test('paid days stay when a payment is edited', async ({ open }) => {
 test('the calendar goes back to the first payment', async ({ open }) => {
   const { page } = await open({ tab: 'calendar', data: { [ITEMS]: [rent({ s: '2025-10-29' })] } });
   for (let i = 0; i < 14; i++) await page.click('[data-cm="-1"]');
-  await expect(page.locator('#v-cal .mh h2')).toHaveText('October 2025');
+  await expect(page.locator('#v-cal .mn h2')).toHaveText('October 2025');
   await expect(page.locator('#v-cal .ls')).toContainText('Rent');
   await expect(page.locator('[data-cm="-1"]')).toBeDisabled();
 });

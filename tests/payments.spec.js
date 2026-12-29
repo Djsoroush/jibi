@@ -60,8 +60,8 @@ test('a new due date keeps what was already paid', async ({ open }) => {
   expect(x.h).toHaveLength(5);
   await page.click('[data-v=cal]');
   await page.click('[data-day="2026-12-15"]');
-  await expect(page.locator('#v-cal .ls')).toContainText('Laptop');
-  await page.click('#v-cal .ls [data-dt]');
+  await expect(page.locator('#v-cal .stk2')).toContainText('Laptop');
+  await page.click('#v-cal .stk2 [data-dt]');
   await expect(page.locator('#df')).toContainText('5 of 12 paid');
 });
 
