@@ -414,7 +414,7 @@ select{-webkit-appearance:none;appearance:none;padding-inline-end:36px;backgroun
 .grid{row-gap:4px;margin-top:6px}
 .big{position:relative;width:min(236px,62vw);aspect-ratio:1;margin:10px auto 18px}.big svg{width:100%;height:100%;transform:rotate(-90deg)}.big>div{position:absolute;inset:14%;display:grid;place-content:center;text-align:center}
 .big b{font-size:42px;line-height:1.1;font-weight:800;letter-spacing:-1.5px}.big span{color:var(--mute);font-weight:700;font-size:15px}
-.ks{gap:12px 26px;margin:0 4px 14px}.ks div{font-size:15px;flex-wrap:wrap}.ks b{margin-inline-start:auto}.pdl{text-align:center;color:var(--mute);font-weight:600;font-size:15px;margin:0}
+.ks{gap:12px 26px;margin:0 4px 14px}.ks div{font-size:15px;flex-wrap:wrap}.ks b{margin-inline-start:auto}.ks.k1{grid-template-columns:1fr}.pdl{text-align:center;color:var(--mute);font-weight:600;font-size:15px;margin:0}
 .mb{display:flex;gap:4px;margin:0 2px 12px}.mb i{height:9px;border-radius:9px;background:var(--c)}
 /* one payment, as its own card */
 .dc{color:#fff;border-radius:26px;padding:18px 20px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;background:var(--arcs),var(--c);box-shadow:inset 0 1px 0 rgba(255,255,255,.26)}
@@ -800,7 +800,7 @@ function renderPay(){
   const pm=its.reduce((s,[i,n])=>{if(i.t=='once'||!n)return s;const a=amtOf(i,n.i).v;return s+(i.u=='w'?a*52/12/(i.e||1):a/(i.e||1))},0);
   const fx=$('v-pay').querySelector('.fs'),sx=fx?fx.scrollLeft:0;
   $('v-pay').innerHTML=paySeg()+`${midHead(cur+cv,'pm',Math.min(-12,backM()),11,cv)}<div class="cd"><div class="big" role="img" aria-label="${esc(money(left)+' '+t.leftP)}">${arcs([...by.filter(b=>b[1]>0).map(([k,v])=>({v,c:`var(--c-${k})`})),...(tot-left>0?[{v:tot-left,c:'var(--line)'}]:[])],82,17,4,'var(--line)')}<div><b${money(left).length>7?` style="font-size:${Math.floor(270/money(left).length)}px"`:''}>${esc(money(left))}</b><span>${esc(t.leftP)}</span></div></div>
-    <div class="ks">${by.map(([k,v])=>`<div class="tc-${k}"><span><i></i>${esc(lab[k])}</span><b>${esc(money(v))}</b></div>`).join('')}</div><p class="pdl">${esc(t.paidOf(money(tot-left),money(tot)))}</p></div>
+    <div class="ks${by.some(([k,v])=>(lab[k]+money(v)).length>17)?' k1':''}">${by.map(([k,v])=>`<div class="tc-${k}"><span><i></i>${esc(lab[k])}</span><b>${esc(money(v))}</b></div>`).join('')}</div><p class="pdl">${esc(t.paidOf(money(tot-left),money(tot)))}</p></div>
     <div class="fs" role="group">${['all',...TYPES].map(k=>`<button data-seg="${k}" aria-pressed="${pf==k}">${esc(k=='all'?t.all:lab[k])}</button>`).join('')}</div>
     <p class="sum"><span>${esc(t.items(its.length))}</span>${pf!='once'&&pm?`<span>${esc(t.about(money(pm)))}</span>`:''}</p>
     <ul class="ls">${its.length?its.map(([it,n])=>{const x=n||{it,i:0,d:pd(it.s)};

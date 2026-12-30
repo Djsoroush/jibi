@@ -36,6 +36,8 @@ Turn on **Auto pay** for payments taken automatically: they're marked paid on th
 
 **This month's cards on Home:** the box under your next payment shows the total of this month's cards, and how many still need an amount. Tap it to open **Cards**.
 
+**See a whole month:** in **Payments**, **To pay** shows one ring with the amount left in the middle and a color for each payment type. In **Calendar**, a day with payments has a ring in their colors; tap it to see them.
+
 **Mark as paid:** tap **Mark as paid** on any payment you pay by hand. In **Cards**, tap the card first. A paid card gets a check mark and stays in the month's total. To undo, open the payment and tap **Mark as not paid**.
 
 **See past payments:** in **Payments**, tap **History**. Search by name, filter by type, or tap the calendar button to go to a date: you see what was paid that day, or the closest payments before and after. Tap a payment to see its total, average and every past amount. You can correct the day it was paid there too. Payments marked as paid before this feature was added show their due date.
@@ -47,7 +49,9 @@ Turn on **Auto pay** for payments taken automatically: they're marked paid on th
 ## Split a receipt
 
 1. In **Split**, take a photo, or choose photos, screenshots or a PDF. You can add several receipts to one split. Tap a photo in the list to see, replace or delete it. A new split starts by itself; **Add to an old split** puts the receipt in an earlier one.
-2. Check the list. Tap an item to fix it: Jibi remembers a corrected item or store name, and whether an item is taxed, for your next receipts.
+2. Check the list. The ring closes when the items match the total on the receipt; if not, it shows how much is missing or too much. Tap an item to fix it: Jibi remembers a corrected item or store name, and whether an item is taxed, for your next receipts.
+   - **Read an item again:** tap the item, then **Find it on the photo**. Move the yellow box over the item, or pull its edges, and tap **Read again**. You see the old and the new result, and choose one.
+   - **Add a missing item:** tap **+**, move the box over the item and tap **Read again**. You can also type it in.
 3. Choose who is splitting, then share equally or tap who had what.
 4. **Settle up**: tap a person, then tap what they paid for. Jibi shows who pays whom, with the fewest payments or person to person. Share the result as a picture and choose what it shows.
 

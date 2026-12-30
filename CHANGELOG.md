@@ -1,6 +1,10 @@
 # Changelog
 
 **2026-12-29**
+- A new design for the whole app, in the style of the Cards page. The next 7 days are colored cards, calendar days have rings in the colors of their payments, and **To pay** shows the month as one ring by type.
+- Split: a new **Check the receipt** page. A ring closes when the items match the total, and the list is plain and quiet.
+- Split: read one item again. Tap an item, then **Find it on the photo**, move the yellow box over it and choose between the old and the new result.
+- Split: add a missing item from the photo in the same way. The box opens where an item seems to be missing.
 - Split: items sold by weight are read correctly. A line such as "0.635kg x $4.23/kg" explains the item above it and is no longer an item itself. This also covers screenshots from store apps.
 - Split: each item shows its own line of the photo, with the name and the price together.
 

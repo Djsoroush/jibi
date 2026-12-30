@@ -42,6 +42,8 @@ This is the feature I’m most proud of. Take a photo, tap who had what, and Jib
   payments or person to person, then send each friend a picture with only their part.
 - **It checks its own work.** Jibi compares the items with the printed total. If they don’t match, it reads the photo
   again another way and marks what you should check.
+- **You can point at a mistake.** Move a box over one item on the photo, and Jibi reads only that part again and shows the
+  old and new result side by side.
 - **It learns from you.** Correct a name, or mark an item as taxed, and Jibi remembers it for the next purchase.
 
 ### 🔒 The AI runs on your phone, not on a server
