@@ -103,7 +103,7 @@ test('a corrected name is remembered for the next receipt', async ({ open, brows
   await readIt();
   await page.locator('[data-ed1]', { hasText: 'POMMES GALA' }).click();
   await page.locator('#v-split [data-ef=n]').fill('Gala apples');
-  await page.locator('[data-ed1]', { hasText: 'LAIT' }).click();
+  await page.click('[data-eok]');
   await page.reload(); await page.click('[data-v=split]');
   await readIt();
   await expect(page.locator('.fbody')).toContainText('Gala apples');
