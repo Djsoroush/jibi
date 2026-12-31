@@ -32,7 +32,7 @@ const giftShop = () => split({ people: [ME, ALI, SARA], receipts: [
   receipt('r2', 'Gift shop', 'ali', ['me', 'sara'], [item('j', 'Gift', 4000)])] });
 const openMove = async page => {
   await page.click('[data-sp-open=g]'); await page.click('[data-fback]'); await page.click('[data-fback]');
-  await page.click('[data-rc=r2]'); await page.click('[data-menu]'); await page.click('[data-mmv]');
+  await page.click('[data-rc=r2]'); await page.click('[data-rci]'); await page.click('[data-mmv]');
 };
 
 test('moving a receipt to a new split keeps the person who paid', async ({ open }) => {
@@ -107,7 +107,7 @@ test('with several receipts, tap a person and then a receipt or one of its items
   await page.click('[data-sp-open=g]');
   await page.click('[data-pay=ali]'); await page.click('[data-payr=r2]');
   await expect(page.locator('.rs1')).toHaveText([/Sara pays you\s*\$12\.00/, /Ali pays you\s*\$9\.00/, /Sara pays Ali\s*\$3\.00/]);
-  await page.click('[data-pop=rr1]'); await page.click('[data-payi="r1|k"]');
+  await page.click('[data-ropt=r1]'); await page.click('[data-rby]'); await page.click('[data-payi="r1|k"]');
   await expect(page.locator('.rs1')).toHaveText([/Sara pays you\s*\$10\.00/, /Ali pays you\s*\$5\.00/, /Sara pays Ali\s*\$5\.00/]);
 });
 
@@ -143,7 +143,7 @@ test('joining two receipts keeps who paid for each', async ({ open }) => {
   await page.click('[data-sp-open=g]');
   await expect(page.locator('.rs1')).toHaveText([/Ali pays you\s*\$10\.00/]);
   await page.click('[data-fback]'); await page.click('[data-fback]');
-  await page.click('[data-rc=r2]'); await page.click('[data-menu]'); await page.click('[data-mmv]'); await page.click('[data-join=r1]');
+  await page.click('[data-rc=r2]'); await page.click('[data-rci]'); await page.click('[data-mmv]'); await page.click('[data-join=r1]');
   await page.click('[data-rcnext]'); await page.click('[data-step=sum]');
   await expect(page.locator('.rs1')).toHaveText([/Ali pays you\s*\$10\.00/]);
 });
