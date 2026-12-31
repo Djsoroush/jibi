@@ -40,10 +40,12 @@ This is the feature I’m most proud of. Take a photo, tap who had what, and Jib
   lowers the price of its own item.
 - **Different people can pay for different things.** Tap a person, then what they paid for. Settle with the fewest
   payments or person to person, then send each friend a picture with only their part.
+- **Your own items stay private.** Mark them as only yours: they leave the split with their part of the tax, and their
+  names are not in the picture you send.
 - **It checks its own work.** Jibi compares the items with the printed total. If they don’t match, it reads the photo
   again another way and marks what you should check.
-- **You can point at a mistake.** Move a box over one item on the photo, and Jibi reads only that part again and shows the
-  old and new result side by side.
+- **You can point at a mistake.** Move a box roughly over one item on the photo, and Jibi reads only that part again and
+  shows the old and the new result.
 - **It learns from you.** Correct a name, or mark an item as taxed, and Jibi remembers it for the next purchase.
 
 ### 🔒 The AI runs on your phone, not on a server

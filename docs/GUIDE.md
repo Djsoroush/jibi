@@ -50,10 +50,16 @@ Turn on **Auto pay** for payments taken automatically: they're marked paid on th
 
 1. In **Split**, take a photo, or choose photos, screenshots or a PDF. You can add several receipts to one split. Tap a photo in the list to see, replace or delete it. A new split starts by itself; **Add to an old split** puts the receipt in an earlier one.
 2. Check the list. The ring closes when the items match the total on the receipt; if not, it shows how much is missing or too much. Tap an item to fix it: Jibi remembers a corrected item or store name, and whether an item is taxed, for your next receipts.
-   - **Read an item again:** tap the item, then **Find it on the photo**. Move the yellow box over the item, or pull its edges, and tap **Read again**. You see the old and the new result, and choose one.
+   - **Read an item again:** tap the item, then **Find it on the photo**. Move the yellow box over the item, or pull its edges, and tap **Read again**. The box doesn't have to be exact. You see the old and the new result, and choose one; if the box covers another item too, you can tap that one instead.
    - **Add a missing item:** tap **+**, move the box over the item and tap **Read again**. You can also type it in.
 3. Choose who is splitting, then share equally or tap who had what.
 4. **Settle up**: tap a person, then tap what they paid for. Jibi shows who pays whom, with the fewest payments or person to person. Share the result as a picture and choose what it shows.
+
+**More options:**
+- **Only mine:** tap **Leave out my own items** and choose the items you don't want to share. They leave the split with their part of the tax, and the picture doesn't show their names.
+- **Add another receipt:** take a photo, choose a file, or choose **Type it in** and enter a name and an amount.
+- **Change one receipt:** in **Settle up**, tap **⋯** beside it for its name, date, total, who paid and its items.
+- **Put together:** beside your list of splits, choose the ones to join. The same name counts as one person, and **Undo** brings the splits back.
 
 ## Backup and restore
 

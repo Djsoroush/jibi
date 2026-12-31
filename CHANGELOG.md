@@ -1,5 +1,14 @@
 # Changelog
 
+**2026-12-31**
+- Split: items that are only yours can stay on the receipt but out of the split. They leave with their part of the tax and are not in the picture you share.
+- Split: another receipt can be typed in with a name and an amount, not only added as a photo or a file.
+- Split: every receipt has its own options in **Settle up**: name, date, total, who paid and its items.
+- Split: **Put together** joins several splits in one step, and can be undone.
+- Split: subtotal, total, tax and payment lines are recognized in many more wordings, such as TOTAL PARTIEL, NET À PAYER and COMPTANT, and no longer become items.
+- Split: **Read again** works when the yellow box is too thin, too tall or a little off. If it covers two items, you can choose the other one.
+- Fixed: "Twinings" was read as a tax, and a reader that stopped answering now restarts by itself.
+
 **2026-12-29**
 - A new design for the whole app, in the style of the Cards page. The next 7 days are colored cards, calendar days have rings in the colors of their payments, and **To pay** shows the month as one ring by type.
 - Split: a new **Check the receipt** page. A ring closes when the items match the total, and the list is plain and quiet.
