@@ -328,7 +328,7 @@ body.flow{padding-bottom:0}body.flow .top,body.flow .pv,body.flow .nav-b,body.fl
 .rbp{position:relative;overflow:hidden;border-radius:16px;direction:ltr;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:#fff}.rbp img{display:block;width:100%;pointer-events:none}
 .bx{position:absolute;left:3px;right:3px;border:4px solid var(--yel);border-radius:12px;box-shadow:0 0 0 9999px rgba(7,9,11,.6);touch-action:none;cursor:grab;min-height:22px}.bx:focus-visible{outline:3px solid #8fb1ff}.bx i{position:absolute;left:70%;width:96px;height:40px;margin-left:-48px;touch-action:none;cursor:ns-resize;display:grid;place-items:center}.bx i::after{content:"";width:40px;height:8px;border-radius:8px;background:var(--yel);box-shadow:0 0 0 3px #07090b}.bx [data-h=t]{bottom:calc(100% - 18px)}.bx [data-h=b]{top:calc(100% - 18px)}
 .bx.rd::before{content:"";position:absolute;inset:0;border-radius:8px;background:linear-gradient(to right,transparent,rgba(255,216,74,.7),transparent) no-repeat;background-size:45% 100%;animation:scn .8s linear infinite alternate}@keyframes scn{from{background-position:-20% 0}to{background-position:120% 0}}
-.rbl{display:grid;gap:12px;padding:14px 16px calc(16px + env(safe-area-inset-bottom));border-top:1px solid #2b333c;width:100%;max-width:592px;margin:0 auto}.rbl .addb{min-height:54px;border-radius:16px;font-weight:800}.rbl .lk{justify-self:center;color:#8fb1ff}.rbm{margin:0;text-align:center;color:#a0abb6;font-size:15px;font-weight:600}.rbm.wn,.rbr .wn{color:#f3a43a}
+.rbl{display:grid;gap:12px;padding:14px 16px calc(16px + env(safe-area-inset-bottom));border-top:1px solid #2b333c;width:100%;max-width:592px;margin:0 auto}.rbl .addb{min-height:54px;border-radius:16px;font-weight:800}.rbl .lk{justify-self:center;color:#8fb1ff}.rba{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.rba button{flex:none;max-width:80%;min-height:44px;border:1px solid #2b333c;border-radius:14px;background:none;color:#fff;font-size:14px;font-weight:600;padding:0 14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rbm{margin:0;text-align:center;color:#a0abb6;font-size:15px;font-weight:600}.rbm.wn,.rbr .wn{color:#f3a43a}
 .rbr{padding:0 4px}.rbr p{margin:0 0 2px;color:#a0abb6;font-size:15px;font-weight:600}.rbr div{display:flex;align-items:baseline;justify-content:space-between;gap:14px}.rbr b{font-size:20px;font-weight:800;overflow-wrap:anywhere}.rbr b+b{font-size:32px;letter-spacing:-1px;flex:none}.rbr small{font-size:14px;font-weight:700}.rbr .ok{color:#3ecb80}
 .rb2{display:grid;grid-template-columns:1fr 1.5fr;gap:10px}.rb2 button:first-child{border:0;border-radius:16px;background:#1a2027;font-weight:800}
 @media(prefers-reduced-motion:reduce){.irow.nw,.bx.rd::before{animation:none}}
@@ -1067,7 +1067,7 @@ function cleanReceipt(r,people){
   if(!isObj(r)||!okId(r.id)||![r.items,r.extras,r.ppl].every(Array.isArray))return null;
   const its=r.items.map(i=>{if(!isObj(i)||!okId(i.id))return null;const x={id:String(i.id),n:txt(i.n),p:okN(i.p)?Math.round(i.p):0,w:numMap(i.w,okId),tax:!!i.tax};
     for(const k of['n0','why','wn'])if(typeof i[k]=='string')x[k]=i[k].slice(0,200);for(const k of['check','taxSet','own'])if(i[k])x[k]=1;if(okN(i.was))x.was=i.was;if(okId(i.fid))x.fid=String(i.fid);if(okId(i.by))x.by=String(i.by);
-    if(Array.isArray(i.bx)&&(i.bx.length==5||i.bx.length==7)&&i.bx.every(okN))x.bx=i.bx.slice();if(x.why&&!['price','name','fixed','word','new'].includes(x.why))delete x.why;return x});
+    if(Array.isArray(i.bx)&&(i.bx.length==5||i.bx.length==7)&&i.bx.every(okN))x.bx=i.bx.slice();if(x.why&&!['price','name','fixed','word','new','line'].includes(x.why))delete x.why;return x});
   const exs=r.extras.map(e=>{if(!isObj(e)||!okId(e.id))return null;const x={id:String(e.id),n:txt(e.n),c:okN(e.c)?Math.round(e.c):0,m:['tax','equal','prop','items'].includes(e.m)?e.m:'prop'};
     if(Array.isArray(e.its))x.its=e.its.filter(okId).map(String);if(okId(e.fid))x.fid=String(e.fid);for(const k of['auto','lk'])if(e[k])x[k]=1;return x});
   if(its.includes(null)||exs.includes(null))return null;
@@ -1131,12 +1131,12 @@ shareAll:'Share with everyone',details:'Show receipts & edit',hide:'Hide details
 rcN:n=>`${n} receipt${n==1?'':'s'}`,toCollect:'to collect',allSettled:'All settled',total:'Total',newRc:'New receipt',newQ:'Where does this receipt go?',startNew:'Start a new split',addTo:n=>`Add to “${n}”`,joinT:'Join with another receipt in this split',moveT:'Move to another split',moveNew:'Move to a new split',sep:'Separate',sepT:'Make this file its own receipt',foundRc:(n,l)=>`Found ${n} receipts: ${l}. Check each one.`,learnN:'Jibi remembers your changes for next time.',pasteB:'Or paste the receipt’s text (most accurate)',pasteT:'Paste receipt text',pasteH:'On iPhone: open the receipt photo in Photos, tap the Live Text button (lines in a square), then Copy All, and paste here. Or tap the box and choose Scan Text.',pasteGo:'Read text',
 scanB:'Take photos',scanS:'Snap one receipt or several, one photo after another. A long receipt can take 2–3 photos.',pickB:'Choose photos, screenshots or PDFs',viewF:'View',retake:'Retake photo',chooseO:'Choose another file',delF:'Delete',filesB:n=>`Photos (${n})`,filesT:'Receipt photos and files',filesH:'Replace a photo and it’s read again in the same receipt. Delete removes the photo and its items.',phGone:'Photo deleted',noFiles:'No photos (typed in)',addPage:'Add a page to this receipt',photoN:n=>`Photo ${n}`,pasteS:'Paste text',handS:'Type it in',privS:'Receipts are read on your phone. Nothing is uploaded.',yourSplits:'Your splits',
 readingT:'Reading your receipts…',readDone:'Done reading',readingS:'This happens on your phone, so it stays private.',st_wait:'Waiting…',st_prep:'Getting the photo ready…',st_read:p=>`Reading… ${p}%`,st_fail:'Couldn’t read this one. You can type the items in.',st_net:'Reading receipts needs internet the first time. Connect, and it starts by itself.',st_warn:'Please check the prices on the next screen.',itN:n=>`${n} item${n==1?'':'s'}`,
-rMiss:'missing',rOver:'too much',chkPr:'Check the price',chkN:'Check the name',findPh:'Find it on the photo',boxT:'Move the box to the item',boxH:'Drag the box, or pull its edges.',boxW:'Reading only this part…',readA:'Read again',boxN:'No price found here. Put the box over the name and the price.',boxM:'There is more than one item here. Make the box smaller.',boxD:'This line is already in your list.',boxF:'With this, the receipt adds up.',boxK:'It matches the weight.',boxS:'Same as before. You can type it yourself.',keepO:'Keep old',useN:'Use this',addThis:'Add item',cont:'Continue',contW:'Reading…',typeIn:'Type the items in',untitled:'New split',addPh:'Add a photo or file',chkAll:'Check the prices',toOld:'Add to an old split',goesIn:n=>`Goes in “${n}”`,chg:'Change',findS:'Find by store or person',noneF:'Nothing found',newInst:'Start a new split instead',repl:'Replace',cancel:'Cancel',
+rMiss:'missing',rOver:'too much',chkPr:'Check the price',chkN:'Check the name',findPh:'Find it on the photo',boxT:'Move the box to the item',boxH:'Drag the box, or pull its edges.',boxW:'Reading only this part…',readA:'Read again',boxN:'No price found here. Put the box over the name and the price.',boxE:'The reader stopped. Please tap Read again.',boxP:'Only the price could be read here.',boxD:'This line is already in your list.',boxF:'With this, the receipt adds up.',boxK:'It matches the weight.',boxS:'Same as before. You can type it yourself.',keepO:'Keep old',useN:'Use this',addThis:'Add item',cont:'Continue',contW:'Reading…',typeIn:'Type the items in',untitled:'New split',addPh:'Add a photo or file',chkAll:'Check the prices',toOld:'Add to an old split',goesIn:n=>`Goes in “${n}”`,chg:'Change',findS:'Find by store or person',noneF:'Nothing found',newInst:'Start a new split instead',repl:'Replace',cancel:'Cancel',
 s1:'Receipt',s2:'People',s3:'Who had what',s4:'Settle up',rcOkT:'Adds up to the receipt total',rcNoTot:'Type the receipt total to double-check',rcBadH:'Tap a price to fix it, or add an item that’s missing.',chkP:'Check this price',noItems:'No items yet',noX:'None',
 addAnother:'Scan another receipt',moreRc:'Move, join or delete',next:'Next',whoT:'Who’s splitting?',recentP:'Add again',whoPaid:'Who paid?',onRcs:'Who was at each place?',onRcsH:'Only these people share that receipt.',addOne:'Add at least one friend',
 asT:'Who had what?',asH:'Pick a person, then tap their items. Tap again to undo. Tap ⋯ for uneven shares.',eqAll:'Split everything equally',eqRest:'Split the rest equally',left:n=>`${n} item${n==1?'':'s'} left`,allAs:'Everything is assigned',shares:'Shares',xAuto:'Taxes, fees and tips are shared automatically. Tap one to change how.',nextRc:n=>`Next: ${n}`,seeRes:'See who owes what',goAs:'Tap to finish assigning items.',
 finB:'Done',rmvP:n=>`Remove ${n}`,rmvd:n=>`${n} removed`,delQ:'Delete this split?',delH:'Its receipts, photos and amounts will be removed.',h1:'Check the receipt',h2:'Who had what',h3:'Settle up',you:'You',addsUp:'Adds up',over:d=>`Items are ${d} over`,under:d=>`Items are ${d} under`,noTot:'Add the total',toChk:n=>n==1?'1 item to check':`${n} items to check`,
-w_price:'This price may be wrong.',w_name:'This name was hard to read.',w_fixed:p=>`First read as ${p}. This price makes the total match.`,w_word:n=>`First read as “${n}”.`,w_new:'This line was easy to miss.',onPh:'On your receipt:',taxIt:'This item is taxed',okB:'Looks right',contAny:'Continue anyway',plusRc:'Receipt',nxRc:n=>`Next: check ${n}`,hintU:'A price may be too low, or an item may be missing.',hintO:'A price may be too high, or a line may not be an item.',seePh:'See the photo',
+w_price:'This price may be wrong.',w_name:'This name was hard to read.',w_fixed:p=>`First read as ${p}. This price makes the total match.`,w_word:n=>`First read as “${n}”.`,w_new:'This line was easy to miss.',w_line:'Without this line, the receipt adds up. It may not be an item.',onPh:'On your receipt:',taxIt:'This item is taxed',okB:'Looks right',contAny:'Continue anyway',plusRc:'Receipt',nxRc:n=>`Next: check ${n}`,hintU:'A price may be too low, or an item may be missing.',hintO:'A price may be too high, or a line may not be an item.',seePh:'See the photo',
 txN:'Tax, fees and tip',menuPh:'Receipt photos',menuAdd:'Add another receipt',menuPpl:'Edit people',menuNm:'Name this split',menuChk:'Check the receipt again',menuAll:'All splits',addShort:'Add',sameAs:'Same group as before',eqB:'Equally',itB:'By item',each:n=>`each, for ${n} people`,tapHad:n=>`Tap what ${n} had.`,tapYou:'Tap what you had.',restAll:'Share everything with everyone',rest1:'Share the last item with everyone',restN:n=>`Share the other ${n} with everyone`,needP:'Add someone to continue',shBy:l=>`Shared by ${l}`,evr:'everyone',whoIn:'Who shares this receipt?',partsH:'Give someone more parts if they had more.',payYou:n=>`${n} pays you`,youPay:n=>`You pay ${n}`,payTo:(a,b)=>`${a} pays ${b}`,yourSh:'Your own share',ownSh:n=>`${n}’s own share`,ownL:(p,a,s)=>`Paid ${p}, ${s>0?`to get back ${a}`:s<0?`${a} left to pay`:'all even'}`,billT:'Shared bill',forN:n=>`For ${n}`,shOf:n=>`${n}’s share`,eachP:'Each person’s share',paidTo:(a,b)=>`${a} paid ${b}`,picSv:'Picture saved',picHow:'Choose what to show.',sh_i:'Items',sh_p:'Paid by',sh_t:'Total and shares',sh_d:'Date',sendB:'Send',howFew:'Fewest payments',howPairs:'Person to person',goTo:n=>`Goes to ${n}`,goFr:n=>`Comes from ${n}`,dnTo:n=>`Already paid to ${n}`,dnFr:n=>`Already received from ${n}`,payHow:'Tap a name, then tap what they paid for.',allIt:n=>`Show all ${n} items`,minMe:n=>`Minus what you paid for ${n}`,minYou:n=>`Minus what ${n} paid for you`,minus:(a,b)=>`Minus what ${a} paid for ${b}`,eqOf:c=>`Equal share of ${c}`,shareRes:'Share the result',sendTo:n=>`Send to ${n}`,paidBack:'Paid back',paidAl:'Already paid',edPpl:'People',rmv:'Remove',whoPd:s=>`Who paid at ${s}?`,ownA:'Leave out my own items',ownT:(n,c)=>`Only mine: ${n} item${n==1?'':'s'}, ${c}`,ownH:'Tick what is only yours. It stays out of the split and the picture you send, and so does its tax.',ownS:'Only mine',ownS2:'Not split, and not in the picture you send',ownM:'My own items',ownOf:n=>`${n}’s own items`,takeP:'Take a photo',frOth:'From my other splits',typeH:'Store or what it was for',typeAll:'Type every item instead',mgB:'Put together',mgT:'Put splits together',mgH:'Choose the splits that belong together. Everyone in them, and what was paid back, comes along.',mgGo:n=>n>1?`Put ${n} together`:'Choose at least two',mgIn:'Choose what to add to this split. Everyone in it, and what was paid back, comes along.',mgAdd:n=>n?`Add ${n}`:'Choose one or more',mgOk:'Now in one split',rcIt:n=>`See or edit the items (${n})`,rcMv:'Move or join',rcBy:'Someone else paid for some items',rcOpt:n=>`Options for ${n}`,hideI:'Hide the items',moreOpt:'More options',stepOf:n=>`Step ${n} of 3`,},
 fa:{navS:'دنگ',scanR:'اسکن رسید',scanR2:'یک یا چند عکس. جیبی آن‌ها را روی گوشی شما می‌خواند.',phPdf:'عکس یا PDF',yGr:'گروه‌های شما',ngB:'گروه جدید',edG:'ویرایش گروه',gnm:'نام گروه',gnmE:'هم‌خانه‌ها',gmm:'نام‌ها، با ویرگول بین آن‌ها',gmmE:'علی، سارا، رضا',gHint:'کسانی را که زیاد با آن‌ها دنگ می‌کنید ذخیره کنید تا با یک لمس اضافه شوند.',nP:n=>`${N(n)} نفر`,spW:g=>`دنگ با ${g}`,whoN:'این بار چه کسانی هستند؟',delG:'حذف گروه',svG:'ذخیره به عنوان گروه',saveB:'ذخیره',splitT:'تقسیم صورت‌حساب',splitS:'یک رسید یا چند رسید از فروشگاه‌های مختلف، تا آخرین سنت.',newS:'دنگ جدید',noSplits:'هنوز دنگی ندارید. «دنگ جدید» را بزنید.',store:'فروشگاه',storeP:'فروشگاه یا مکان',date:'تاریخ',me:'من',addP:'افزودن دوست',myName:'نام شما',payer:'پرداخت‌کننده',
 grpName:'نام این دنگ',grpP:'مثلاً خرید آخر هفته',members:'افراد این دنگ',rcpts:'رسیدها',addRc:'افزودن رسید دیگر',onRc:'چه کسانی در این رسید شریک‌اند؟',
@@ -1151,12 +1151,12 @@ shareAll:'ارسال برای همه',details:'رسیدها و ویرایش',hid
 rcN:n=>`${N(n)} رسید`,toCollect:'برای دریافت',allSettled:'همه تسویه شد',total:'جمع',newRc:'رسید جدید',newQ:'این رسید کجا برود؟',startNew:'شروع دنگ جدید',addTo:n=>`افزودن به «${n}»`,joinT:'ادغام با رسید دیگر همین دنگ',moveT:'انتقال به دنگ دیگر',moveNew:'انتقال به دنگ جدید',sep:'جدا کردن',sepT:'این فایل یک رسید جداگانه شود',foundRc:(n,l)=>`${N(n)} رسید پیدا شد: ${l}. هر کدام را بررسی کنید.`,learnN:'جیبی تغییرات شما را برای دفعه بعد به خاطر می‌سپارد.',pasteB:'یا متن رسید را بچسبانید (دقیق‌ترین روش)',pasteT:'چسباندن متن رسید',pasteH:'در آیفون: عکس رسید را در Photos باز کنید، دکمه Live Text (خطوط داخل مربع) را بزنید، Copy All را بزنید و اینجا بچسبانید. یا روی کادر بزنید و Scan Text را انتخاب کنید.',pasteGo:'خواندن متن',
 scanB:'عکس گرفتن',scanS:'از یک یا چند رسید، پشت سر هم عکس بگیرید. برای رسید بلند ۲ یا ۳ عکس کافی است.',pickB:'انتخاب عکس، اسکرین‌شات یا PDF',viewF:'دیدن',retake:'عکس دوباره',chooseO:'انتخاب فایل دیگر',delF:'حذف',filesB:n=>`عکس‌ها (${N(n)})`,filesT:'عکس‌ها و فایل‌های رسید',filesH:'اگر عکسی را عوض کنید، دوباره در همان رسید خوانده می‌شود. حذف، عکس و اقلامش را برمی‌دارد.',phGone:'عکس حذف شده',noFiles:'بدون عکس (دستی وارد شده)',addPage:'افزودن صفحه به این رسید',photoN:n=>`عکس ${N(n)}`,pasteS:'چسباندن متن',handS:'وارد کردن دستی',privS:'رسیدها روی گوشی خودتان خوانده می‌شوند. چیزی آپلود نمی‌شود.',yourSplits:'دنگ‌های شما',
 readingT:'در حال خواندن رسیدها…',readDone:'خواندن تمام شد',readingS:'این کار روی گوشی خودتان انجام می‌شود و خصوصی می‌ماند.',st_wait:'در انتظار…',st_prep:'آماده‌سازی عکس…',st_read:p=>`در حال خواندن… ${p}٪`,st_fail:'این یکی خوانده نشد. می‌توانید اقلام را دستی وارد کنید.',st_net:'خواندن رسید بار اول به اینترنت نیاز دارد. وصل شوید تا خودش شروع شود.',st_warn:'لطفاً قیمت‌ها را در صفحه بعد بررسی کنید.',itN:n=>`${N(n)} قلم`,
-rMiss:'کم است',rOver:'زیاد است',chkPr:'قیمت را ببینید',chkN:'نام را ببینید',findPh:'پیدا کردن روی عکس',boxT:'کادر را روی قلم ببرید',boxH:'کادر را جابه‌جا کنید یا لبه‌هایش را بکشید.',boxW:'در حال خواندن همین قسمت…',readA:'دوباره بخوان',boxN:'اینجا قیمتی پیدا نشد. کادر را روی نام و قیمت بگذارید.',boxM:'اینجا بیش از یک قلم هست. کادر را کوچک‌تر کنید.',boxD:'این خط در فهرست شما هست.',boxF:'با این قلم، جمع رسید درست می‌شود.',boxK:'با وزنش جور است.',boxS:'مثل قبل خوانده شد. می‌توانید خودتان بنویسید.',keepO:'قبلی بماند',useN:'همین درست است',addThis:'اضافه شود',cont:'ادامه',contW:'در حال خواندن…',typeIn:'وارد کردن دستی اقلام',untitled:'دنگ جدید',addPh:'افزودن عکس یا فایل',chkAll:'قیمت‌ها را بررسی کنید',toOld:'افزودن به دنگ قبلی',goesIn:n=>`به «${n}» اضافه می‌شود`,chg:'تغییر',findS:'نام فروشگاه یا دوست',noneF:'چیزی پیدا نشد',newInst:'شروع یک دنگ جدید',repl:'جایگزینی',cancel:'انصراف',
+rMiss:'کم است',rOver:'زیاد است',chkPr:'قیمت را ببینید',chkN:'نام را ببینید',findPh:'پیدا کردن روی عکس',boxT:'کادر را روی قلم ببرید',boxH:'کادر را جابه‌جا کنید یا لبه‌هایش را بکشید.',boxW:'در حال خواندن همین قسمت…',readA:'دوباره بخوان',boxN:'اینجا قیمتی پیدا نشد. کادر را روی نام و قیمت بگذارید.',boxE:'خواندن متوقف شد. لطفاً دوباره بزنید.',boxP:'اینجا فقط قیمت خوانا بود.',boxD:'این خط در فهرست شما هست.',boxF:'با این قلم، جمع رسید درست می‌شود.',boxK:'با وزنش جور است.',boxS:'مثل قبل خوانده شد. می‌توانید خودتان بنویسید.',keepO:'قبلی بماند',useN:'همین درست است',addThis:'اضافه شود',cont:'ادامه',contW:'در حال خواندن…',typeIn:'وارد کردن دستی اقلام',untitled:'دنگ جدید',addPh:'افزودن عکس یا فایل',chkAll:'قیمت‌ها را بررسی کنید',toOld:'افزودن به دنگ قبلی',goesIn:n=>`به «${n}» اضافه می‌شود`,chg:'تغییر',findS:'نام فروشگاه یا دوست',noneF:'چیزی پیدا نشد',newInst:'شروع یک دنگ جدید',repl:'جایگزینی',cancel:'انصراف',
 s1:'رسید',s2:'افراد',s3:'سهم هر نفر',s4:'تسویه',rcOkT:'با جمع رسید برابر است',rcNoTot:'جمع رسید را وارد کنید تا بررسی شود',rcBadH:'روی قیمت بزنید تا درستش کنید، یا قلم جاافتاده را اضافه کنید.',chkP:'این قیمت را بررسی کنید',noItems:'هنوز قلمی نیست',noX:'هیچ',
 addAnother:'اسکن رسید دیگر',moreRc:'انتقال، ادغام یا حذف',next:'بعدی',whoT:'چه کسانی شریک‌اند؟',recentP:'افزودن دوباره',whoPaid:'چه کسی پرداخت کرد؟',onRcs:'چه کسانی در هر خرید بودند؟',onRcsH:'فقط همین افراد در آن رسید شریک‌اند.',addOne:'حداقل یک دوست اضافه کنید',
 asT:'سهم هر نفر از اقلام',asH:'یک نفر را انتخاب کنید، بعد روی اقلامش بزنید. دوباره بزنید تا برداشته شود. برای سهم نابرابر ⋯ را بزنید.',eqAll:'همه را مساوی تقسیم کن',eqRest:'بقیه را مساوی تقسیم کن',left:n=>`${N(n)} قلم مانده`,allAs:'همه اقلام تقسیم شد',shares:'سهم‌ها',xAuto:'مالیات، هزینه‌ها و انعام خودکار تقسیم می‌شوند. برای تغییر روی هر کدام بزنید.',nextRc:n=>`بعدی: ${n}`,seeRes:'ببینید چه کسی چقدر بدهکار است',goAs:'برای تمام کردن تقسیم اقلام بزنید.',
 finB:'پایان',rmvP:n=>`حذف ${n}`,rmvd:n=>`${n} حذف شد`,delQ:'این دنگ حذف شود؟',delH:'رسیدها، عکس‌ها و مبلغ‌های آن پاک می‌شود.',h1:'بررسی رسید',h2:'سهم هر نفر',h3:'تسویه',you:'شما',addsUp:'جمع درست است',over:d=>`اقلام ${d} بیشتر از جمع است`,under:d=>`اقلام ${d} کمتر از جمع است`,noTot:'جمع رسید را وارد کنید',toChk:n=>`${N(n)} قلم نیاز به بررسی دارد`,
-w_price:'شاید این قیمت درست نباشد.',w_name:'نام این قلم خوانا نبود.',w_fixed:p=>`اول ${p} خوانده شد. با این قیمت، جمع درست می‌شود.`,w_word:n=>`اول «${n}» خوانده شد.`,w_new:'این خط ممکن بود جا بیفتد.',onPh:'روی رسید شما:',taxIt:'این قلم مالیات دارد',okB:'درست است',contAny:'ادامه با همین مقدار',plusRc:'رسید',nxRc:n=>`بعدی: بررسی ${n}`,hintU:'شاید قیمتی کمتر خوانده شده یا قلمی جا افتاده باشد.',hintO:'شاید قیمتی بیشتر خوانده شده یا خطی اضافه باشد.',seePh:'دیدن عکس',
+w_price:'شاید این قیمت درست نباشد.',w_name:'نام این قلم خوانا نبود.',w_fixed:p=>`اول ${p} خوانده شد. با این قیمت، جمع درست می‌شود.`,w_word:n=>`اول «${n}» خوانده شد.`,w_new:'این خط ممکن بود جا بیفتد.',w_line:'بدون این خط، جمع رسید درست می‌شود. شاید قلم خرید نباشد.',onPh:'روی رسید شما:',taxIt:'این قلم مالیات دارد',okB:'درست است',contAny:'ادامه با همین مقدار',plusRc:'رسید',nxRc:n=>`بعدی: بررسی ${n}`,hintU:'شاید قیمتی کمتر خوانده شده یا قلمی جا افتاده باشد.',hintO:'شاید قیمتی بیشتر خوانده شده یا خطی اضافه باشد.',seePh:'دیدن عکس',
 txN:'مالیات، هزینه‌ها و انعام',menuPh:'عکس‌های رسید',menuAdd:'افزودن رسید دیگر',menuPpl:'ویرایش افراد',menuNm:'نام این دنگ',menuChk:'بررسی دوباره رسید',menuAll:'همه دنگ‌ها',addShort:'افزودن',sameAs:'همان گروه قبلی',eqB:'مساوی',itB:'بر اساس اقلام',each:n=>`سهم هر نفر، برای ${N(n)} نفر`,tapHad:n=>`روی اقلام ${n} بزنید.`,tapYou:'روی اقلام خودتان بزنید.',restAll:'همه را بین همه تقسیم کن',rest1:'قلم آخر را بین همه تقسیم کن',restN:n=>`${N(n)} قلم دیگر را بین همه تقسیم کن`,needP:'برای ادامه یک نفر اضافه کنید',shBy:l=>`مشترک بین ${l}`,evr:'همه',whoIn:'چه کسانی در این رسید شریک‌اند؟',partsH:'به کسی که سهم بیشتری داشته، سهم بیشتری بدهید.',payYou:n=>`${n} به شما می‌پردازد`,youPay:n=>`شما به ${n} می‌پردازید`,payTo:(a,b)=>`${a} به ${b} می‌پردازد`,yourSh:'سهم خودتان',ownSh:n=>`سهم ${n}`,ownL:(p,a,s)=>`پرداختی: ${p}، ${s>0?`طلب: ${a}`:s<0?`بدهی: ${a}`:'بی‌حساب'}`,billT:'حساب مشترک',forN:n=>`برای ${n}`,shOf:n=>`سهم ${n}`,eachP:'سهم هر نفر',paidTo:(a,b)=>`${a} به ${b} پرداخت کرد`,picSv:'عکس ذخیره شد',picHow:'چه چیزهایی دیده شود؟',sh_i:'اقلام',sh_p:'پرداخت‌کننده',sh_t:'جمع و سهم‌ها',sh_d:'تاریخ',sendB:'ارسال',howFew:'کمترین پرداخت',howPairs:'نفر به نفر',goTo:n=>`پرداخت به ${n}`,goFr:n=>`دریافت از ${n}`,dnTo:n=>`پرداخت‌شده به ${n}`,dnFr:n=>`دریافت‌شده از ${n}`,payHow:'اول اسم را بزنید، بعد هر چه را که حساب کرده است.',allIt:n=>`دیدن هر ${N(n)} قلم`,minMe:n=>`منهای آنچه شما برای ${n} حساب کرده‌اید`,minYou:n=>`منهای آنچه ${n} برای شما حساب کرده`,minus:(a,b)=>`منهای آنچه ${a} برای ${b} حساب کرده`,eqOf:c=>`سهم مساوی از ${c}`,shareRes:'ارسال نتیجه',sendTo:n=>`ارسال برای ${n}`,paidBack:'پرداخت شد',paidAl:'قبلاً پرداخت کرده',edPpl:'افراد',rmv:'حذف',whoPd:s=>`چه کسی در ${s} پرداخت کرد؟`,ownA:'کنار گذاشتن خریدهای خودم',ownT:(n,c)=>`فقط مال من: ${N(n)} قلم، \u2066${c}\u2069`,ownH:'هر چه را فقط برای خودتان خریده‌اید علامت بزنید. خودش و مالیاتش از دنگ کنار می‌رود و در عکسی که می‌فرستید دیده نمی‌شود.',ownS:'فقط مال من',ownS2:'در دنگ و عکس ارسالی نمی‌آید',ownM:'خریدهای خودم',ownOf:n=>`خریدهای شخصی ${n}`,takeP:'عکس گرفتن',frOth:'از دنگ‌های دیگرم',typeH:'نام فروشگاه یا بابت چه بود',typeAll:'وارد کردن تک‌تک اقلام',mgB:'یکی کردن',mgT:'یکی کردن دنگ‌ها',mgH:'دنگ‌هایی را که به هم مربوط‌اند انتخاب کنید. افراد و پرداخت‌های انجام‌شده هم همراهشان می‌آیند.',mgGo:n=>n>1?`یکی کردن ${N(n)} دنگ`:'دست‌کم دو دنگ انتخاب کنید',mgIn:'انتخاب کنید کدام‌ها به این دنگ اضافه شوند. افراد و پرداخت‌های انجام‌شده هم همراهشان می‌آیند.',mgAdd:n=>n?`افزودن ${N(n)} دنگ`:'یک یا چند دنگ انتخاب کنید',mgOk:'همه در یک دنگ جمع شد',rcIt:n=>`دیدن یا ویرایش اقلام (${N(n)})`,rcMv:'انتقال یا ادغام',rcBy:'بعضی اقلام را کس دیگری حساب کرده',rcOpt:n=>`گزینه‌های ${n}`,hideI:'بستن اقلام',moreOpt:'گزینه‌های بیشتر',stepOf:n=>`مرحله ${N(n)} از ۳`,}};
 const s_=()=>ST[P.lang];
 const SK='jibi-splits2';
@@ -1411,6 +1411,30 @@ function cleanLine(raw){let l=raw.replace(/[|_“”"‘’`~«»°§¢]+/g,' ')
 function lastMoney(l){let m,last=null;MONEYG.lastIndex=0;while(m=MONEYG.exec(l))last={i:m.index,len:m[0].length,neg:!!(m[1]||m[4]),v:Math.round(+(m[2]+'.'+m[3])*100)};
   if(!last)return null;const tail=l.slice(last.i+last.len);if(tail.replace(/[^A-Za-z0-9]/g,'').length>3)return null;
   const fl=((tail.match(/\b([A-Za-z*]{1,3})\b/)||[])[1]||'').toUpperCase();return{...last,flag:fl}}
+// Which lines of a receipt are not products: 'sub' (subtotal), 'total', 'tax', 'pay' (how it was paid), 'info' (savings, number of items).
+// A letter or two may be misread, so words are compared by likeness; short words that look like a product (somme/pomme, solde/sole) must be exact.
+const RW={tot:'total',sub:'sous sub avant before partiel partial nette hors',due:'payer pay due du dues',amt:'montant amount solde balance somme net',
+  fill:'grand order invoice commande facture to a de la le des les vente ventes achat achats ttc with tip final the cad can tx tax taxe taxes incl inclus incluses inclure general votre your transaction article articles item items sale sales purchase purchases in et and with',
+  pay:'visa mastercard mc amex interac debit credit comptant argent especes cash cheque carte cadeau gift card paiement payment achat purchase monnaie change rendu rendue remise recu tender tendered paye paid montant amount de par by client flash',
+  back:'monnaie change rendu rendue remise',tax:'tps tvq tvh tvo tvd gst qst hst pst taxe taxes tax'};
+for(const k in RW)RW[k]=RW[k].split(' ');
+const EXACT=new Set('somme sous sub net du due pay a to de la le des les can tx tax tip in et and mc visa cash gift card item items sale the achat achats vente ventes par by paye paid order with recu client flash change article remise carte'.split(' '));
+const likeW=(w,v)=>w==v||!EXACT.has(v)&&v.length>4&&(w.length==v.length&&lev(w,v)<=(v.length>6&&v!='balance'&&v!='article'?2:1)||v.length>6&&Math.abs(w.length-v.length)==1&&lev(w,v)<=1);
+const inW=(w,k)=>RW[k].some(v=>likeW(w,v));
+function roleOf(txt){const fixD=w=>/[a-z]/.test(w)?w.replace(/0/g,'o').replace(/[1|!]/g,'l').replace(/5/g,'s').replace(/8/g,'b'):w;
+  const b=bare(txt).replace(/\b(?:t\W{0,2}(?:p\W{0,2}[s5]|v\W{0,2}[qo0h])|[gqhp]\W{0,2}[s5]\W{0,2}t)\b/g,m=>' '+m.replace(/\W/g,'')+' '),W=b.split(/[^a-z0-9|!]+/).map(fixD).map(w=>w.replace(/[^a-z]/g,'')).filter(Boolean);if(!W.length)return'';
+  const J=W.join(''),has=k=>W.some(w=>inW(w,k)),only=(...ks)=>W.every(w=>w.length<2||ks.some(k=>inW(w,k))),tot=W.some(w=>inW(w,'tot'));
+  if(/economi[sz]|epargne|you saved|your savings|total savings/.test(W.join(' '))&&(tot||W.length==1&&/epargne|economise/.test(J)||has('due')||/vous|votre|you/.test(J)))return'info';
+  if(/^(nombre|nb|nbre|qte|number|no)(d|of|de|des)?(articles?|items?)/.test(J)||/^\W*\d+\s*(articles|items)\W*$/.test(b))return'info';
+  if(/^(s[ou0]{1,2}[sbt]{0,2}|sub|sou[a-z]|[a-z]ous|[a-z]ub)t[o0]t[aeo]?[li]?/.test(J)&&J.length<16||/^s?tota?l?$/.test(J)&&/^s/.test(J)&&J.length>4||J.length>6&&J.length<11&&(lev(J.slice(0,9),'soustotal')<=2||lev(J.slice(0,8),'subtotal')<=2)||/^su[bh]t+l/.test(J))return'sub';
+  if((tot||has('amt')||W.some(w=>/^ventes?$/.test(w)))&&W.some(w=>likeW(w,'avant')||likeW(w,'before')||likeW(w,'partiel')||likeW(w,'nette')||w=='ht'||w=='hors'))return'sub';
+  const tx=W.some(w=>RW.tax.includes(w)||w.length<=6&&w.length>3&&/tps|tvq|tvh|gst|qst|hst/.test(w)&&!/[aeiou]/.test(w)),pc=/(^|\D)(5|9[.,]\d{2,3}|13|15|14[.,]\d{3})\s?%/.test(txt);
+  if(tot&&only('tot','due','amt','fill','pay'))return'total';
+  if(tx&&!/^taxi/.test(J)||pc&&J.length<=3&&J!='eau'&&!known(J)||W.some(w=>likeW(w,'federale')||likeW(w,'provinciale'))&&W.length<4&&/^.?ta/.test(J))return'tax';
+  if(!tot&&has('amt')&&only('amt','due','fill')&&!/^(solde|net|balance)$/.test(J)&&(has('due')||W.length==1))return'total';
+  if(/^(a|to|total)?(payer|pay)$/.test(J))return'total';
+  if(only('pay')&&W.some(w=>w.length>1&&!likeW(w,'cadeau')&&!['gift','card','carte','de','par','by','client','flash'].includes(w)||W.length>1&&/^(cartecadeau|giftcard)/.test(J)))return'pay';
+  return''}
 function subsetSum(items,target){const n=items.length;if(n>22||target<=0)return null;let best=null;
   (function go(i,sum,pick){if(best)return;if(sum==target){best=pick.slice();return}if(i>=n||sum>target)return;pick.push(i);go(i+1,sum+items[i].p,pick);pick.pop();go(i+1,sum,pick)})(0,0,[]);return best}
 // "0.635kg x $4.23/kg" explains the price of the item above it. It is never an item itself, unless the amount to pay follows it.
@@ -1424,13 +1448,13 @@ function parseLines(lines){lines=joinSizes(lines);
   if(lines.filter(l=>/\$\s?\d/.test(l)).length>=3)lines=lines.map(l=>l.replace(/(^|\s)[8S§5&]\s?(\d{1,3}[.,]\d{2})(?!\d)/g,'$1$$$2')); // a receipt that prints $ before prices: "843.81" was "$43.81"
   const pays=[];const items=[],extras=[];let prevLab='',total=null,subtotal=null,savings=0,afterTotal=false,pendingName='',pendingCode='',lastItem=null,taxBase=null;const codes=new Set();
   const orphan=()=>{if(pendingName&&items.length&&(/^\d{4,}\s+[A-Za-zÀ-ÿ]/.test(pendingName.raw||'')||/[a-zà-ÿ]{3,}.*\s\$?\d{1,4}[.,]\d{3}\s*[A-Z*]{0,2}$/i.test(pendingName.raw||'')&&!/kg|lb/i.test(pendingName.raw))&&!/memb|client|carte|card/i.test(pendingName.raw)){items.push({id:uid(),n:pendingName.n,p:0,w:{},tax:/^[A-Z]/.test(pendingCode)?null:autoTax(pendingName.n),code:pendingCode,miss:1,l0:pendingName.ln,l1:pendingName.ln})}pendingName='';pendingCode=''};
-  let li=-1;for(const raw of lines){li++; // li: which line of the receipt we are on, so each item can point back to its place in the photo
+  let ro='';let li=-1;for(const raw of lines){li++; // li: which line of the receipt we are on, so each item can point back to its place in the photo
     const prev=lastItem;lastItem=null;
     let l=cleanLine(raw);if(!l){continue}
     if(APPTXT.test(l)||/^\W*\d{1,3}[.,]\d{1,3}\s*(kg|k9|lbs?|ml)\W*$/i.test(l)){lastItem=prev;continue} // also a size alone on its line
     const wg=l.match(BYW);if(wg){const w=+wg[1].replace(',','.'),c=Math.round(w*num(wg[2])),it=items[items.length-1];lastItem=prev;
       if(it&&!pendingName&&li-it.l1<4){if(Math.abs(it.p-c)>2&&[c-1,c,c+1].some(v=>looksLike(it.p,v)))it.wfix=1}continue}
-    if(prevLab&&!/[a-zà-ÿ]{2,}/i.test(l)&&lastMoney(l)&&/\b(sub|sous|total|tps|tvq|gst|qst|hst|pst|tax|taxe|deposit|consigne|fees?|frais|tip|pourboire|amount|montant)/i.test(prevLab)){l=prevLab+' '+l;if(pendingName&&pendingName.raw==prevLab)pendingName=''} // label on one line, its amount on the next
+    if(prevLab&&!/[a-zà-ÿ]{2,}/i.test(l)&&lastMoney(l)&&(/\b(sub|sous|total|tps|tvq|gst|qst|hst|pst|tax|taxe|deposit|consigne|fees?|frais|tip|pourboire|amount|montant)/i.test(prevLab)||roleOf(prevLab))){l=prevLab+' '+l;if(pendingName&&pendingName.raw==prevLab)pendingName=''} // label on one line, its amount on the next
     prevLab=lastMoney(l)?'':l;
     const mm=lastMoney(l);
     if(mm&&/(cad\s?\$|credit|crédit|debit|débit|visa|mastercard|amex|interac|montant|amount)/i.test(l))pays.push(mm.v);
@@ -1439,18 +1463,21 @@ function parseLines(lines){lines=joinSizes(lines);
       const toks=l.split(' ');
       const ct=toks.filter(w=>!junkTok(w)&&!/^[a-z]{1,3}$/.test(w));if(pendingName&&ct.length&&ct.length<=2&&isCode(ct[0])){pendingCode=ct[0];continue}
       const low0=l.toLowerCase();
-      if(/[a-zà-ÿ]{3,}/i.test(l)&&!SKIP.test(l)&&l.length<70&&!/^(sub\s*-?\s*total|sous\s*-?\s*total|total|tps|tvq|gst|qst|hst)/i.test(low0)){orphan();const tl=nameOf(l).split(' ').filter(Boolean);while(tl.length>1&&(isCode(tl[tl.length-1].replace(/[:;.,*]+$/,''))||junkTok(tl[tl.length-1])))tl.pop();const up=tl.filter(w=>/[A-Z]{2}/.test(w)&&w==w.toUpperCase()).length>=Math.max(2,tl.length*.6);if(up)while(tl.length>1&&(/[a-z]/.test(tl[tl.length-1])||junkTok(tl[tl.length-1])))tl.pop();pendingName={n:tl.join(' ').replace(/[:;.,*\s]+$/,''),raw:l,ln:li}}
+      if(/[a-zà-ÿ]{3,}/i.test(l)&&!SKIP.test(l)&&l.length<70&&!/^(sub\s*-?\s*total|sous\s*-?\s*total|total|tps|tvq|gst|qst|hst)/i.test(low0)&&!roleOf(l)){orphan();const tl=nameOf(l).split(' ').filter(Boolean);while(tl.length>1&&(isCode(tl[tl.length-1].replace(/[:;.,*]+$/,''))||junkTok(tl[tl.length-1])))tl.pop();const up=tl.filter(w=>/[A-Z]{2}/.test(w)&&w==w.toUpperCase()).length>=Math.max(2,tl.length*.6);if(up)while(tl.length>1&&(/[a-z]/.test(tl[tl.length-1])||junkTok(tl[tl.length-1])))tl.pop();pendingName={n:tl.join(' ').replace(/[:;.,*\s]+$/,''),raw:l,ln:li}}
       continue}
     const m={index:mm.i};const v0=mm.v;
     const kw=l.slice(0,m.index).toLowerCase().replace(/[^a-zà-ÿ ]/g,' ').replace(/\s+/g,' ').trim();
-    const isSub=/\b(sub|sous) ?-? ?total\b/.test(kw),isTot=!isSub&&(/\btotal\b/.test(kw)&&kw.replace(/\b(grand|order|invoice|total|amount|due|to|pay|ttc|with|tip|tips|final|the|cad|x|xx|incl|tax)\b/g,'').replace(/\s/g,'').length<=3||/^(amount( due)?|montant|à payer|balance)$/.test(kw));
-    if(afterTotal&&subtotal==null&&!isTot&&!/incl/i.test(kw)&&/\b(tps|tvq|gst|qst|hst|pst|tax\w*|taxe)\b/i.test(kw)){subtotal=total;total=null;afterTotal=false} // "SUB_TOTAL" misread as "TOTAL"
+    ro=roleOf(l.slice(0,m.index).replace(/(\$?\s?\d{1,5}\s?[.,]\s?\d{2}\s*[A-Za-z]?\s*)+$/,''));
+    const isSub=ro=='sub'||/\b(sub|sous) ?-? ?total\b/.test(kw),isTot=!isSub&&(ro=='total'||/\btotal\b/.test(kw)&&ro!='info'&&kw.replace(/\b(grand|order|invoice|total|amount|due|to|pay|ttc|with|tip|tips|final|the|cad|x|xx|incl|tax)\b/g,'').replace(/\s/g,'').length<=3||/^(amount( due)?|montant|à payer|balance)$/.test(kw));
+    if(afterTotal&&subtotal==null&&!isTot&&!/incl/i.test(kw)&&ro=='tax'){subtotal=total;total=null;afterTotal=false} // "SUB_TOTAL" misread as "TOTAL"
     if(afterTotal){if(/suggest|sugg[ée]r|guide|\d\s*%/i.test(l.slice(0,m.index)))continue; // a suggested-tip table (15% / 18% / 20%) is not a tip that was paid
       if(isTot&&!mm.neg){if(/tip|gratuit|pourboire/.test(kw)&&v0>total)total=v0;continue}if(/\b(tips?|gratuity|pourboire)\b/i.test(l)&&v0){extras.push({n:l.slice(0,m.index).trim().slice(0,30)||'Tip',c:v0,m:'equal',auto:1});total=(total||0)+v0}continue}
     const v=v0*(mm.neg?-1:1),flag=mm.flag.toUpperCase();
     let txt=l.slice(0,m.index).replace(/(\$?\s?\d{1,5}\s?[.,]\s?\d{2}\s*[A-Za-z]?\s*)+$/,'').trim();
     const low=txt.toLowerCase(),lowN=low.replace(/\./g,'');
-    if(SKIP.test(low)){continue}
+    if(ro=='info')continue;
+    if(ro=='pay'){if(v>0&&!/monnaie|change|rendu|remise/i.test(txt))pays.push(v);continue}
+    if(!isSub&&!isTot&&SKIP.test(low))continue;
     if(isSub){orphan();subtotal=v;continue}
     if(isTot){orphan();total=v;afterTotal=true;continue}
     if(mm.neg&&subtotal==null&&items.length&&(/^\d{5,}\s*[\/7]|\/\s*mul/i.test(txt)||!/[a-zà-ÿ]{3,}/i.test(txt.replace(/multiple|multi|tpd|rabais|coupon|instant|savings?|discount|promo|[ée]conomies?|r[ée]duction/gi,'')))){ // a sale under its item, e.g. "0000398046 / 1192  1,50-" or "/MULTIPLE 10,00-"
@@ -1459,7 +1486,7 @@ function parseLines(lines){lines=joinSizes(lines);
     if(/saving|discount|rabais|coupon|[ée]conom|promo|instant/.test(low)){if(items.length&&subtotal==null){const z=items[items.length-1];z.p-=Math.abs(v);z.disc=(z.disc||0)+Math.abs(v);if(li-z.l1<3)z.l1=li}else savings-=Math.abs(v);continue}
     const ll=l.toLowerCase(),qm=ll.match(/^(\d+)\s*(?:@|x|×|at)\s*\$?\s?\d+[.,]\d{2}/)||ll.match(/^\d+[.,]\d{1,3}\s*(kg|lb)\s*@/);
     const comp=low.slice(0,16).replace(/[^a-z$]/g,'').replace(/tp\$/,'tps');
-    const isTaxLine=/\b(tax(es)?|gst|qst|hst|pst|tps|tvq|tvo)\b/.test(lowN)||/(tps|tvq|tvo|gst|qst|hst|taxe?s?)/.test(comp)||(/\d\s*%/.test(l)&&/@/.test(l));
+    const isTaxLine=ro=='tax'||(/\d\s*%/.test(l)&&/@/.test(l));
     if(qm&&pendingName&&!isTaxLine){lastItem={id:uid(),n:pendingName.n+(qm[1]&&+qm[1]>1?` ×${qm[1]}`:''),p:v,w:{},tax:autoTax(pendingName.n),l0:pendingName.ln,l1:li};items.push(lastItem);pendingName='';continue}
     if(qm&&items.length&&!isTaxLine&&!/[a-zà-ÿ]{3,}/i.test(ll.replace(/kg|lb|at|for/g,''))){const last=items[items.length-1];if(last.p===0||Math.abs(last.p)<Math.abs(v)){last.p=v;if(li-last.l1<3)last.l1=li;if(qm[1]&&+qm[1]>1&&!/×/.test(last.n))last.n+=` ×${qm[1]}`};continue}
     const isItem=/\bqty\b|shopped|weight-adjusted|substituted/.test(low);
@@ -1486,6 +1513,11 @@ function parseLines(lines){lines=joinSizes(lines);
   }
   orphan();
   if(total==null&&pays.length){const cnt={};pays.forEach(v=>cnt[v]=(cnt[v]||0)+1);total=+Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||b-a)[0]}
+  // The numbers show what a misread label hides: a line equal to everything above it is the subtotal, and one equal to the whole bill is the total.
+  {const tl=()=>extras.reduce((s,x)=>s+x.c,0),pre=extras.filter(x=>x.pre).reduce((s,x)=>s+x.c,0);let sum=0;
+    if(subtotal==null)for(let k=0;k<items.length;k++){if(k>1&&!items[k].disc&&items[k].p>0&&[sum,sum+pre].includes(items[k].p)){subtotal=items[k].p;items.length=k;break}sum+=items[k].p}
+    if(total==null&&items.length>2){const z=items[items.length-1],s0=items.reduce((s,i)=>s+i.p,0)-z.p;if(z.p==s0+tl()){total=z.p;items.pop()}}
+    if(total!=null&&items.length>1){const rest=items.filter(i=>i.p!=total);if(rest.length&&rest.length<items.length&&Math.abs(rest.reduce((s,i)=>s+i.p,0)+tl()-total)<=1)items.splice(0,items.length,...rest)}}
   // fill one missing price from the subtotal
   const miss=items.filter(i=>i.miss),known=items.filter(i=>!i.miss).reduce((s,i)=>s+i.p,0);
   if(miss.length==1&&subtotal!=null&&subtotal-known>0)miss[0].p=subtotal-known;
@@ -1506,6 +1538,11 @@ function parseLines(lines){lines=joinSizes(lines);
   // one tax line read far too high or low (6,30 for 0,30): fix it from total - subtotal
   {const s1=items.reduce((s,i)=>s+i.p,0),xs=extras.reduce((s,x)=>s+x.c,0),d=total!=null&&subtotal!=null&&Math.abs(s1+extras.filter(x=>x.m!='tax').reduce((s,x)=>s+x.c,0)-subtotal)<=1?total-s1-xs:0;
     if(d){const lim=x=>/TPS|GST/.test(x.n)?.05:/TVQ|QST/.test(x.n)?.09975:/HST/.test(x.n)?.15:.16,bad=extras.filter(x=>x.m=='tax'&&(x.c>subtotal*lim(x)+2));if(bad.length==1&&bad[0].c+d>0&&bad[0].c+d<=subtotal*lim(bad[0])+2)bad[0].c+=d}}
+  // TPS is 5% and TVQ 9.975% of the same amount: a misread digit in one of them shows in the other
+  {const T=extras.filter(x=>/^TPS/.test(x.n)),V=extras.filter(x=>/^TVQ/.test(x.n)),S=()=>items.reduce((s,i)=>s+i.p,0)+extras.reduce((s,x)=>s+x.c,0);
+    if(T.length==1&&V.length==1&&Math.abs(V[0].c-T[0].c*1.995)>3&&!(total!=null&&Math.abs(S()-total)<1)){const c=[];
+      for(const[x,v]of[[T[0],V[0].c/1.995],[V[0],T[0].c*1.995]])for(const d of[0,-1,1]){const n=Math.round(v)+d;if(looksLike(x.c,n))c.push([x,n])}
+      const hit=c.find(([x,n])=>total!=null&&S()-x.c+n==total)||(new Set(c.map(z=>z[0])).size==1&&c[0]);if(hit)hit[0].c=hit[1]}}
   // check the total against subtotal + taxes: a misread digit (127,26 for 197,26) or a covered total is fixed from the math
   {const isum2=items.reduce((s,i)=>s+i.p,0),xs=extras.reduce((s,x)=>s+x.c,0),tx=extras.filter(x=>x.m=='tax').reduce((s,x)=>s+x.c,0);
     const near=(a,b)=>{const A=String(a),B=String(b);if(A.length!=B.length)return false;let d=0;for(let i=0;i<A.length;i++)if(A[i]!=B[i])d++;return d<=1};
@@ -1519,7 +1556,7 @@ function parseLines(lines){lines=joinSizes(lines);
 function pairCols(L,x){const names=[],prices=[];let stop=false;
   for(const raw of L){const l=cleanLine(raw);if(!l)continue;const low=l.toLowerCase();if(/^(sub-?total|sous-?total|total)/.test(low.replace(/\./g,''))){stop=true}
     const only=l.match(/^-?\$?\s?(\d{1,5})[.,](\d{2})\s*[A-Z*]{0,3}$/);if(only){if(!stop||names.length>prices.length)prices.push(Math.round(+(only[1]+'.'+only[2])*100));continue}
-    if(!stop&&/[a-zà-ÿ]{3,}/i.test(l)&&!SKIP.test(l)&&!/\b(tps|tvq|gst|qst|hst|tax)/i.test(low))names.push(nameOf(l))}
+    if(!stop&&/[a-zà-ÿ]{3,}/i.test(l)&&!SKIP.test(l)&&!roleOf(l)&&!/\b(tps|tvq|gst|qst|hst|tax)/i.test(low))names.push(nameOf(l))}
   if(names.length<2||prices.length<names.length)return x;
   const items=names.map((n,k)=>({id:uid(),n:n.slice(0,70),p:prices[k],w:{},tax:autoTax(n)}));return{...x,items}}
 function nameOf(t){return t.replace(/^[A-Z]\s+(?=\d{4,})/,'').replace(/^\d{3,}\s+(?=[A-Za-zÀ-ÿ]{2})/,'').replace(/\s*(shopped|weight-adjusted|substituted|qty\s*:?\s*\d+).*$/i,'').replace(/you.re all set.*$/i,'').replace(/,\s*(sold in singles|contains:).*$/i,'').replace(/,\s*\d[\d.\s-]*kg.*$/i,'').replace(/^\d{6,}\S*\s*/,'').replace(/^[^A-Za-zÀ-ÿ0-9]+/,'').replace(/\s+\d{6,}$/,'').replace(/^\d+\s*[x×@]\s+/,'').replace(/^\d{1,2}\s+(?=[a-zà-ÿ])/i,'').replace(/\s\d{5,}\S*/g,'').replace(/[:;.,\s]+$/,'').trim()}
@@ -1571,7 +1608,7 @@ const ocrWorker=()=>ocrP||(ocrP=(async()=>{if(!window.Tesseract)await loadScript
 function warmReader(){if(ocrP)return;const go=()=>ocrWorker().then(pdfLib).catch(()=>{});window.requestIdleCallback?requestIdleCallback(go,{timeout:2000}):setTimeout(go,300)}
 let ocrQ=Promise.resolve(),ocrStop=null; // ocrStop: gives up on a photo that takes too long, so the next one can start
 function ocr(c,psm,pg){const job=ocrQ.then(async()=>{const w=await ocrWorker();ocrLog=m=>{if(m.status=='recognizing text'&&pg)pg(m.progress)};
-  try{await w.setParameters({tessedit_pageseg_mode:String(psm)});const r=await Promise.race([w.recognize(c,{},{text:true,blocks:true}),new Promise((_,no)=>{ocrStop=()=>no('stopped')})]);
+  try{const r=await Promise.race([w.setParameters({tessedit_pageseg_mode:String(psm)}).then(()=>w.recognize(c,{},{text:true,blocks:true})),new Promise((_,no)=>{ocrStop=()=>no('stopped')})]);
     const words=[];(r.data.blocks||[]).forEach(b=>(b.paragraphs||[]).forEach(p=>(p.lines||[]).forEach(l=>(l.words||[]).forEach(w=>words.push({t:w.text,cf:w.confidence,x0:w.bbox.x0,y0:w.bbox.y0,x1:w.bbox.x1,y1:w.bbox.y1})))));
     const lines=r.data.text.split('\n'),LB=[];(r.data.blocks||[]).forEach(b=>(b.paragraphs||[]).forEach(p=>(p.lines||[]).forEach(l=>LB.push([l.text.trim(),[l.bbox.x0,l.bbox.y0,l.bbox.x1,l.bbox.y1]]))));
     let k=0;const lb=lines.map(s=>{s=s.trim();if(!s)return null;for(let j=k;j<Math.min(LB.length,k+4);j++)if(LB[j][0]==s){k=j+1;return LB[j][1]}return null});
@@ -1606,10 +1643,10 @@ const fits=x=>x.total!=null&&x.items.length>0&&Math.abs(rsum(x)-x.total)<1;
 const rscore=x=>(fits(x)?1000:0)+(x.total!=null?50:0)+x.items.filter(i=>i.p>0).length*3-x.items.filter(i=>!i.p||i.check).length*4;
 function parseBest(L){let x=parseLines(L);if(x.items.length<2){const y=pairCols(L,x);if(rscore(y)>rscore(x))x=y}return x}
 // where each item sits in the photo, as fractions of the straightened picture: [left, top, right, bottom]
-function placeItems(x,lb,W,H,words){if(!lb)return;const xs=x.items.flatMap(i=>i.l0==null?[]:lb.slice(i.l0,i.l1+1).filter(Boolean));if(!xs.length)return;
+function placeItems(x,lb,W,H,words,part){if(!lb)return;const xs=x.items.flatMap(i=>i.l0==null?[]:lb.slice(i.l0,i.l1+1).filter(Boolean));if(!xs.length)return;
   const L=Math.min(...xs.map(b=>b[0])),R=Math.max(...xs.map(b=>b[2]));
   x.items.forEach(i=>{if(i.l0==null)return;const bs=lb.slice(i.l0,i.l1+1).filter(Boolean);if(!bs.length)return;
-    const y0=Math.min(...bs.map(b=>b[1])),y1=Math.max(...bs.map(b=>b[3]));if(y1-y0>H*.3)return;i.bx=[L/W,y0/H,R/W,y1/H].map(v=>Math.round(v*1e4)/1e4);
+    const y0=Math.min(...bs.map(b=>b[1])),y1=Math.max(...bs.map(b=>b[3]));if(!part&&y1-y0>H*.3)return;i.bx=[L/W,y0/H,R/W,y1/H].map(v=>Math.round(v*1e4)/1e4);
     // the widest empty space between the name and the price, so a long line can be shown larger
     let e=L,g=null;(words||[]).filter(w=>w.t.trim()&&(w.y0+w.y1)/2>y0&&(w.y0+w.y1)/2<y1&&w.x1>L&&w.x0<R).sort((a,b)=>a.x0-b.x0).forEach(w=>{if(e>L&&w.x0-e>(g?g[1]-g[0]:0))g=[e,w.x0];e=Math.max(e,w.x1)});
     if(g&&g[1]-g[0]>(R-L)*.03){const q=(g[1]-g[0])*.15;i.bx.push(0,Math.round((g[0]+q)/W*1e4)/1e4,Math.round((g[1]-q)/W*1e4)/1e4)}})}
@@ -1644,7 +1681,8 @@ async function findWrongPrice(x,cands,G,im,pg){
   if(uniq.length==1){uniq[0].forEach(o=>{if(o.add){const n={...o.add,id:uid(),w:{}};let at=x.items.findIndex(i=>i.bx&&n.bx&&i.bx[1]>n.bx[1]);if(at<0)at=x.items.length;x.items.splice(at,0,n);flagIt(n,'new')}else{flagIt(o.i,'fixed',o.i.p);o.i.p=o.p}});return}
   if(uniq.length){uniq.flat().forEach(o=>o.i&&flagIt(o.i,'price'));return}
   // no proof: point at the lines most likely to be wrong
-  const d=rsum(x)-x.total;let sus=x.items.filter(i=>i.p-d>0&&!i.disc&&looksLike(i.p,i.p-d));if(sus.length>3)sus=sus.filter(i=>alts[i.id]);
+  const d=rsum(x)-x.total;{const one=d>0?x.items.filter(i=>i.p==d&&!i.disc):[];if(one.length&&x.items.length>1){flagIt(one[one.length-1],'line');return}}
+  let sus=x.items.filter(i=>i.p-d>0&&!i.disc&&looksLike(i.p,i.p-d));if(sus.length>3)sus=sus.filter(i=>alts[i.id]);
   x.items.forEach(i=>{if(alts[i.id]&&!sus.includes(i))sus.push(i)});sus.slice(0,5).forEach(i=>flagIt(i,'price'))}
 const letters=s=>String(s||'').toLowerCase().replace(/[^a-zà-ÿ]/g,'');
 const within=(a,b)=>{let k=0;for(const ch of b)if(ch==a[k])k++;return k==a.length};
@@ -1914,53 +1952,69 @@ function boxPhoto(id){const B=RB,im=B.v.querySelector('img');B.id=id;B.res=null;
   im.src=SPU[id]}
 function boxSet(y,h){const B=RB,x=B.v.querySelector('.bx');B.h=Math.min(.6,Math.max(BMIN,h));B.y=Math.min(1-B.h,Math.max(0,y));x.style.top=B.y*100+'%';x.style.height=B.h*100+'%';x.setAttribute('aria-valuenow',Math.round(B.y*100));if(B.res||B.msg){B.res=null;B.msg='';boxLow()}}
 function boxLow(){const B=RB,t=s_(),o=B.it,R=B.res;B.v.querySelector('.bx').classList.toggle('rd',!!B.busy);
-  B.v.querySelector('.rbl').innerHTML=R?`<div class="rbr">${o?`<p><s><bdi>${esc(o.n||'—')}</bdi> ${esc(c2(o.p))}</s></p>`:''}<div><b dir="auto">${esc(R.n||'—')}</b><b>${esc(c2(R.p))}</b></div>${R.note?`<small class="${R.dup?'wn':'ok'}">${R.dup?'':'✓ '}${esc(R.note)}</small>`:''}</div><div class="rb2"><button data-bx="${o?'x':'c'}">${esc(o?t.keepO:t.cancel)}</button><button class="addb" data-bx="u">${esc(o?t.useN:t.addThis)}</button></div>`
+  B.v.querySelector('.rbl').innerHTML=R?`<div class="rbr">${o?`<p><s><bdi>${esc(o.n||'—')}</bdi> ${esc(c2(o.p))}</s></p>`:''}<div><b dir="auto">${esc(R.n||'—')}</b><b>${esc(c2(R.p))}</b></div>${R.note?`<small class="${R.dup?'wn':'ok'}">${R.dup||R.only?'':'✓ '}${esc(R.note)}</small>`:''}</div>${B.all.length>1?`<div class="rba">${B.all.map((a,k)=>k==R.k?'':`<button data-bx="p" data-k="${k}"><bdi>${esc(a.n||'—')}</bdi> <b>${esc(c2(a.p))}</b></button>`).join('')}</div>`:''}<div class="rb2"><button data-bx="${o?'x':'c'}">${esc(o?t.keepO:t.cancel)}</button><button class="addb" data-bx="u">${esc(o?t.useN:t.addThis)}</button></div>`
   :`<p class="rbm${B.msg?' wn':''}" role="status">${esc(t[B.msg||'boxH'])}</p><button class="addb" data-bx="r"${B.busy?' disabled':''}>${esc(B.busy?t.boxW:t.readA)}</button>${o?'':`<button class="lk" data-bx="h">${esc(t.handS)}</button>`}`}
 function boxEnd(){if(!RB)return;RB.v.remove();RB=null;document.body.style.overflow=''}
 function newItem(){dropEmpty();gUpd((g,r)=>{const it={id:uid(),n:'',p:0,w:{},tax:false};r.items.unshift(it);spEd=it.id});try{$('ie-n').focus()}catch(e){}}
 // Reads only the part inside the box: enlarged, in several ways. The answer that most of them agree on wins,
 // and one that makes the receipt match its total, or fits the weight on the next line, counts more.
+const PARTMS=12000;
 async function readPart(im,y,h,r,old,fid){const X=r.items.filter(i=>i.fid==fid&&i.bx).map(i=>i.bx),W0=im.naturalWidth,H=im.naturalHeight; // only the columns where the items are, so pictures beside them don't disturb
-  const xa=X.length?Math.max(0,Math.min(...X.map(b=>b[0]))-.006)*W0:0,W=(X.length?Math.min(1,Math.max(...X.map(b=>b[2]))+.008)*W0:W0)-xa,y0=Math.max(0,Math.floor(y*H)),ch=Math.max(8,Math.min(H-y0,Math.ceil(h*H))),found=[];
-  const base=r.total==null?null:r.total-(compute(r).sum-(old?old.p:0));let many=0;
-  // letters are read best at one size, so each way brings the text close to it
-  const hs0=X.map(b=>(b[3]-b[1])*H).sort((a,b)=>a-b),th=Math.max(10,Math.min(ch,hs0.length?hs0[hs0.length>>1]:.03*W0)),ways=[[42,0],[34,1],[52,1],[42,2],[28,0]];
-  for(let k=0;k<ways.length;k++){const[z0,mode]=ways[k],z=Math.max(.6,Math.min(z0/th,4,3200/W)),pd=Math.round(14*z),c=cnv(W*z+2*pd,ch*z+2*pd),x=c.getContext('2d',{willReadFrequently:true});
+  const xa=X.length?Math.max(0,Math.min(...X.map(b=>b[0]))-.006)*W0:0,W=(X.length?Math.min(1,Math.max(...X.map(b=>b[2]))+.008)*W0:W0)-xa;
+  const hs0=X.map(b=>(b[3]-b[1])*H).sort((a,b)=>a-b),th=Math.max(10,Math.min(hs0.length?hs0[hs0.length>>1]:.03*W0,.06*W0)),B0=y*H,B1=(y+h)*H,mid=(B0+B1)/2; // th: how tall a line is
+  const base=r.total==null?null:r.total-(compute(r).sum-(old?old.p:0)),fit=q=>base!=null&&Math.abs(base-q)<1,C=[],lone=[];let wide=0,lab=0; // wide: nothing was inside the box, so the nearest line counts; lab: the box is on a total or a tax
+  // The box doesn't have to be exact: a little more than the box is read, so no letter is cut, and then the lines that are inside it count.
+  const pass=async(px,mode,psm,more)=>{const y0=Math.max(0,Math.floor(B0-th*more)),ch=Math.max(8,Math.min(H,Math.ceil(B1+th*more))-y0),z=Math.max(.6,Math.min(px/th,4,3200/W)),pd=Math.round(14*z),c=cnv(W*z+2*pd,ch*z+2*pd),x=c.getContext('2d',{willReadFrequently:true});
     x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';x.drawImage(im,xa,y0,W,ch,pd,pd,W*z,ch*z);
     const D=x.getImageData(pd,pd,c.width-2*pd,c.height-2*pd),q=D.data,hs=new Array(256).fill(0);
     for(let i=0;i<q.length;i+=4){const v=(.3*q[i]+.59*q[i+1]+.11*q[i+2])|0;q[i]=v;hs[v]++}
     const n=q.length/4;let lo=0,hi=255,a=0;while(lo<254&&(a+=hs[lo])<n*.01)lo++;a=0;while(hi>lo+1&&(a+=hs[hi])<n*.25)hi--;
     let md=0;for(let i=1;i<256;i++)if(hs[i]>hs[md])md=i;const inv=md<100,cut=otsu(hs,n); // light text on a dark screen is turned around
     for(let i=0;i<q.length;i+=4){let v=q[i];if(mode==2)v=v>cut?255:0;else if(mode==1||inv)v=Math.max(0,Math.min(255,(v-lo)*255/Math.max(1,hi-lo)));if(inv)v=255-v;q[i]=q[i+1]=q[i+2]=v}
-    x.putImageData(D,pd,pd);let o;try{o=await ocr(c,6)}catch(e){if(!ocrP)throw e;continue}
-    const back=b=>[(xa+(b[0]-pd)/z)/W0,(y0+(b[1]-pd)/z)/H,(xa+(b[2]-pd)/z)/W0,(y0+(b[3]-pd)/z)/H].map(v=>Math.round(Math.min(1,Math.max(0,v))*1e4)/1e4);
-    for(const L of [o,rebuildLines(o.words)]){if(!L)continue;const px=parseLines(L.lines.map(l=>l.replace(/^\W*[A-Za-z]{1,2}\W+(?=\d{1,2}\s+[A-Za-zÀ-ÿ]{3})/,''))),all=px.items.filter(i=>i.p>0&&(r.total==null||i.p<=Math.max(r.total,0)*1.5));if(!all.length)continue;
-      placeItems(px,L.lb,c.width,c.height,o.words);fixNames({x:px,words:o.words,G:{W:c.width,H:c.height}});
-      const wg=L.lines.map(l=>cleanLine(l).match(BYW)).find(Boolean),fit=i=>base!=null&&Math.abs(base-i.p)<1;
-      // a neighbour that is cut by the edge of the box doesn't count
-      const whole=all.filter(i=>!i.bx||i.bx[1]*c.height>pd+3&&i.bx[3]*c.height<c.height-pd-3),its=whole.length?whole:all,pick=its.length==1?its[0]:its.find(fit);if(!pick){many++;continue}
-      const wok=!!wg&&Math.abs(Math.round(+wg[1].replace(',','.')*num(wg[2]))-pick.p)<=2,cf=o.words.filter(w=>letters(w.t).length>2),b=pick.bx?back([pick.bx[0]*c.width,pick.bx[1]*c.height,pick.bx[2]*c.width,pick.bx[3]*c.height]):null;
-      if(b){b.push(Math.round(W0/H*1e4)/1e4);if(pick.bx[5]!=null)for(const e of [5,6])b.push(Math.round((xa+(pick.bx[e]*c.width-pd)/z)/W0*1e4)/1e4)}
-      found.push({n:pick.n,p:pick.p,tax:pick.tax,bx:b,fit:fit(pick),wok,s:1+(fit(pick)?3:0)+(wok?2:0),cf:cf.length?cf.reduce((s,w)=>s+w.cf,0)/cf.length:0})}
-    const top=found.filter(f=>f.p==(found[0]||{}).p);if(top.length==found.length&&found.length>=3&&!many&&(k>=2||k&&found[0].fit))break} // every way gives the same price
-  if(!found.length)return{msg:many?'boxM':'boxN'};
-  const by={};found.forEach(f=>by[f.p]=(by[f.p]||0)+f.s);const p=+Object.keys(by).sort((a,b)=>by[b]-by[a])[0],F=found.filter(f=>f.p==p);
-  if(many>F.length&&!F.some(f=>f.fit))return{msg:'boxM'};
-  const nb={};F.forEach(f=>{const k=letters(f.n);if(k)nb[k]=(nb[k]||0)+1+f.cf/100});const best=F.slice().sort((a,b)=>(nb[letters(b.n)]||0)-(nb[letters(a.n)]||0)||b.cf-a.cf)[0];
-  return{n:best.n,p,tax:best.tax,bx:best.bx,fit:F.some(f=>f.fit),wok:F.some(f=>f.wok)}}
+    x.putImageData(D,pd,pd);const o=await ocr(c,psm),Y=v=>y0+(v-pd)/z;
+    const back=b=>[(xa+(b[0]-pd)/z)/W0,Y(b[1])/H,(xa+(b[2]-pd)/z)/W0,Y(b[3])/H].map(v=>Math.round(Math.min(1,Math.max(0,v))*1e4)/1e4);
+    const cov=(a,b)=>(Math.min(b,B1)-Math.max(a,B0))/Math.max(1,Math.min(b-a,B1-B0)); // how much of a line is inside the box
+    for(const L of [o,rebuildLines(o.words)]){if(!L)continue;const px=parseLines(L.lines.map(l=>l.replace(/^\W*[A-Za-z]{1,2}\W+(?=\d{1,2}\s+[A-Za-zÀ-ÿ]{3})/,'')));
+      placeItems(px,L.lb,c.width,c.height,o.words,1);fixNames({x:px,words:o.words,G:{W:c.width,H:c.height}});const wg=L.lines.map(l=>cleanLine(l).match(BYW)).filter(Boolean);
+      px.items.forEach(i=>{if(!(i.p>0)||r.total!=null&&i.p>Math.max(r.total,0)*1.5||!i.bx)return;const a=Y(i.bx[1]*c.height),b=Y(i.bx[3]*c.height),co=cov(a,b);if(wide?Math.abs((a+b)/2-mid)>th*1.3+(B1-B0)/2:co<.4||a<=y0+2&&y0>0&&a>0&&co<.7)return;
+        const g=back([i.bx[0]*c.width,i.bx[1]*c.height,i.bx[2]*c.width,i.bx[3]*c.height]);g.push(Math.round(W0/H*1e4)/1e4);if(i.bx[5]!=null)for(const e of [5,6])g.push(Math.round((xa+(i.bx[e]*c.width-pd)/z)/W0*1e4)/1e4);
+        const wok=wg.some(w=>Math.abs(Math.round(+w[1].replace(',','.')*num(w[2]))-i.p)<=2),cf=o.words.filter(w=>letters(w.t).length>2&&Y((w.y0+w.y1)/2)>a&&Y((w.y0+w.y1)/2)<b),m=(a+b)/2;
+        let k=C.find(k=>Math.abs(k.y-m)<th*.75);if(!k){k={y:m,co:0,F:[]};C.push(k)}k.co=Math.max(k.co,co);
+        k.F.push({n:i.n,p:i.p,tax:i.tax,bx:g,wok,s:1+(fit(i.p)?3:0)+(wok?2:0),cf:cf.length?cf.reduce((s,w)=>s+w.cf,0)/cf.length:0})});
+      L.lines.forEach((l,k)=>{const b=L.lb&&L.lb[k],m=b&&lastMoney(cleanLine(l));if(m&&roleOf(l.slice(0,m.i))&&cov(Y(b[1]),Y(b[3]))>.5)lab=1;if(m&&!m.neg&&m.v>0&&cov(Y(b[1]),Y(b[3]))>.5&&!roleOf(l.slice(0,m.i)))lone.push(m.v)})}};
+  const top=(F,key,w)=>{const by={};F.forEach(f=>{const k=key(f);if(k)by[k]=(by[k]||0)+w(f)});return Object.keys(by).sort((a,b)=>by[b]-by[a])[0]};
+  const done=()=>C.length&&C.every(k=>k.F.length>2&&k.F.every(f=>f.p==k.F[0].p)); // every way gives the same prices
+  const ways=[[42,0,6,.9],[34,1,6,.9],[52,1,4,.9],[42,2,6,.9],[28,0,6,.9]];
+  // A reader that stopped answering (a phone can put it to sleep) is replaced by a new one, and the same part is read again.
+  const fresh=()=>{const w=ocrP;ocrP=null;if(ocrStop)ocrStop();if(w)w.then(x=>x.terminate()).catch(()=>{})},t0=performance.now();let bad=0;
+  const go=async w=>{for(;;){let tm;try{await ocrWorker();await ocrQ;await Promise.race([pass(...w),new Promise((_,no)=>{tm=setTimeout(()=>no('stuck'),PARTMS)})]);return}catch(e){if(++bad>2)throw e;fresh()}finally{clearTimeout(tm)}}};
+  for(let k=0;k<ways.length;k++){try{await go(ways[k])}catch(e){if(!C.length)throw e;break}if(k&&done()||C.length&&performance.now()-t0>2e4)break}
+  const own=k=>r.items.find(i=>i!==old&&i.fid==fid&&i.bx&&Math.abs((i.bx[1]+i.bx[3])/2*H-k.y)<th*.6);
+  wide=1;if(C.every(own)&&!lone.length&&!lab)for(const w of [[36,0,11,2.2],[46,1,6,2.2],[60,0,6,1.5]]){try{await go(w)}catch(e){break}if(!C.every(own))break}
+  // "2 @ 3,49" without the amount beside it: when another way read 6,98, that is the price
+  C.forEach(k=>k.F.forEach(f=>{const q=+(f.n.match(/×(\d+)$/)||[])[1],g=q>1&&k.F.find(z=>z.p==f.p*q);if(g){f.p=g.p;f.s=g.s}}));
+  const L=C.map(k=>{const p=+top(k.F,f=>f.p,f=>f.s),F=k.F.filter(f=>f.p==p),nm=top(F,f=>letters(f.n),f=>1+f.cf/100),b=F.filter(f=>letters(f.n)==(nm||'')).sort((a,b)=>b.cf-a.cf)[0]||F[0],o=own(k);
+    return{n:b.n,p,tax:b.tax,bx:b.bx,fit:fit(p),wok:F.some(f=>f.wok),
+      // which line was meant: the one that makes the total right, the same name, not already in the list, near the middle of the box
+      sc:(fit(p)?4:0)+(o?-4:0)+(old&&letters(old.n).length>3&&wordCost(letters(old.n),letters(b.n),4)<=2?3:0)+k.co*2-Math.abs(k.y-mid)/th+Math.min(k.F.length,4)*.25}}).sort((a,b)=>b.sc-a.sc);
+  if(L.length)return{...L[0],alts:L.slice(1,4)};
+  if(lone.length){const p=+top(lone,v=>v,()=>1);return{n:old?old.n:'',p,tax:old?old.tax:false,bx:null,fit:fit(p),alts:[],only:1}}
+  return{msg:'boxN'}}
 async function boxRead(){const B=RB,t=s_(),im=B.v.querySelector('img');if(B.busy||!im.naturalWidth)return;const id=B.id,y=B.y,h=B.h;B.busy=1;B.msg='';boxLow();let R;
-  try{R=await Promise.race([readPart(im,y,h,B.r,B.it,id),new Promise((_,no)=>setTimeout(()=>no('slow'),45000))])}catch(e){if(e=='slow'&&ocrStop)ocrStop();R={msg:e=='net'?'st_net':'boxN'}}
+  try{R=await readPart(im,y,h,B.r,B.it,id)}catch(e){R={msg:e=='net'?'st_net':'boxE'}}
   if(RB!==B)return;B.busy=0;
-  if(R.msg)B.msg=R.msg;else{const mid=b=>(b[1]+b[3])/2,dup=R.bx&&B.r.items.find(i=>i!==B.it&&i.fid==id&&i.bx&&mid(i.bx)>R.bx[1]&&mid(i.bx)<R.bx[3]);
-    const o={id:'',n:R.n,p:R.p,tax:R.tax};applyLearn(B.r,[o]);
-    B.res={...R,n:o.n,n0:o.n0,tax:o.tax,fid:id,dup:!!dup,note:dup?t.boxD:R.fit?t.boxF:R.wok?t.boxK:B.it&&B.it.p==R.p&&B.it.n==o.n?t.boxS:''}}
+  if(R.msg)B.msg=R.msg;else{B.all=[R,...R.alts];boxPick(0);return}
   boxLow()}
+// shows one of the lines that were read inside the box
+function boxPick(k){const B=RB,t=s_(),R=B.all[k],id=B.id,mid=b=>(b[1]+b[3])/2,dup=R.bx&&B.r.items.find(i=>i!==B.it&&i.fid==id&&i.bx&&mid(i.bx)>R.bx[1]&&mid(i.bx)<R.bx[3]);
+  const o={id:'',n:R.n,p:R.p,tax:R.tax};applyLearn(B.r,[o]);
+  B.res={...R,k,n:o.n,n0:o.n0,tax:o.tax,fid:id,dup:!!dup,note:dup?t.boxD:R.fit?t.boxF:R.only?t.boxP:R.wok?t.boxK:B.it&&B.it.p==R.p&&B.it.n==o.n?t.boxS:''};boxLow()}
 function boxUse(){const B=RB,R=B.res,g=cur_(),r=B.r;if(!R||!g)return;let it=B.it&&r.items.find(i=>i.id==B.it.id);
   if(!it){it={id:uid(),n:'',p:0,w:{},tax:!!R.tax};let at=R.bx?r.items.findIndex(i=>i.fid==R.fid&&i.bx&&i.bx[1]>R.bx[1]):-1;r.items.splice(at<0?r.items.length:at,0,it)}
   if(R.n){it.n=R.n;it.n0=R.n0||R.n}it.p=R.p;it.fid=R.fid;if(R.bx)it.bx=R.bx;else delete it.bx;if(!it.taxSet)it.tax=!!R.tax;['check','why','was','wn'].forEach(k=>delete it[k]);
-  boxEnd();spEd=null;spNew=it.id;spMsg='';saveSplits();renderSplit()}
+  boxEnd();spEd=it.n.trim()?null:it.id;spNew=it.id;spMsg='';saveSplits();renderSplit()}
 document.addEventListener('click',e=>{if(!RB||!RB.v.contains(e.target))return;const b=e.target.closest('button');
-  if(b){const k=b.dataset.bx;if(b.dataset.bf)boxPhoto(b.dataset.bf);else if(k=='x')boxEnd();else if(k=='c'){RB.res=null;boxLow()}else if(k=='r')boxRead();else if(k=='u')boxUse();else if(k=='h'){boxEnd();newItem()}return}
+  if(b){const k=b.dataset.bx;if(b.dataset.bf)boxPhoto(b.dataset.bf);else if(k=='x')boxEnd();else if(k=='c'){RB.res=null;boxLow()}else if(k=='r')boxRead();else if(k=='u')boxUse();else if(k=='p')boxPick(+b.dataset.k);else if(k=='h'){boxEnd();newItem()}return}
   const P=e.target.closest('.rbp');if(P&&!e.target.closest('.bx')&&!RB.busy)boxSet((e.clientY-P.getBoundingClientRect().top)/P.clientHeight-RB.h/2,RB.h)}); // a tap brings the box there
 let bd=null;
 const boxMove=()=>{if(!bd||!RB)return;const S=RB.v.querySelector('.rbs'),P=RB.v.querySelector('.rbp'),y=(bd.cy-P.getBoundingClientRect().top)/P.clientHeight,o=bd.o,v=y-bd.y;
@@ -2270,7 +2324,7 @@ $('spsheet').addEventListener('change',e=>{const el=e.target,d=el.dataset;
 function typeRc(){const n=$('ty-n').value.trim(),p=num($('ty-p').value),d=$('ty-d').value;if(!n){need($('ty-n'));return}if(!(p>0)){need($('ty-p'));return}
   const g=cur_();if(!g)return;let r=rc_();if(!r||r.items.length||r.extras.length||(r.files||[]).length)r=newReceipt(g,g.receipts[g.receipts.length-1]);
   r.store=n;if(d){r.date=d;r.dateSet=1}r.total=p;r.ck=1;r.items.push({id:uid(),n,p,w:{},tax:false});rcId=r.id;spSheet=null;saveSplits();if(spStep=='sum'&&gLeft(g))goStep('as');else renderSplit()}
-window.__jr={readReceipt,readPart,uid,parseLines,meta,prepImage,get spRead(){return spRead}}; // used by the test page checks
+window.__jr={roleOf,VOC,readReceipt,readPart,uid,parseLines,meta,prepImage,get spRead(){return spRead}}; // used by the test page checks
 if(PREVIEW){splits=[sampleSplit()];groups=[{id:'g1',n:'Roommates',m:['Ali','Sara']},{id:'g2',n:'Ski weekend',m:['Ali','Sara','Reza','Maya']}];P.name=''}
 else{splits=load(SK,cleanSplit);groups=load(GK,cleanGroup)}
 

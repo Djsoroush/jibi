@@ -80,3 +80,51 @@ test('an empty part of the photo adds nothing', async ({ open, browser }) => {
   await page.click('.rbh [data-bx=x]');
   await expect(page.locator('[data-ed1]')).toHaveCount(n);
 });
+
+// The box doesn't have to be placed exactly.
+for (const [name, keys] of [['too thin', p => p.press('Shift+ArrowUp', 8)], ['a little too high', p => p.press('ArrowUp', 2)], ['a little too low', p => p.press('ArrowDown', 2)], ['too tall', p => p.press('Shift+ArrowDown', 3)]])
+  test(`a box that is ${name} still reads the item, every time`, async ({ open, browser }) => {
+    const { page } = await start(open, browser);
+    const place = async page => { await page.locator('.rbx .bx').focus(); await keys({ press: async (k, n) => { for (let i = 0; i < n; i++) await page.keyboard.press(k); } }); };
+    await row(page, 'PAIN').click();
+    const right = await page.inputValue('#ie-p');
+    await page.fill('#ie-p', '99.99'); await page.click('[data-rag]');
+    await place(page);
+    for (let i = 0; i < 3; i++) {
+      await read(page);
+      await expect(page.locator('.rbr')).toContainText('PAIN');
+      await expect(page.locator('.rbr')).toContainText(right);
+      await page.click('.rbl [data-bx=x]');
+      if (i < 2) { await page.click('[data-rag]'); await place(page); }
+    }
+  });
+
+test('a reader that fell asleep is replaced, and the item is still read', async ({ page, open, browser }) => {
+  await page.route('**/ocr/tesseract.min.js', async route => {
+    const r = await route.fetch();
+    await route.fulfill({ response: r, body: await r.text() + `
+      ;(() => { const make = Tesseract.createWorker; let n = 0;
+        window.Tesseract = { ...Tesseract, createWorker: async (...a) => {
+          const w = await make(...a), first = !n++, go = w.recognize.bind(w); window.made = n;
+          return { ...w, recognize: (...x) => first && window.asleep ? new Promise(() => {}) : go(...x) };
+        } }; })();` });
+  });
+  await start(open, browser);
+  await row(page, 'PAIN').click(); await page.click('[data-rag]');
+  await page.evaluate(() => { window.asleep = 1; });
+  await read(page);
+  await expect(page.locator('.rbr')).toContainText('PAIN');
+  expect(await page.evaluate(() => window.made)).toBeGreaterThan(1);
+});
+
+test('a box on the total or the taxes never offers them as an item', async ({ open, browser }) => {
+  const { page } = await start(open, browser);
+  expect(await page.evaluate(() => ['TOTAL PARTIEL', 'SOUS-TOTAL', 'NET À PAYER', 'MONTANT DÛ', 'TPS 5%', 'COMPTANT', 'TWININGS THE VERT', 'PAIN BLANC', 'SAUCE TOMATE'].map(__jr.roleOf)))
+    .toEqual(['sub', 'sub', 'total', 'total', 'tax', 'pay', '', '', '']);
+  await page.click('[data-ragadd]');
+  await page.locator('.rbx .bx').focus();
+  for (let i = 0; i < 80; i++) await page.keyboard.press('ArrowDown');
+  await page.click('[data-bx=r]');
+  await expect(page.locator('.rbr, .rbm.wn')).toBeVisible({ timeout: 40000 });
+  await expect(page.locator('.rbl')).not.toContainText(/TOTAL|TPS|TVQ/);
+});

@@ -45,6 +45,19 @@ test('an interrupted first download is explained, and starts again with the inte
 
 // Invented French receipts. Each row: name, price in cents, taxed.
 const FRENCH = {
+  'other words for subtotal, total and payment': [`        MARCHE EXEMPLE
+
+TWININGS THE VERT     4.29
+PAIN BLANC            3.49
+SAVON VAISSELLE       5.00 FP
+
+TOTAL PARTIEL        12.78
+TPS                   0.25
+TVQ                   0.50
+NET A PAYER          13.53
+COMPTANT             20.00
+MONNAIE               6.47
+4 ARTICLES`, [['TWININGS THE VERT', 429, false], ['PAIN BLANC', 349, false], ['SAVON VAISSELLE', 500, true]], [25, 50], 1353],
   'groceries with a discount and a bottle deposit': [`        EPICERIE EXEMPLE
 
 LAIT 2L               4.59
